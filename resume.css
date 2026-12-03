@@ -35,17 +35,18 @@ h3 { font-size: 16px; line-height: 1.55; }
 .summary { max-width: 70ch; margin-top: 16px; }
 .contact-top, .bottom, .section-title, .employer-line, .career-case-head, .research-head, .edu-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .contact-top { margin-top: 18px; color: var(--muted); font-size: 13px; }
-.section { padding: 26px 0 36px; border-top: 2px solid; }
+.section { padding: 22px 0 24px; }
 .section-title, .bottom, .edu-row { justify-content: space-between; }
-.section-title { margin-bottom: 18px; }
+.section-title { align-items: center; padding: 10px 15px; margin-bottom: 19px; background: #e9eeec; border: 1px solid #cdd7d1; border-left: 4px solid #415e50; border-radius: 5px; }
 .skill-panel, .career-case, .subproject-item, .research-item, .study-list li, .edu-row { padding: 18px 0; border-top: 1px solid var(--line); }
 .skill-panel:first-child { border: 0; padding-top: 0; }
 .skill-tags, .subproject-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin-top: 10px; }
 .skill-tags li, .subproject-tag { padding: 3px 8px; font-size: 12px; background: #eef0eb; border-radius: 4px; }
 .employer-copy, .subproject-item p, .research-item p { margin: 10px 0; }
-.process-summary-grid { margin: 20px 0; padding: 0 18px; background: #f1f3ef; }
-.process-summary { padding: 14px 0; }
-.process-summary + .process-summary { border-top: 1px solid var(--line); }
+.process-summary-grid { display: grid; gap: 10px; margin: 20px 0; }
+.process-etching { --process-bg: #edf4fb; --process-accent: #315d87; --process-border: #c8dbea; }
+.process-dry-cleaning { --process-bg: #eaf5f0; --process-accent: #266352; --process-border: #beddd1; }
+.process-deposition { --process-bg: #f5eff9; --process-accent: #6e4985; --process-border: #decee8; }
 .gas, .employer-role, .detail, .note, figcaption { color: var(--muted); }
 .process-summary ul, .career-points, .subproject-points { padding-left: 20px; }
 .process-summary li, .career-points li, .subproject-points li { margin: 7px 0; }
@@ -72,7 +73,11 @@ figcaption, .detail, .note { font-size: 13px; }
 .project-menu { display:grid; gap:4px; border-left:2px solid var(--line); margin-left:10px; padding-left:9px; }
 .project-menu a { background:transparent; min-height:28px; padding:3px 8px; border-color:transparent; }
 .project-menu a[aria-current="page"] { background:var(--sage); border-color:#d3dfd8; font-weight:600; }
-.process-summary { position:relative; padding:16px 0; }
+.process-summary { position:relative; padding:13px 16px; background:var(--process-bg,var(--sage)); border:1px solid var(--process-border,var(--line)); border-left:4px solid var(--process-accent,var(--green)); border-radius:5px; }
+.process-summary h4, .process-summary .open-project { color:var(--process-accent,var(--green)); }
+.process-summary h4 { margin:0; }
+.project-menu a[class] { background:var(--process-bg,var(--sage)); color:var(--process-accent,var(--green)); border-color:var(--process-border,var(--line)); border-left:3px solid var(--process-accent,var(--green)); }
+.project-menu a[class]:is(:hover,:focus-visible,[aria-current="page"]) { border-color:var(--process-accent,var(--green)); }
 .card-title { display:flex; align-items:baseline; justify-content:space-between; gap:12px; color:inherit; text-decoration:none; }
 .card-title::after { content:""; position:absolute; inset:0; }
 .card-title:focus-visible::after { outline:2px solid var(--green); }

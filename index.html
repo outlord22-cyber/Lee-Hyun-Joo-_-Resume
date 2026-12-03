@@ -48,13 +48,13 @@ layout: null
 </section>
 <section aria-labelledby="career-title" class="section" id="career">
 <div class="section-title"><h2 id="career-title">주요 경력</h2><span class="en">Professional experience</span></div>
-<div class="employer-line"><h3>뉴파워프라즈마 · 중앙평가센터</h3><time>2023.12.11 — 재직 중</time></div>
+<div class="employer-line"><h3>NPP · 중앙평가센터</h3><time>2023.12.11 — 재직 중</time></div>
 <p class="employer-role">Semiconductor Process Engineer</p>
-<p class="employer-copy">뉴파워프라즈마 중앙평가센터에서 RPS 제품의 가스 분해 성능, RF 전기적 특성, 열·구조 안정성 및 공정 결과를 종합 평가합니다.<br/>Radical 기반 Dry Cleaning·Etching 및 Si/CNT Deposition Recipe를 개발하고, 고객사 불량 재현부터 원인 분석·개선 검증까지 담당합니다.<br/>QMS(RGA)·FTIR·OES·Oscilloscope·Ellipsometer 계측과 Pump·Scrubber·Gas Line 유지·개선을 연계해 Source–Equipment–Process를 분석합니다.</p>
+<p class="employer-copy">NPP 중앙평가센터에서 RPS 제품의 가스 분해 성능, RF 전기적 특성, 열·구조 안정성 및 공정 결과를 종합 평가합니다.<br/>Radical 기반 Dry Cleaning·Etching 및 Si/CNT Deposition Recipe를 개발하고, 고객사 불량 재현부터 원인 분석·개선 검증까지 담당합니다.<br/>QMS(RGA)·FTIR·OES·Oscilloscope·Ellipsometer 계측과 Pump·Scrubber·Gas Line 유지·개선을 연계해 Source–Equipment–Process를 분석합니다.</p>
 <div class="process-summary-grid">
 {% assign cards = site.projects | sort: "order" %}
 {% for project in cards %}
-<article class="process-summary"><h4><a class="card-title" href="{{ project.url | relative_url | escape }}">{{ project.title | upcase | escape }}<span class="open-project">자세히 보기</span></a></h4>
+<article class="process-summary process-{{ project.url | split: "/" | last | remove: ".html" | escape }}"><h4><a class="card-title" href="{{ project.url | relative_url | escape }}">{{ project.title | upcase | escape }}<span class="open-project">자세히 보기</span></a></h4>
 <p class="gas">{{ project.gas | escape }}</p><ul>{% for line in project.summary %}<li>{{ line | escape }}</li>{% endfor %}</ul></article>
 {% endfor %}
 </div>
@@ -116,9 +116,9 @@ layout: null
 <h3 class="subproject-heading">4. Reverse-Structure (Face-down) Plasma Chamber 연구<span class="subproject-date">(2026.04.01 ~ 진행중)</span></h3>
 <p>한양대학교 Plasma Electronics Lab · Particle Contamination 저감 연구 · 논문 작성 중</p>
 <ul class="subproject-points">
-<li>구조 설계: Wafer를 상부 Electrode에 Face-down으로 설치하여 Gravity 방향과 플라즈마·기류 조건이 Particle의 Wafer 접근 및 부착에 미치는 영향을 Face-up 구조와 비교</li>
+<li>구조 설계: Wafer를 상부 Electrode에 Face-down으로 설치하여 Gravity 방향과 Plasma·기류 조건이 Particle의 Wafer 접근 및 부착에 미치는 영향을 Face-up 구조와 비교</li>
 <li>실험 조건 구성: Particle Canister, Gas/Exhaust Line 및 Effective Exhaust Conductance를 조정할 수 있는 구조를 마련해 입자 주입 실험의 반복 가능성 확보</li>
-<li>공정 조건별 플라즈마 모니터링: ICP Power 100–300 W 범위에서 조건별 Re-matching을 진행하고, Oscilloscope 및 Reflected Power 변화를 통해 Particle 주입 전후 Plasma Disturbance 비교</li>
+<li>공정 조건별 Plasma 모니터링: ICP Power 100–300 W 범위에서 조건별 Re-matching을 진행하고, Oscilloscope 및 Reflected Power 변화를 통해 Particle 주입 전후 Plasma Disturbance 비교</li>
 <li>실험 관찰: Face-up/Face-down 모두 전기적 변화가 관찰되었으나 Surface Replica Tape·SEM 분석에서는 Face-down 조건의 Wafer 표면 Particle 부착 억제 경향 확인</li>
 <li>해석: COMSOL Multiphysics의 Particle Flow/Trajectory 계산으로 Reverse 구성에서 Particle 이동 경로가 Wafer 부착과 어떻게 연결되는지 분석</li>
 <li>진행 단계: 실험과 Simulation을 비교하여 구조적 저감 가능성을 검토 중. 작용 메커니즘의 정량 검증과 설계 조건 일반화는 후속 논문에서 정리 예정</li>
@@ -146,7 +146,7 @@ layout: null
 <div class="section-title"><h2 id="research-title">대학원 연구</h2><span class="en">Research</span></div>
 <article class="research-item">
 <div class="research-head"><h3>Particle-related Plasma Disturbance / OES</h3><span>연구 진행 중</span></div>
-<p>Ar/O₂ 플라즈마에서 Particle 공급에 따른 OES 발광 변화를 분석하고 공정 이상 징후와의 상관성을 검토합니다.</p>
+<p>Ar/O₂ Plasma에서 Particle 공급에 따른 OES 발광 변화를 분석하고 공정 이상 징후와의 상관성을 검토합니다.</p>
 <div class="detail">주요 분석: Ar I 750.4 · 751.5 · 763.5 · 811.5 nm, RF·압력·가스 로그의 시계열 비교</div>
 </article>
 <article class="research-item">

@@ -8,7 +8,7 @@
 <div class="project-menu" role="group" aria-label="주요 경력 프로젝트">
 {% assign links = site.projects | sort: "menu_order" %}
 {% for project in links %}
-<a href="{{ project.url | relative_url | escape }}"{% if page.url == project.url %} aria-current="page"{% endif %}>{{ project.title | escape }}</a>
+<a class="process-{{ project.url | split: "/" | last | remove: ".html" | escape }}" href="{{ project.url | relative_url | escape }}"{% if page.url == project.url %} aria-current="page"{% endif %}>{{ project.title | escape }}</a>
 {% endfor %}
 </div></div>
 <a href="{{ "/" | relative_url }}#subprojects">서브프로젝트</a>
