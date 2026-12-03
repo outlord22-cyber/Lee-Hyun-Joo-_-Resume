@@ -4,155 +4,84 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="이현주 | 반도체 공정기술엔지니어 (Process Engineer) 경력 및 연구 포트폴리오" name="description"/>
-<title>이현주 | 반도체 공정기술엔지니어 (Process Engineer)</title>
+<meta content="이현주 | Semiconductor Process Engineer 경력 및 연구 포트폴리오" name="description"/>
+<title>이현주 | Semiconductor Process Engineer</title>
 <style>
-    :root {
-      --ink:#24303a;
-      --heading:#1e2c37;
-      --muted:#677682;
-      --soft:#87919a;
-      --line:#dce2e6;
-      --accent:#31566f;
-      --wash:#f8f9fa;
-      --paper:#ffffff;
-    }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:32px}
-    body{margin:0;color:var(--ink);background:var(--paper);font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;letter-spacing:-.02em;font-size:14px;line-height:1.85;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    a:hover{color:var(--accent)}
-    button{font:inherit;cursor:pointer}
-    ::selection{background:#deeaf0;color:#172b37}
-    .layout{width:min(1190px,100%);min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr);margin:0 auto}
-    .sidebar{border-right:1px solid var(--line);padding:55px 24px 24px 33px;position:sticky;top:0;height:100vh;align-self:start;display:flex;flex-direction:column;gap:0;background:#fff}
-    .identity{border-bottom:1px solid var(--line);padding-bottom:27px}
-    .identity strong{display:block;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.035em;color:var(--heading)}
-    .identity span{display:block;margin-top:9px;color:var(--muted);font-size:11px;line-height:1.65;letter-spacing:0}
-    .side-label{font-size:10px;color:#88939c;letter-spacing:.08em;margin:31px 0 10px}
-    .nav{display:grid;gap:2px}
-    .nav a{font-size:12px;color:#546571;padding:7px 8px;margin-left:-8px;border-left:2px solid transparent;line-height:1.5}
-    .nav a:hover,.nav a:focus-visible{color:var(--accent);border-left-color:var(--accent);background:#f7fafb;outline:none}
-    .side-end{margin-top:auto;border-top:1px solid var(--line);padding-top:19px}
-    .side-end a{font-size:11px;color:var(--accent);overflow-wrap:anywhere}
-    .side-end small{display:block;color:#9ba4a9;font-size:10px;margin-top:9px}
-    .main{padding:52px 68px 66px 66px;min-width:0;max-width:950px}
-    .intro{padding:0 0 31px;border-bottom:1px solid #bfcbd3}
-    .eyebrow{font-size:10px;letter-spacing:.08em;color:var(--accent);margin-bottom:17px}
-    h1,h2,h3,p{margin-top:0}
-    h1{font-size:28px;line-height:1.35;letter-spacing:-.04em;font-weight:700;color:var(--heading);margin:0 0 6px}
-    .role{font-size:15px;color:#344b5c;font-weight:500;margin:0 0 13px}
-    .summary{font-size:13px;line-height:1.9;max-width:690px;color:#586772;margin:0}
-    .contact-top{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:#64737b;font-size:11px}
-    .contact-top a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a9bcc7}
-    .section{padding:34px 0 37px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
-    .section:last-of-type{border-bottom:0}
-    .section-title{display:flex;align-items:baseline;gap:15px;margin-bottom:21px}
-    .section-title h2{font-size:17px;font-weight:700;line-height:1.5;color:var(--heading);margin:0}
-    .section-title .en{font-size:10px;color:#9ca6ae;letter-spacing:0}
-    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
-    .fact{padding:17px 19px;min-height:104px;border-right:1px solid var(--line)}
-    .fact:last-child{border-right:0}
-    .fact .value{font-size:23px;line-height:1.4;font-weight:650;color:var(--accent);letter-spacing:-.04em}
-    .fact .what{font-size:11px;color:#455764;margin-top:6px;line-height:1.55}
-    .fact .sub{font-size:10px;color:#929ba2;margin-top:4px;line-height:1.45}
-    .plain-table{width:100%;border-collapse:collapse;table-layout:fixed}
-    .plain-table tr{border-top:1px solid var(--line)}
-    .plain-table tr:last-child{border-bottom:1px solid var(--line)}
-    .plain-table th,.plain-table td{padding:13px 9px;vertical-align:top;text-align:left;font-weight:400}
-    .plain-table th{width:32%;font-size:13px;font-weight:650;color:#324b5d}
-    .plain-table td{font-size:13px;line-height:1.8;color:#5a6974}
-    .project{display:grid;grid-template-columns:36px minmax(0,1fr);gap:11px;padding:19px 0 20px;border-top:1px solid var(--line)}
-    .project:last-child{border-bottom:1px solid var(--line)}
-    .pnum{font-family:Arial,sans-serif;color:#8f9ba3;font-size:11px;padding-top:2px}
-    .project-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-    .project h3{font-size:14px;font-weight:700;line-height:1.6;color:var(--heading);margin:0}
-    .quiet-note{font-size:10px;color:#7b8790}
-    .project p{font-size:12px;line-height:1.85;color:#586974;margin:5px 0 0}
-    .project .line{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:8px;padding-top:6px}
-    .project .line b{font-size:11px;color:#788791;font-weight:600}
-    .project .line span{font-size:13px;line-height:1.75;color:#54636f}
-    .project .line .number{color:#294d67;font-weight:700}
-    .project-more{margin-top:9px}
-    .project-more summary{color:var(--accent);font-size:11px;cursor:pointer;display:inline-block;list-style:none;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b2c4ce}
-    .project-more summary::-webkit-details-marker{display:none}
-    .project-more summary::after{content:' +';font-size:12px}
-    .project-more[open] summary::after{content:' −'}
-    .project-extra{padding:10px 13px;margin-top:9px;background:#f8fafb;border-left:2px solid #d7e2e8;color:#5b6d7a;font-size:11px;line-height:1.8}
-    .research-item{display:grid;grid-template-columns:1fr;gap:4px;padding:17px 0 18px;border-top:1px solid var(--line)}
-    .research-item:last-child{border-bottom:1px solid var(--line)}
-    .research-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .research-head h3{font-size:13px;color:var(--heading);margin:0}
-    .research-head span{font-size:10px;color:#7e8b92}
-    .research-item p{font-size:13px;margin:3px 0;color:#5b6d77}
-    .research-item .detail{font-size:11px;color:#73818b;line-height:1.75}
-    .note{color:#8b989f;font-size:10px;line-height:1.75;margin:12px 0 0}
-    .study-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-    .study-list li{display:grid;grid-template-columns:165px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:11px 8px;font-size:13px}
-    .study-list strong{font-weight:650;color:#374e5e}
-    .study-list span{color:#667781}
-    .edu-row{padding:13px 4px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-    .edu-row:last-child{border-bottom:1px solid var(--line)}
-    .edu-row strong{display:block;font-size:12px;font-weight:650;color:#344a59}
-    .edu-row small{display:block;font-size:11px;color:#7e8b93}
-    .edu-row .detail{font-size:11px;color:#83919a;text-align:right}
-    .bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;color:#97a2a9;font-size:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:5px}
-    .print-btn{padding:5px 0;border:none;background:transparent;color:var(--accent);font-size:11px;text-decoration:underline;text-underline-offset:2px}
-    @media (max-width:880px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:36px 16px 20px 24px}.main{padding:35px 30px 55px}}
-    @media (max-width:650px){html{scroll-padding-top:52px}.layout{display:block}.sidebar{height:auto;position:relative;border-right:none;border-bottom:1px solid var(--line);padding:6px 18px 0;display:block}.identity{display:none}.side-label,.side-end{display:none}.nav{display:flex;gap:5px;white-space:nowrap;overflow-x:auto;border-top:0;margin:0 -18px;padding:4px 18px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{margin:0;border:0;font-size:11px;padding:7px 10px;background:transparent}.nav a:hover{border:0}.main{padding:27px 20px 40px;max-width:none}.intro{padding-bottom:23px}.eyebrow{font-size:9px;margin-bottom:12px}h1{font-size:26px}.role{font-size:13px}.summary{font-size:12px}.section{padding:26px 0}.section-title{margin-bottom:14px}.section-title h2{font-size:16px}.facts{grid-template-columns:1fr}.fact{border-right:0;border-bottom:1px solid var(--line);min-height:0;padding:12px 15px}.fact:last-child{border-bottom:0}.fact .value{font-size:20px}.fact .what{margin-top:1px}.plain-table th{width:33%}.plain-table td,.plain-table th{font-size:11px;padding:12px 5px}.project{grid-template-columns:26px 1fr;gap:7px}.project .line{grid-template-columns:54px 1fr}.project .line b,.project .line span{font-size:11px}.study-list li{grid-template-columns:1fr;gap:2px}.edu-row{display:block}.edu-row .detail{display:block;text-align:left;margin-top:4px}.bottom{align-items:flex-start}}
-    @media print{html,body{background:#fff!important}.layout{display:block}.sidebar{display:none}.main{max-width:none;padding:0 12px}.section{break-inside:avoid;padding:19px 0}.project,.research-item,.plain-table tr{break-inside:avoid}.project-more:not([open]){display:none}.print-btn{display:none}a{text-decoration:none!important}.bottom{font-size:9px}@page{size:A4;margin:15mm}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
 
-    /* Additive styles only; original minimal platform layout and typography retained. */
-    .skill-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .skill-panel{border:1px solid var(--line);border-radius:11px;padding:18px 20px;background:#fff}
-    .skill-panel h3{font-size:12px;font-weight:700;color:#536e82;margin:0 0 13px}
-    .skill-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-    .skill-tags li{border:1px solid #dfe5e9;background:#fafbfc;border-radius:6px;padding:5px 9px;font-size:11px;color:#334553;line-height:1.55}
-    .employer-line{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 15px}
-    .employer-line h3{font-size:15px;line-height:1.6;color:var(--heading);margin:0}
-    .employer-line time{font-size:11px;color:#64737f}
-    .employer-role{font-size:12px;color:#536b7a;margin:2px 0 15px}
-    .employer-copy{font-size:12.5px;line-height:1.95;color:#526673;margin:0 0 22px}
-    .process-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:30px}
-    .process-summary{border:1px solid var(--line);padding:14px 15px;border-radius:9px;min-width:0;background:#fff}
-    .process-summary h4{font-size:10px;color:#456d7b;letter-spacing:.045em;margin:0 0 3px}
-    .process-summary .gas{font-size:11px;color:#586f7c;margin:0 0 10px}
-    .process-summary ul{margin:0;padding:0 0 0 15px}
-    .process-summary li{font-size:11.5px;line-height:1.75;margin:6px 0;color:#4e5e69;overflow-wrap:anywhere}
-    .career-case{padding:22px 0 24px;border-top:1px solid var(--line)}
-    .career-case:last-child{border-bottom:1px solid var(--line)}
-    .career-case-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:11px}
-    .career-case-head h3{font-size:13px;font-weight:700;letter-spacing:0;color:#244d63;margin:0}
-    .career-case-head time{font-size:11px;color:#778692}
-    .career-points{padding-left:18px;margin:0}
-    .career-points li{font-size:12.5px;line-height:1.9;color:#4c5f6d;padding-left:2px;margin:6px 0}
-    .career-picture{margin:14px 0 0;padding:0}
-    .career-picture img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #e4e8eb;border-radius:7px}
-    .career-picture figcaption{color:#89949a;font-size:10px;margin-top:5px}
-    @media(max-width:950px){.process-summary-grid{grid-template-columns:1fr}.process-summary{padding:12px 14px}}
-    @media(max-width:740px){.skill-columns{grid-template-columns:1fr}.employer-copy,.career-points li{font-size:12px}}
-    @media print{.skill-panel,.career-case,.process-summary{break-inside:avoid}.career-picture img{max-height:220px}}
-
-  
-    /* 서브프로젝트: 기존 미니멀 플랫폼과 같은 타이포그래피 및 구분선 */
-    .subproject-list{border-top:1px solid var(--line)}
-    .subproject-item{padding:22px 0 24px;border-bottom:1px solid var(--line);min-width:0}
-    .subproject-category{display:block;font-size:10px;font-weight:600;color:#668091;letter-spacing:.07em;margin-bottom:6px}
-    .subproject-heading{font-size:13.5px;line-height:1.65;letter-spacing:-.02em;font-weight:700;color:var(--heading);margin:0 0 10px}
-    .subproject-date{font-size:11px;color:#778692;font-weight:400;margin-left:7px;white-space:normal}
-    .subproject-item p{color:#4c5f6d;font-size:12.5px;line-height:1.9;margin:9px 0}
-    .subproject-points{padding-left:18px;margin:8px 0 12px}
-    .subproject-points li{font-size:12.5px;line-height:1.85;color:#4c5f6d;padding-left:2px;margin:6px 0}
-    .subproject-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-    .subproject-tag{font-size:10.5px;line-height:1.5;color:#587082;border:1px solid #dae3e9;background:#f9fbfc;padding:4px 8px;border-radius:5px}
-    @media(max-width:650px){.subproject-item{padding:18px 0 21px}.subproject-heading{font-size:12.5px}.subproject-date{display:block;margin:2px 0 0}.subproject-item p,.subproject-points li{font-size:12px;line-height:1.8}.subproject-tags{gap:5px}}
-    @media print{.subproject-item{break-inside:avoid}}
-  </style>
-<style>.sidebar{overflow-y:auto}.boards a[aria-current]{color:var(--accent);font-weight:700}.posts article{padding:20px 0;border-bottom:1px solid var(--line)}.posts time{color:var(--muted);font-size:14px}.posts h2{font-size:18px;margin:5px 0}.posts p{line-height:1.7}.boards{margin-bottom:12px}@media(max-width:650px){.boards{border-top:1px solid var(--line);margin-bottom:0;flex-wrap:wrap;white-space:normal}.boards a{font-size:12px}}</style></head>
+:root {
+  --paper: #fcfcfa;
+  --text: #242723;
+  --muted: #58605a;
+  --line: #d9ded8;
+  --sage: #eef4f0;
+  --green: #294b3b;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; }
+body { margin: 0; background: var(--paper); color: var(--text); font: 400 14px/1.78 Inter, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--green); }
+:focus-visible { outline: 2px solid #427559; outline-offset: 2px; }
+.layout { max-width: 1160px; margin: auto; display: grid; grid-template-columns: 224px minmax(0,1fr); gap: clamp(32px,6vw,86px); padding: 50px 32px 70px; }
+.sidebar { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; padding: 18px 2px; border-top: 3px solid; }
+.identity strong, .identity span, small { display: block; }
+.identity strong { font-size: 19px; }
+.identity span, .en, time, .subproject-date, .eyebrow, .subproject-category { font-size: 12px; color: var(--muted); }
+.side-label { margin: 20px 0 8px; font-size: 12px; font-weight: 650; letter-spacing: .07em; color: var(--green); }
+.nav { display: grid; gap: 6px; }
+.nav a { display: flex; align-items: center; padding: 5px 11px; min-height: 32px; font-size: 13px; line-height: 1.5; color: var(--green); background: var(--sage); border: 1px solid #d3dfd8; border-radius: 5px; text-decoration: none; }
+.nav a:is(:hover,:focus-visible) { background: #dbe9e0; }
+.boards a { padding: 3px 0; min-height: 24px; background: transparent; border: none; color: var(--text); }
+.side-end, .bottom { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px; color: var(--muted); font-size: 13px; }
+.main { min-width: 0; }
+.intro { border-top: 3px solid; padding: 24px 0 36px; }
+h1 { margin: 12px 0; font-size: clamp(28px,3vw,38px); line-height: 1.2; letter-spacing: -.045em; }
+h2 { font-size: clamp(18px,1.8vw,22px); line-height: 1.45; }
+h3 { font-size: 16px; line-height: 1.55; }
+.role { font-size: clamp(15px,1.4vw,17px); font-weight: 600; }
+.summary { max-width: 70ch; margin-top: 16px; }
+.contact-top, .bottom, .section-title, .employer-line, .career-case-head, .research-head, .edu-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.contact-top { margin-top: 18px; color: var(--muted); font-size: 13px; }
+.section { padding: 26px 0 36px; border-top: 2px solid; }
+.section-title, .bottom, .edu-row { justify-content: space-between; }
+.section-title { margin-bottom: 18px; }
+.skill-panel, .career-case, .subproject-item, .research-item, .study-list li, .edu-row { padding: 18px 0; border-top: 1px solid var(--line); }
+.skill-panel:first-child { border: 0; padding-top: 0; }
+.skill-tags, .subproject-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin-top: 10px; }
+.skill-tags li, .subproject-tag { padding: 3px 8px; font-size: 12px; background: #eef0eb; border-radius: 4px; }
+.employer-copy, .subproject-item p, .research-item p { margin: 10px 0; }
+.process-summary-grid { margin: 20px 0; padding: 0 18px; background: #f1f3ef; }
+.process-summary { padding: 14px 0; }
+.process-summary + .process-summary { border-top: 1px solid var(--line); }
+.gas, .employer-role, .detail, .note, figcaption { color: var(--muted); }
+.process-summary ul, .career-points, .subproject-points { padding-left: 20px; }
+.process-summary li, .career-points li, .subproject-points li { margin: 7px 0; }
+.career-picture { margin-top: 16px; }
+img { display: block; max-width: 100%; height: auto; }
+figcaption, .detail, .note { font-size: 13px; }
+.subproject-category, .study-list strong { display: block; }
+.study-list { list-style: none; padding: 0; }
+.print-btn { background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; }
+@media (max-width: 760px) {
+  .layout { display: block; padding: 16px; }
+  .sidebar { position: static; max-height: none; margin-bottom: 24px; }
+  .identity { display: flex; align-items: baseline; gap: 12px; }
+  .nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .nav a { padding: 5px 8px; min-height: 38px; }
+  .boards { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .boards a { padding: 0; min-height: 26px; }
+  .section { padding: 22px 0 30px; }
+}
+@media (max-width: 350px) { .nav:not(.boards) { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media print { .layout { display: block; padding: 0; } .sidebar, .print-btn { display: none; } figure, .edu-row { break-inside: avoid; } }
+</style>
+</head>
 <body>
 <div class="layout">
 <aside aria-label="포트폴리오 메뉴" class="sidebar">
-<div class="identity"><strong>이현주</strong><span>Semiconductor<br/>Process Engineer</span></div>
+<div class="identity"><strong>이현주</strong><span>Semiconductor Process Engineer</span></div>
 <div class="side-label">CONTENTS</div>
 <nav aria-label="섹션 이동" class="nav">
 <a href="#overview">소개</a>
@@ -172,7 +101,7 @@
 <header class="intro" id="overview">
 <div class="eyebrow">ENGINEERING PORTFOLIO</div>
 <h1>이현주</h1>
-<p class="role">반도체 공정기술엔지니어 (Process Engineer)</p>
+<p class="role">Semiconductor Process Engineer</p>
 <p class="summary">플라즈마를 이용한 Etching/Dry Cleaning/Deposition 공정 조건을 최적화하고, 가스 분해/플라즈마 반응을 장비 조건 및 계측 결과와 연결해 분석합니다. 또한 공정 평가 표준화, 고객사 이슈 대응과 장비 구조 개선을 수행했으며, 대학원에서는 Dusty Plasma (Particle) 거동과 OES 기반 플라즈마 진단을 연구하고 있습니다.</p>
 <div class="contact-top"><span>경기도 · 대한민국</span><span>한양대학교 전기공학과 석사과정</span><a href="mailto:outlord@naver.com">이메일 문의</a></div>
 </header>
@@ -203,7 +132,7 @@
 <section aria-labelledby="career-title" class="section" id="career">
 <div class="section-title"><h2 id="career-title">주요 경력</h2><span class="en">Professional experience</span></div>
 <div class="employer-line"><h3>뉴파워프라즈마 · 중앙평가센터</h3><time>2023.12.11 — 재직 중</time></div>
-<p class="employer-role">공정기술엔지니어</p>
+<p class="employer-role">Semiconductor Process Engineer</p>
 <p class="employer-copy">뉴파워프라즈마 중앙평가센터에서 RPS 제품의 가스 분해 성능, RF 전기적 특성, 열·구조 안정성 및 공정 결과를 종합 평가합니다.<br/>Radical 기반 Dry Cleaning·Etching 및 Si/CNT Deposition Recipe를 개발하고, 고객사 불량 재현부터 원인 분석·개선 검증까지 담당합니다.<br/>QMS(RGA)·FTIR·OES·Oscilloscope·Ellipsometer 계측과 Pump·Scrubber·Gas Line 유지·개선을 연계해 Source–Equipment–Process를 분석합니다.</p>
 <div class="process-summary-grid"><article class="process-summary"><h4>ETCHING</h4><p class="gas">NF₃ / N₂ / O₂ Plasma</p><ul><li>외부 Ion Bias 없이 F Radical을 이용한 Glass Laser Micro-crack 영역의 선택적 TGV 식각</li>
 <li>Etch Stop이 발생하지 않는 NF₃ 유량을 선정하고, Top 개구부 약 50 μm를 목표로 Recipe 최적화</li>
