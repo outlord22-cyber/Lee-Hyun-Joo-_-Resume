@@ -95,3 +95,7 @@ figcaption, .detail, .note { font-size: 13px; }
 .motion-toggle { margin: 8px 0; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--green); font: inherit; font-size: 13px; cursor: pointer; }
 .project-references { padding-left: 20px; }
 .project-references li { margin: 6px 0; }
+
+.principle-list { margin: 8px 0 0; padding-left: 1.6em; }
+.principle-list li { margin: 5px 0; padding-left: .25em; }
+.principle-list li::marker { color: var(--green); font-weight: 600; }

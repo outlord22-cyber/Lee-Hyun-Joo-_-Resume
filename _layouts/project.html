@@ -15,6 +15,9 @@
 {% for step in page.steps %}
 <section class="project-step"><h2>{{ step.heading | escape }}</h2>
 {% if step.text %}<p>{{ step.text | escape }}</p>{% endif %}
+{% if step.points and step.points.size > 0 %}
+<ol class="principle-list">{% for point in step.points %}<li>{{ point | escape }}</li>{% endfor %}</ol>
+{% endif %}
 {% if step.image and step.image != "" %}<figure><img loading="lazy" src="{{ step.image | relative_url | escape }}" alt="{{ step.caption | default: step.heading | escape }}">{% if step.still and step.still != "" %}
 <button class="motion-toggle" type="button" data-still="{{ step.still | relative_url | escape }}" hidden>정지 화면 보기</button>
 {% endif %}{% if step.caption %}<figcaption>{{ step.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}

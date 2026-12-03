@@ -53,6 +53,10 @@ content:
     - name: text
       label: 설명
       type: text
+    - name: points
+      label: 번호 목록
+      type: text
+      list: true
     - name: image
       label: 사진 또는 GIF
       type: image
