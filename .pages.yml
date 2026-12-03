@@ -56,6 +56,9 @@ content:
     - name: image
       label: 사진 또는 GIF
       type: image
+    - name: still
+      label: 애니메이션 정지 화면
+      type: image
     - name: caption
       label: 사진 설명
       type: string
@@ -69,6 +72,20 @@ content:
     - name: link
       label: 외부 영상 링크
       type: string
+      pattern: ^https?://.+
+  - name: references
+    label: 참고 자료
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: 자료명
+      type: string
+      required: true
+    - name: url
+      label: 원문 주소
+      type: string
+      required: true
       pattern: ^https?://.+
 - name: profile
   label: 첫 화면 소개

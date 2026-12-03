@@ -15,12 +15,32 @@
 {% for step in page.steps %}
 <section class="project-step"><h2>{{ step.heading | escape }}</h2>
 {% if step.text %}<p>{{ step.text | escape }}</p>{% endif %}
-{% if step.image and step.image != "" %}<figure><img loading="lazy" src="{{ step.image | relative_url | escape }}" alt="{{ step.caption | default: step.heading | escape }}">{% if step.caption %}<figcaption>{{ step.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+{% if step.image and step.image != "" %}<figure><img loading="lazy" src="{{ step.image | relative_url | escape }}" alt="{{ step.caption | default: step.heading | escape }}">{% if step.still and step.still != "" %}
+<button class="motion-toggle" type="button" data-still="{{ step.still | relative_url | escape }}" hidden>정지 화면 보기</button>
+{% endif %}{% if step.caption %}<figcaption>{{ step.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
 {% if step.video and step.video != "" %}<video controls playsinline preload="metadata" src="{{ step.video | relative_url | escape }}"></video>{% endif %}
 {% if step.link and step.link != "" %}<a href="{{ step.link | escape }}">프로젝트 영상 보기</a>{% endif %}
 </section>
 {% endfor %}
+{% if page.references and page.references.size > 0 %}
+<section class="project-step"><h2>공개 특허 및 참고 자료</h2>
+<ul class="project-references">{% for ref in page.references %}
+<li><a href="{{ ref.url | escape }}">{{ ref.label | escape }}</a></li>{% endfor %}</ul>
+</section>{% endif %}
 </main>
 </div>
+<script>
+for (const button of document.querySelectorAll('.motion-toggle')) {
+  const image = button.previousElementSibling;
+  const animation = image.src;
+  function showMotion(playing) {
+    image.src = playing ? animation : button.dataset.still;
+    button.textContent = playing ? '정지 화면 보기' : '애니메이션 재생';
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) showMotion(false);
+  button.hidden = false;
+  button.addEventListener('click', () => showMotion(image.src !== animation));
+}
+</script>
 </body>
 </html>

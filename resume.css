@@ -91,3 +91,7 @@ figcaption, .detail, .note { font-size: 13px; }
 
 .project-step p { white-space: pre-line; }
 .project-step figure, .project-step video { margin: 14px 0 4px; }
+
+.motion-toggle { margin: 8px 0; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--green); font: inherit; font-size: 13px; cursor: pointer; }
+.project-references { padding-left: 20px; }
+.project-references li { margin: 6px 0; }
