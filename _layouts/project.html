@@ -13,14 +13,17 @@
 <a class="back" href="../index.html#career">주요 경력으로 돌아가기</a>
 <header><h1>{{ page.title | escape }}</h1><p class="gas">{{ page.gas | escape }}</p><time>{{ page.period | escape }}</time></header>
 {% for step in page.steps %}
+{% assign image_type = step.image | split: '?' | first | split: '#' | first | downcase | split: '.' | last %}
+{% if image_type == 'gif' %}{% include project-figure.html step=step animation=true %}{% endif %}
+{% endfor %}
+{% for step in page.steps %}
+{% assign image_type = step.image | split: '?' | first | split: '#' | first | downcase | split: '.' | last %}
 <section class="project-step"><h2>{{ step.heading | escape }}</h2>
 {% if step.text %}<p>{{ step.text | escape }}</p>{% endif %}
 {% if step.points and step.points.size > 0 %}
 <ol class="principle-list">{% for point in step.points %}<li>{{ point | escape }}</li>{% endfor %}</ol>
 {% endif %}
-{% if step.image and step.image != "" %}<figure><img loading="lazy" src="{{ step.image | relative_url | escape }}" alt="{{ step.caption | default: step.heading | escape }}">{% if step.still and step.still != "" %}
-<button class="motion-toggle" type="button" data-still="{{ step.still | relative_url | escape }}" hidden>정지 화면 보기</button>
-{% endif %}{% if step.caption %}<figcaption>{{ step.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+{% if step.image and step.image != "" and image_type != 'gif' %}{% include project-figure.html step=step %}{% endif %}
 {% if step.video and step.video != "" %}<video controls playsinline preload="metadata" src="{{ step.video | relative_url | escape }}"></video>{% endif %}
 {% if step.link and step.link != "" %}<a href="{{ step.link | escape }}">프로젝트 영상 보기</a>{% endif %}
 </section>

@@ -24,7 +24,7 @@ steps:
   - 개선 결과 · 전달 저항과 벽면에서의 반응종 손실을 줄이는 방향으로 배관 구조를 변경했습니다. 변경 후 FTIR과 QMS 비교 신호의 일관성 및 반복 평가 재현성을 확인했습니다.
 - heading: RPG에서 챔버 벽까지
   text: |-
-    원격 Plasma 발생기(RPG)는 공정 챔버 앞에서 NF₃를 해리해 중성 F 라디칼을 공급합니다. 아래 모식도는 챔버 벽에 남은 실리콘(Si) 막을 예로 들어 가스의 이동과 반응을 보여줍니다.
+    원격 Plasma 발생기(RPG)는 공정 챔버 앞에서 NF₃를 해리해 중성 F 라디칼을 공급합니다. 상단 모식도는 챔버 벽에 남은 실리콘(Si) 막을 예로 들어 가스의 이동과 반응을 보여줍니다.
   image: /media/rpg-dry-cleaning.gif
   still: /media/rpg-dry-cleaning-still.png
 - heading: NF3 Cleaning 원리

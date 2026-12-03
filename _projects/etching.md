@@ -9,6 +9,14 @@ summary:
 - Hole 내부 Particle에 의한 Etch Stop을 방지하도록 N₂ Blow 도입; Blow 효과의 포화 시간과 과식각·Etch Stop을 고려한 Etch 시간을 각각 평가
 - ARDE 및 Tapering 완화를 목표로 NF₃ 유량을 1.5 → 3 slm으로 단계적 증량해 500 μm Glass 관통 구현
 steps:
+- heading: Glass 양면 식각과 N₂ Blow
+  points:
+  - 시편 배치 · 300 mm Chuck 중앙에 4인치 Wafer를 놓고, Wafer 위의 절연체로 정사각형 Glass를 받쳐 하부에도 가스가 접근할 수 있는 간격을 확보했습니다.
+  - Etch 5 s · 외부 Ion Bias 없이 Remote Plasma에서 공급한 F 라디칼이 Glass 양면의 레이저 미세균열을 따라 반응합니다. Glass의 SiO₂ 성분이 불소화되면 휘발성 SiF₄로 빠져나갈 수 있습니다.
+  - N₂ Blow 10 s · N₂ 흐름으로 Hole 내부의 잔류 Particle 배출을 유도했습니다. 방전을 유지한 채 Etch–Blow를 40회 반복하고 NF₃ 유량을 1.5에서 3 slm까지 단계적으로 높여 500 μm Glass를 양면 관통했습니다.
+  image: /media/tgv-etch-blow.gif
+  still: /media/tgv-etch-blow-still.png
+  caption: 절연체로 띄운 Glass의 양면 식각과 N₂ Blow. 단면은 1·20·40번째 Cycle을 골라 식각 진행을 개념적으로 보여줍니다.
 - heading: 공정 목표
   text: Glass의 Laser Micro-crack 영역을 외부 Ion Bias 없이 Remote Plasma에서 생성한 F Radical의 화학 반응으로 선택 식각하는 TGV Recipe 개발
 - heading: ① NF₃ 유량 선정

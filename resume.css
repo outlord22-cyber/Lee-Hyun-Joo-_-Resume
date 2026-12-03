@@ -94,6 +94,8 @@ figcaption, .detail, .note { font-size: 13px; }
   .project-menu { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 
+.project-animation { margin: 0 0 18px; }
+.project-animation img { border-radius: 5px; }
 .project-step p { white-space: pre-line; }
 .project-step figure, .project-step video { margin: 14px 0 4px; }
 

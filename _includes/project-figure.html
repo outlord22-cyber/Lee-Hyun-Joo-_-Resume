@@ -1,0 +1,7 @@
+<figure{% if include.animation %} class="project-animation"{% endif %}>
+  <img loading="{% if include.animation %}eager{% else %}lazy{% endif %}" src="{{ include.step.image | relative_url | escape }}" alt="{{ include.step.caption | default: include.step.heading | escape }}">
+  {% if include.step.still and include.step.still != "" %}
+  <button class="motion-toggle" type="button" data-still="{{ include.step.still | relative_url | escape }}" hidden>정지 화면 보기</button>
+  {% endif %}
+  {% if include.step.caption %}<figcaption>{{ include.step.caption | escape }}</figcaption>{% endif %}
+</figure>
