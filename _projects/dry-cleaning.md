@@ -9,6 +9,7 @@ summary:
 - Vacuum Line Conductance 개선을 통해 FTIR·QMS(RGA) 신호의 일관성과 반복 평가 재현성 확인
 steps:
 - heading: 1. S사 Plasma Source 분해 성능 저하 이슈 해결
+  anchor: source-performance
   text: 2025.04.07–2025.09.01 · 고객사 이슈 재현 및 해결
   points:
   - 현상 재현 · S사에서 NF₃ 분해 성능이 낮아진 현상을 NPP 평가 장비에서 재현했습니다. 고객사·유관 부서와 평가 기준을 맞춘 후 전력 전달, 코어 온도, 내부 코팅의 영향을 차례로 분리했습니다.
@@ -17,6 +18,7 @@ steps:
   - 내부 표면 · O₂ Passivation 전후의 NF₃ 분해율을 비교했습니다. 처리 후 분해율이 회복된 결과를 RF·온도 측정 결과와 종합해 내부 코팅 열화를 핵심 원인으로 판단했습니다.
   - 개선 및 검증 · 고객 기술 미팅에서 Anodizing에서 PEO로의 코팅 변경안과 Recipe 개선 방향을 제시했습니다. 후속 Etch Rate 평가와 제품 재납품까지 담당했습니다.
 - heading: 2. Vacuum Line Conductance 개선
+  anchor: vacuum-conductance
   text: 2024.03.01–2024.04.01 · Downstream 계측 신호의 재현성 개선
   points:
   - 현상 · NF₃ 분해 성능을 FTIR과 QMS(RGA)로 비교할 때 계측 위치와 Sampling Line에 따라 신호가 달라졌습니다.

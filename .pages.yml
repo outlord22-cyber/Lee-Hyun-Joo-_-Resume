@@ -50,6 +50,10 @@ content:
       label: 소제목
       type: string
       required: true
+    - name: anchor
+      label: 상세 링크 ID
+      type: string
+      pattern: ^[a-z][a-z0-9-]*$
     - name: text
       label: 설명
       type: text

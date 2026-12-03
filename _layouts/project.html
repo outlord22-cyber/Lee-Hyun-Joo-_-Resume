@@ -18,7 +18,7 @@
 {% endfor %}
 {% for step in page.steps %}
 {% assign image_type = step.image | split: '?' | first | split: '#' | first | downcase | split: '.' | last %}
-<section class="project-step"><h2>{{ step.heading | escape }}</h2>
+<section class="project-step"{% if step.anchor and step.anchor != "" %} id="{{ step.anchor | escape }}"{% endif %}><h2>{{ step.heading | escape }}</h2>
 {% if step.text %}<p>{{ step.text | escape }}</p>{% endif %}
 {% if step.points and step.points.size > 0 %}
 <ol class="principle-list">{% for point in step.points %}<li>{{ point | escape }}</li>{% endfor %}</ol>
