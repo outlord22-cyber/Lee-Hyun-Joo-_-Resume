@@ -20,6 +20,9 @@ content:
     label: 프로젝트 이름
     type: string
     required: true
+  - name: display_title
+    label: 카드 및 상세 페이지 제목
+    type: string
   - name: gas
     label: 공정 가스
     type: string
@@ -61,6 +64,19 @@ content:
       label: 번호 목록
       type: text
       list: true
+    - name: measurements
+      label: 공정 조건 및 계측 결과
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: 항목
+        type: string
+        required: true
+      - name: value
+        label: 값
+        type: string
+        required: true
     - name: image
       label: 사진 또는 GIF
       type: image

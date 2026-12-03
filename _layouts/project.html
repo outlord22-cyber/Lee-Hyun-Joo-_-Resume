@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | escape }} | 이현주 · Semiconductor Process Engineer</title>
+<title>{{ page.display_title | default: page.title | escape }} | 이현주 · Semiconductor Process Engineer</title>
 <link rel="stylesheet" href="../resume.css">
 </head>
 <body>
@@ -11,19 +11,22 @@
 {% include sidebar.html %}
 <main class="main project-content">
 <a class="back" href="../index.html#career">주요 경력으로 돌아가기</a>
-<header><h1>{{ page.title | escape }}</h1><p class="gas">{{ page.gas | escape }}</p><time>{{ page.period | escape }}</time></header>
+<header><h1>{{ page.display_title | default: page.title | escape }}</h1><p class="gas">{{ page.gas | escape }}</p><time>{{ page.period | escape }}</time></header>
 {% for step in page.steps %}
 {% assign image_type = step.image | split: '?' | first | split: '#' | first | downcase | split: '.' | last %}
 {% if image_type == 'gif' %}{% include project-figure.html step=step animation=true %}{% endif %}
 {% endfor %}
 {% for step in page.steps %}
 {% assign image_type = step.image | split: '?' | first | split: '#' | first | downcase | split: '.' | last %}
-<section class="project-step"{% if step.anchor and step.anchor != "" %} id="{{ step.anchor | escape }}"{% endif %}><h2>{{ step.heading | escape }}</h2>
+<section class="project-step{% if step.measurements and step.measurements.size > 0 %} measurement-step{% endif %}"{% if step.anchor and step.anchor != "" %} id="{{ step.anchor | escape }}"{% endif %}><h2>{{ step.heading | escape }}</h2>
 {% if step.text %}<p>{{ step.text | escape }}</p>{% endif %}
 {% if step.points and step.points.size > 0 %}
 <ol class="principle-list">{% for point in step.points %}<li>{{ point | escape }}</li>{% endfor %}</ol>
 {% endif %}
 {% if step.image and step.image != "" and image_type != 'gif' %}{% include project-figure.html step=step %}{% endif %}
+{% if step.measurements and step.measurements.size > 0 %}
+<dl class="process-measurements">{% for item in step.measurements %}<div><dt>{{ item.label | escape }}</dt><dd>{{ item.value | escape }}</dd></div>{% endfor %}</dl>
+{% endif %}
 {% if step.video and step.video != "" %}<video controls playsinline preload="metadata" src="{{ step.video | relative_url | escape }}"></video>{% endif %}
 {% if step.link and step.link != "" %}<a href="{{ step.link | escape }}">프로젝트 영상 보기</a>{% endif %}
 </section>

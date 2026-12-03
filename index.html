@@ -60,7 +60,7 @@ layout: null
 <div class="process-summary-grid">
 {% assign cards = site.projects | sort: "order" %}
 {% for project in cards %}
-<article class="process-summary process-{{ project.url | split: "/" | last | remove: ".html" | escape }}"><h4><a class="card-title" href="{{ project.url | relative_url | escape }}">{{ project.title | upcase | escape }}<span class="open-project">자세히 보기</span></a></h4>
+<article class="process-summary process-{{ project.url | split: "/" | last | remove: ".html" | escape }}"><h4><a class="card-title" href="{{ project.url | relative_url | escape }}">{% if project.display_title %}{{ project.display_title | escape }}{% else %}{{ project.title | upcase | escape }}{% endif %}<span class="open-project">자세히 보기</span></a></h4>
 <p class="gas">{{ project.gas | escape }}</p><ul>{% for line in project.summary %}<li>{{ line | escape }}</li>{% endfor %}</ul></article>
 {% endfor %}
 </div>

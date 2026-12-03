@@ -170,3 +170,14 @@ figcaption, .detail, .note { font-size: 13px; }
   .identity span { font-size: 11px; }
   .section-title { align-items: flex-start; }
 }
+
+.measurement-step { display: grid; grid-template-columns: minmax(0, 316px) minmax(0, 1fr); align-items: start; gap: 10px 24px; }
+.measurement-step h2 { grid-column: 1 / -1; }
+.measurement-step figure, .process-measurements { margin: 0; }
+.process-measurements div { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.process-measurements dt { color: var(--muted); font-size: 13px; }
+.process-measurements dd { margin: 0; font-weight: 600; }
+@media (max-width: 620px) {
+  .measurement-step { grid-template-columns: minmax(0, 1fr); }
+  .process-measurements div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 8px; }
+}
