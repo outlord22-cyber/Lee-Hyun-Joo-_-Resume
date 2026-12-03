@@ -34,13 +34,13 @@ steps:
   text: 400 kHz Plasma 방전을 연속 유지하면서 Etch 5 s → N₂ Blow 10 s를 1 Cycle로 하여 총 40 Cycle 적용. Source–Substrate 거리 15 cm, 200℃ 조건에서 500 μm 두께 Glass 양면 관통, Top 개구부 약 50 μm의 모래시계형 Profile 구현. 정상 영역 대비 식각 선택비 약 5.5:1 (식각률 비)
   image: /media/etching.png
   caption: Glass TGV Profile · 사용자가 제공한 원본 화면의 도식
-- heading: Chamber 특성 정립 및 Etch 평가 표준화
+- heading: 제품·Recipe별 식각 재현성 검증 및 평가 표준화
   anchor: etch-evaluation
-  text: 2024.02.01–2024.03.02 · 4인치 SiO₂ Wafer로 장비 자체의 위치별 식각 편차를 파악하고, 서로 다른 Plasma Source를 같은 기준으로 비교하는 평가 절차를 만들었습니다.
+  text: 2024.02.01–2024.03.02 · Plasma Source 제품과 Etch Recipe를 바꿔가며 4인치 SiO₂ Wafer를 식각했습니다. 조건 변경 후에는 Chamber Seasoning 상태를 확인한 뒤 같은 Recipe로 식각을 반복해 공정 재현성을 검증했습니다.
   points:
-  - 평가 설계 · Plasma Source 3종과 NF₃ 유량 1–8 slm 조건에서 90회 이상 식각 평가를 수행했습니다.
-  - 계측과 분석 · Ellipsometer로 Wafer의 같은 12개 지점에서 식각 전후 SiO₂ 막 두께를 측정했습니다. 위치별 Etch Rate와 Uniformity를 비교해 배기구 쪽의 편차를 확인하고, 이를 Chamber 고유 특성으로 기록했습니다.
-  - 조건 관리 · Seasoning/Aging과 Dummy Wafer로 Chamber 벽의 상태를 관리하고, 압력·온도·전력·가스 조건을 통일했습니다.
+  - 제품·Recipe 비교 · Plasma Source 3종을 평가하고 NF₃ 유량을 1–8 slm 범위에서 변경해 식각 결과를 비교했습니다.
+  - Seasoning 및 반복 평가 · Dummy Wafer로 Chamber 벽을 Seasoning하고 상태를 확인했습니다. 이후 압력·온도·전력·가스 조건을 동일하게 맞춰 반복 평가 간 식각 결과를 비교했습니다.
+  - 위치별 분석 · Ellipsometer로 식각 전후 동일 위치의 SiO₂ 막 두께를 측정해 12 point Wafer Map을 작성했습니다. 위치별 Etch Rate와 Uniformity를 비교해 배기구 쪽 편차를 확인하고 Chamber 고유 특성으로 기록했습니다.
   - 표준화 · Wafer 장착, Dry Cleaning, 두께 측정 위치와 데이터 기록 방법을 SOP로 작성·배포해 작업자와 장비 간 비교 기준을 맞췄습니다.
   - 결과 · 반복 평가에서 식각 전후 두께 기준 편차를 ±100 Å 범위로 관리하고, 공정 조건에 따른 변화와 Chamber의 위치별 편차를 구분할 수 있게 했습니다.
 menu_order: 2
