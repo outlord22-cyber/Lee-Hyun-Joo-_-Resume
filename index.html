@@ -20,6 +20,14 @@ layout: null
 <h1>이현주</h1>
 <p class="role">Semiconductor Process Engineer</p>
 <p class="summary">{{ site.data.profile.summary | escape }}</p>
+<section class="highlights" id="highlights" aria-labelledby="highlights-title">
+<h2 id="highlights-title">대표 성과</h2>
+<ul>
+<li><a href="{{ '/projects/dry-cleaning.html' | relative_url }}#source-performance"><strong>고객 불량 대응</strong><span>S사 Plasma Source의 NF₃ 분해 성능 저하를 재현하고, 코팅 개선 검증과 재납품까지 담당했습니다.</span></a></li>
+<li><a href="{{ '/projects/etching.html' | relative_url }}#etch-evaluation"><strong>공정 편차 관리</strong><span>90회 이상의 식각 평가와 12점 Wafer Map으로 배기구 쪽 편차를 확인하고 평가 절차를 표준화했습니다.</span></a></li>
+<li><a href="{{ '/projects/etching.html' | relative_url }}#tgv-etch-result"><strong>Etch Recipe 최적화</strong><span>NF₃ 유량을 단계적으로 높이고 N₂ Blow를 적용해 500 μm 두께의 Glass에 양면 관통 홀을 형성했습니다.</span></a></li>
+</ul>
+</section>
 <div class="contact-top"><span>경기도 · 대한민국</span><span>한양대학교 전기공학과 석사과정</span><a href="mailto:outlord@naver.com">이메일 문의</a></div>
 <nav class="project-shortcuts" aria-label="주요 프로젝트 바로가기">
 {% assign featured = site.projects | sort: "order" %}

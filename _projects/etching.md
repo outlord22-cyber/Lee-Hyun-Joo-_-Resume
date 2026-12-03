@@ -30,6 +30,7 @@ steps:
 - heading: ⑤ Tapering 완화를 위한 NF₃ Flow-Ramping
   text: 식각 깊이 증가로 Hole 하부에 도달하는 유효 F Radical 공급이 제한되는 점을 고려해 NF₃ 유량을 1.5 → 3 slm으로 단계적으로 증가. 깊이에 따른 식각 진행 둔화를 보상하도록 Recipe 변경
 - heading: 공정 조건 및 결과
+  anchor: tgv-etch-result
   text: 400 kHz Plasma 방전을 연속 유지하면서 Etch 5 s → N₂ Blow 10 s를 1 Cycle로 하여 총 40 Cycle 적용. Source–Substrate 거리 15 cm, 200℃ 조건에서 500 μm 두께 Glass 양면 관통, Top 개구부 약 50 μm의 모래시계형 Profile 구현. 정상 영역 대비 식각 선택비 약 5.5:1 (식각률 비)
   image: /media/etching.png
   caption: Glass TGV Profile · 사용자가 제공한 원본 화면의 도식
