@@ -1,0 +1,12 @@
+title: 이현주 | Semiconductor Process Engineer
+baseurl: "/Lee-Hyun-Joo-_-Resume"
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name.html
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project

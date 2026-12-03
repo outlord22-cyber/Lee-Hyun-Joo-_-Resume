@@ -1,0 +1,82 @@
+media:
+  input: media
+  output: /media
+content:
+- name: projects
+  label: 프로젝트
+  type: collection
+  path: _projects
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  subfolders: false
+  view:
+    primary: title
+    fields:
+    - title
+    - gas
+    - period
+  fields:
+  - name: title
+    label: 프로젝트 이름
+    type: string
+    required: true
+  - name: gas
+    label: 공정 가스
+    type: string
+  - name: period
+    label: 수행 기간
+    type: string
+  - name: order
+    label: 홈 카드 표시 순서
+    type: number
+    default: 10
+  - name: menu_order
+    label: 목차 표시 순서
+    type: number
+    default: 10
+  - name: summary
+    label: 한눈에 보기 (홈 카드)
+    type: text
+    list: true
+  - name: steps
+    label: 상세 본문
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{heading}'
+    fields:
+    - name: heading
+      label: 소제목
+      type: string
+      required: true
+    - name: text
+      label: 설명
+      type: text
+    - name: image
+      label: 사진 또는 GIF
+      type: image
+    - name: caption
+      label: 사진 설명
+      type: string
+    - name: video
+      label: 영상 파일
+      type: file
+      options:
+        extensions:
+        - mp4
+        - webm
+    - name: link
+      label: 외부 영상 링크
+      type: string
+      pattern: ^https?://.+
+- name: profile
+  label: 첫 화면 소개
+  type: file
+  path: _data/profile.json
+  format: json
+  fields:
+  - name: summary
+    label: 소개 문구
+    type: text
+    required: true
