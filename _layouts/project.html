@@ -39,8 +39,10 @@
 for (const button of document.querySelectorAll('.motion-toggle')) {
   const image = button.previousElementSibling;
   const animation = image.src;
+  const fullSize = button.parentElement.querySelector('.figure-original');
   function showMotion(playing) {
     image.src = playing ? animation : button.dataset.still;
+    if (fullSize) fullSize.href = image.src;
     button.textContent = playing ? '정지 화면 보기' : '애니메이션 재생';
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) showMotion(false);

@@ -1,5 +1,9 @@
 <aside aria-label="포트폴리오 메뉴" class="sidebar">
-<div class="identity"><strong>이현주</strong><span>Semiconductor Process Engineer</span></div>
+<div class="nav-bar">
+<a class="identity" href="{{ "/" | relative_url }}#overview"><strong>이현주</strong><span>Semiconductor Process Engineer</span></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="portfolio-menu" hidden>목차<span aria-hidden="true"></span></button>
+</div>
+<div id="portfolio-menu" class="nav-panel">
 <div class="side-label">CONTENTS</div>
 <nav aria-label="섹션 이동" class="nav">
 <a href="{{ "/" | relative_url }}#overview">소개</a>
@@ -20,4 +24,33 @@
 </nav>
 <div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?board=jobs">반도체 공정기술 채용</a><a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?board=training">공정·장비 교육</a><a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?board=tech">TechInsights 기술 알림</a></nav>
 <div class="side-end"><a href="mailto:outlord@naver.com">outlord@naver.com</a><small>Engineering portfolio · 2026</small></div>
+</div>
 </aside>
+<script>
+(() => {
+  const sidebar = document.querySelector('.sidebar');
+  const button = sidebar.querySelector('.nav-toggle');
+  const mobile = window.matchMedia('(max-width: 820px)');
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    sidebar.classList.toggle('menu-open', open);
+  }
+  sidebar.classList.add('interactive-nav');
+  button.hidden = false;
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') === 'false'));
+  document.addEventListener('click', (event) => {
+    if (!sidebar.contains(event.target) || event.target.closest('a')) setOpen(false);
+  });
+  sidebar.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !sidebar.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobile.matches && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', () => setOpen(false));
+  window.addEventListener('pageshow', () => setOpen(false));
+})();
+</script>

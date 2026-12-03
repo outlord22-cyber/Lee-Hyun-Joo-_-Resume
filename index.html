@@ -21,6 +21,12 @@ layout: null
 <p class="role">Semiconductor Process Engineer</p>
 <p class="summary">{{ site.data.profile.summary | escape }}</p>
 <div class="contact-top"><span>경기도 · 대한민국</span><span>한양대학교 전기공학과 석사과정</span><a href="mailto:outlord@naver.com">이메일 문의</a></div>
+<nav class="project-shortcuts" aria-label="주요 프로젝트 바로가기">
+{% assign featured = site.projects | sort: "order" %}
+{% for project in featured %}
+<a class="process-{{ project.url | split: "/" | last | remove: ".html" | escape }}" href="{{ project.url | relative_url | escape }}">{{ project.title | escape }}</a>
+{% endfor %}
+</nav>
 </header>
 <section aria-labelledby="skills-title" class="section" id="skills">
 <div class="section-title"><h2 id="skills-title">핵심 보유 스킬</h2><span class="en">Core skills</span></div>

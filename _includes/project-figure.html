@@ -3,5 +3,6 @@
   {% if include.step.still and include.step.still != "" %}
   <button class="motion-toggle" type="button" data-still="{{ include.step.still | relative_url | escape }}" hidden>정지 화면 보기</button>
   {% endif %}
+  {% if include.animation %}<a class="figure-original" href="{{ include.step.image | relative_url | escape }}">크게 보기</a>{% endif %}
   {% if include.step.caption %}<figcaption>{{ include.step.caption | escape }}</figcaption>{% endif %}
 </figure>
