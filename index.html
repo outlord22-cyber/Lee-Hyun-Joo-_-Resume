@@ -133,7 +133,27 @@ layout: null
 <p class="note">연구 내용은 수행 중인 실험·분석 범위이며, 가설이나 예정 성과를 확정된 결과로 표기하지 않았습니다.</p>
 </section>
 <section aria-labelledby="study-title" class="section" id="study">
-<div class="section-title"><h2 id="study-title">기술 학습 및 관심 분야</h2><span class="en">Technical notes</span></div>
+<div class="section-title"><h2 id="study-title">기술 학습 자료</h2><span class="en" lang="en">Technical studies</span></div>
+<p class="study-intro">장비에서 관찰한 식각 결과를 메모리 소자의 구조와 수율 관점에서도 해석하기 위해 두 자료를 직접 만들었습니다. 지금도 공정별 사례를 공부하며 내용을 보완하고 있습니다.</p>
+{% for deck in site.data.study_decks %}
+{% assign deck_base = '/media/study/' | append: deck.slug %}
+<article class="study-deck" aria-labelledby="study-{{ deck.slug }}">
+  <h3 id="study-{{ deck.slug }}">{{ deck.title | escape }}</h3>
+  <p>{{ deck.summary | escape }}</p>
+  <details class="study-samples" open>
+    <summary>공개 미리보기 · 3장</summary>
+    <ul>
+      {% for sample in deck.previews %}
+      {% assign preview_url = deck_base | append: '-' | append: sample.page | append: '.webp' | relative_url %}
+      <li><a href="{{ preview_url | escape }}"><img src="{{ preview_url | escape }}" alt="" width="1920" height="1080" loading="lazy"><span>{{ sample.page }}쪽 · {{ sample.label | escape }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </details>
+  <a class="study-full" href="{{ deck_base | append: '.pdf' | relative_url | escape }}" aria-label="{{ deck.title | escape }} 전체 {{ deck.count }}장 PDF 열기 (비밀번호 필요)">전체 {{ deck.count }}장 보기 <span>PDF · 비밀번호 필요</span></a>
+</article>
+{% endfor %}
+<p class="note study-attachment">각 PDF에는 직접 작성한 PowerPoint 원본도 첨부했습니다.</p>
+<h3>학습 분야</h3>
 <ul class="study-list">
 <li><strong>Plasma Physics</strong><span>Electron Heating, ICP/CCP, Sheath, Ion Energy, Radical Generation, Surface Reaction</span></li>
 <li><strong>Dry Etch &amp; Memory Process</strong><span>Chemical vs Ion-assisted Etch, Etch Rate·Selectivity·Anisotropy, ARDE/HARC Profile, DRAM Capacitor·3D NAND 공정</span></li>

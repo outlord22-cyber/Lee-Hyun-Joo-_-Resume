@@ -1,0 +1,22 @@
+- title: 메모리 반도체 구조와 제조 공정
+  slug: memory
+  count: 136
+  summary: DRAM 셀에서 축전기를 만드는 순서, 3D NAND에서 채널 홀을 식각하는 이유, HBM에서 DRAM 다이를 쌓고 연결하는 방식을 구조별로 정리했습니다. 수율 이상 사례에서는 불량 맵의 패턴을 보고 어떤 계측값과 장비 이력을 확인할지 짚었습니다.
+  previews:
+    - page: 7
+      label: DRAM 축전기가 만들어지는 순서
+    - page: 64
+      label: HBM의 DRAM 적층 구조와 베이스 다이
+    - page: 120
+      label: 불량 맵에서 공정 원인을 좁히는 과정
+- title: Dry Etch 형상 해석과 공정 편차 진단
+  slug: dry-etch
+  count: 77
+  summary: 이온·라디칼·측벽 보호막이 식각 형상을 어떻게 바꾸는지 정리하고, 채널 홀의 깊이에 따라 CD를 읽는 법을 도식화했습니다. CD가 변하는 사례에서는 챔버 Seasoning과 온도의 영향을 구분할 비교 실험을 설계했습니다.
+  previews:
+    - page: 23
+      label: 이온·라디칼·보호막과 식각 형상
+    - page: 32
+      label: 채널 홀 깊이별 CD 측정 위치
+    - page: 50
+      label: Seasoning과 온도 효과를 분리하는 실험 설계
