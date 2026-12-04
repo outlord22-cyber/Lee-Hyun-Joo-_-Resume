@@ -30,7 +30,8 @@ steps:
   - SiH 라디칼 · SiH 발광 세기를 Ar 기준 발광 세기로 나눈 비율(SiH/Ar_acti)이 서서히 상승한 뒤 일정해지는 구간을 확인했습니다. 이를 통해 SiH₄ 공급 중 SiH 상대 발광이 안정되는 시점을 구분했습니다.
   - 증착 종료점(EPD) · 현재 확보한 지표는 발광의 안정화 시점입니다. 이를 증착 종료 기준으로 쓰려면 반복 공정에서 신호 변화가 목표한 CNT 표면의 Si 성장 상태와 일치하는지 검증해야 합니다.
   image: /media/deposition-oes-trend.png
-  caption: 위 그래프의 점은 PPS와 Trap 사이에서 관측한 다섯 피크의 파장 위치입니다. 아래 점선은 SiH/Ar_acti가 상승한 뒤 안정화한 경향을 나타낸 정성 모식도입니다. 증착 종료점(EPD)은 검증 중입니다.
+  mobile_image: /media/deposition-oes-trend-mobile.png
+  image_alt: Five observed OES peaks and the qualitative rise and plateau of the SiH/Ar_acti emission ratio.
 - heading: 연속 피복에서 국소 성장으로
   text: 처음에는 CNT 내부의 1–2 nm 기공을 Si로 채우는 방안을 검토했습니다. 기공보다 목표 입자가 커서 성장 위치를 외부 표면으로 옮겼습니다. SiH₄만 공급했을 때는 Si가 과도하게 성장·응집하며 표면을 넓게 덮는 경향을 보였습니다. 목표는 CNT 줄기를 따라 수 nm 크기의 Si 결절이 서로 떨어져 자라는 형상이었습니다.
 - heading: H₂ 희석비와 공정 압력 조정

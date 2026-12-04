@@ -80,6 +80,12 @@ content:
     - name: image
       label: 사진 또는 GIF
       type: image
+    - name: mobile_image
+      label: 모바일용 이미지
+      type: image
+    - name: image_alt
+      label: 이미지 대체 텍스트
+      type: string
     - name: still
       label: 애니메이션 정지 화면
       type: image
