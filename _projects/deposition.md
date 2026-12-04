@@ -21,6 +21,14 @@ steps:
     value: 10 slm
   - label: TEM 관찰 결과
     value: CNT 외부 표면에 약 3–4 nm Si 결절이 분산 성장
+- heading: OES로 확인한 Plasma 안정화 구간과 Si 계열 발광 변화
+  anchor: oes-monitoring
+  text: PPS 출구와 분말 회수 Trap 사이의 OES 포트에서 분광기의 전체 측정 파장 범위를 스캔했습니다. 주요 피크를 선정한 뒤, 시간에 따른 발광 세기 변화를 비교해 증착 중 Plasma가 안정되는 구간을 찾았습니다.
+  points:
+  - 방전 상태 · 750.5, 763.5, 707 nm에서 관측한 Ar I 인접 피크와 656.6 nm의 Hα 인접 피크를 추적해 발광 변동이 잦아드는 구간을 확인했습니다.
+  - SiH₄ 분해와 CNT 유입 · 251.1 nm 피크를 원자 Si 발광 후보로 추적했습니다. CNT 투입 시 관찰한 신호 변화를 SiH₄ 분해 상태와 CNT의 반응부 유입을 살피는 간접 지표로 활용했습니다.
+  - SiH 라디칼 · SiH 발광 세기를 Ar 기준 발광 세기로 나눈 비율(SiH/Ar_acti)이 서서히 상승한 뒤 일정해지는 구간을 확인했습니다. 이를 통해 SiH₄ 공급 중 SiH 상대 발광이 안정되는 시점을 구분했습니다.
+  - 증착 종료점(EPD) · 현재 확보한 지표는 발광의 안정화 시점입니다. 이를 증착 종료 기준으로 쓰려면 반복 공정에서 신호 변화가 목표한 CNT 표면의 Si 성장 상태와 일치하는지 검증해야 합니다.
 - heading: 연속 피복에서 국소 성장으로
   text: 처음에는 CNT 내부의 1–2 nm 기공을 Si로 채우는 방안을 검토했습니다. 기공보다 목표 입자가 커서 성장 위치를 외부 표면으로 옮겼습니다. SiH₄만 공급했을 때는 Si가 과도하게 성장·응집하며 표면을 넓게 덮는 경향을 보였습니다. 목표는 CNT 줄기를 따라 수 nm 크기의 Si 결절이 서로 떨어져 자라는 형상이었습니다.
 - heading: H₂ 희석비와 공정 압력 조정
@@ -36,6 +44,12 @@ steps:
 - heading: 공개 특허에서 확인한 PPS 관련 방전 구조
   text: NPP의 배기가스 처리용 Plasma 특허 KR102017811B1에는 페라이트 코어와 1차 권선이 토로이달 방전 채널에 전력을 유도 결합하고, 별도 Ignition 전극이 초기 방전을 돕는 실시예가 있습니다. 프로젝트에 사용한 PPS 모델의 내부 도면은 확인되지 않아 상단 애니메이션에는 분말이 통과하는 방전 영역을 표시했습니다.
 references:
+- label: NIST · 중성 Si의 251 nm 부근 기준 발광선
+  url: https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable2.htm
+- label: NIST · 중성 Ar의 기준 발광선
+  url: https://physics.nist.gov/PhysRefData/Handbook/Tables/argontable3_a.htm
+- label: NIST · 수소의 기준 발광선
+  url: https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm
 - label: NPP 특허 KR102017811B1 · 유도 결합 방전 채널과 초기 Ignition 전극
   url: https://patents.google.com/patent/KR102017811B1/ko
 menu_order: 3
