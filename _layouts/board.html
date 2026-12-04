@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | escape }} | 이현주 · Semiconductor Process Engineer</title>
+  <link rel="stylesheet" href="{{ '/resume.css' | relative_url }}">
+</head>
+<body>
+<div class="layout">
+  {% include sidebar.html %}
+  <main class="main board-page">
+    <header class="intro"><h1>{{ page.title | escape }}</h1></header>
+    {{ content }}
+  </main>
+</div>
+</body>
+</html>

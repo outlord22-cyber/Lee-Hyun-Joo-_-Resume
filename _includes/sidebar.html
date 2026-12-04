@@ -18,11 +18,11 @@
 <a href="{{ "/" | relative_url }}#subprojects">서브프로젝트</a>
 <a href="{{ "/" | relative_url }}#research">연구</a>
 <a href="{{ "/" | relative_url }}#study">기술 학습 자료</a>
-<a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?view=papers">연구 참고문헌</a>
-<a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?view=certificates">수료증 및 활동 증빙</a>
+<a href="{{ '/boards/papers.html' | relative_url }}"{% if page.url == '/boards/papers.html' %} aria-current="page"{% endif %}>연구 참고문헌</a>
+<a href="{{ '/boards/certificates.html' | relative_url }}"{% if page.url == '/boards/certificates.html' %} aria-current="page"{% endif %}>수료증 및 활동 증빙</a>
 <a href="{{ "/" | relative_url }}#education">학력 및 연락처</a>
 </nav>
-<div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?board=jobs">반도체 공정기술 채용</a><a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?board=training">공정·장비 교육</a><a href="https://hyunjoo-plasma-portfolio.outgoinglatte8.chatgpt.site/?board=tech">TechInsights 기술 알림</a></nav>
+<div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="{{ '/boards/jobs.html' | relative_url }}"{% if page.url == '/boards/jobs.html' %} aria-current="page"{% endif %}>반도체 공정기술 채용</a><a href="{{ '/boards/training.html' | relative_url }}"{% if page.url == '/boards/training.html' %} aria-current="page"{% endif %}>공정·장비 교육</a><a href="{{ '/boards/tech.html' | relative_url }}"{% if page.url == '/boards/tech.html' %} aria-current="page"{% endif %}>TechInsights 기술 알림</a></nav>
 <div class="side-end"><a href="mailto:outlord@naver.com">outlord@naver.com</a><small>Engineering portfolio · 2026</small></div>
 </div>
 </aside>
