@@ -194,8 +194,13 @@ figcaption, .detail, .note { font-size: 13px; }
 .project-step figure, .project-step video { margin: 14px 0 4px; }
 #oes-monitoring picture { display: block; max-width: 600px; }
 #oes-monitoring picture img { width: 100%; }
+#source-performance figure { max-width: 722px; }
+#source-performance picture img { width: 100%; aspect-ratio: auto 722 / 250; }
+#source-performance figcaption { margin-top: 8px; }
 @media (max-width: 580px) {
   #oes-monitoring picture { max-width: 352px; }
+  #source-performance figure { max-width: 376px; }
+  #source-performance picture img { aspect-ratio: auto 356 / 510; }
 }
 
 .motion-toggle { margin: 8px 0; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--green); font: inherit; font-size: 13px; cursor: pointer; }

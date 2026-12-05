@@ -20,9 +20,13 @@ steps:
   - label: 코어 온도
     text: 페라이트 코어에 열전대를 부착해 공정 중 온도를 측정했습니다. 코어 온도가 관리 범위를 벗어나는지 확인해 과열이 분해 성능 저하에 영향을 줬을 가능성을 검토했습니다.
   - label: 내부 코팅
-    text: O₂ Passivation 전후에 NF₃ 분해율을 비교했습니다. 내부 표면을 처리한 뒤 분해율이 회복된 점이 코팅 상태를 의심한 가장 직접적인 근거였습니다.
+    text: NF₃ 공정을 연속으로 진행하면 분해율이 떨어져 낮은 수준에 머물렀습니다. 공정 중간에 O₂ Passivation을 적용한 경우에는 NF₃ 공정을 재개할 때마다 분해율이 회복되는 경향을 관찰했습니다.
   finding: O₂ Passivation 후 NF₃ 분해율 회복
-  outcome: 이 변화와 RF·코어 온도 측정 결과를 종합해 내부 코팅 열화를 주원인으로 판단했습니다. 고객 기술 미팅에서 아노다이징 코팅을 PEO 코팅으로 변경하는 방안과 Recipe 개선안을 제시하고, 후속 식각률 평가와 제품 재납품까지 담당했습니다.
+  outcome: 표면 처리 후의 분해율 회복과 RF·코어 온도 측정 결과를 종합해 내부 코팅 열화를 주원인으로 판단했습니다. 고객사에 내부 코팅과 공정 조건의 개선안을 제시하고, 후속 식각률 평가와 제품 재납품까지 담당했습니다.
+  image: /media/nf3-passivation.webp
+  mobile_image: /media/nf3-passivation-mobile.webp
+  image_alt: NF₃ 연속 공정에서는 분해율이 낮아진 상태가 이어집니다. O₂ Passivation을 간헐적으로 적용하면 NF₃ 공정 재개 후 분해율이 회복됩니다.
+  caption: NF₃ 분해율 변화의 정성 모식도입니다. 노란 띠는 O₂ Passivation 구간, 곡선은 NF₃ 공정 중의 분해율 경향입니다. 처리 횟수와 간격은 예시입니다.
 - heading: 2. Vacuum Line Conductance 개선
   anchor: vacuum-conductance
   text: 2024.03.01–2024.04.01 · Downstream 계측 신호의 재현성 개선
