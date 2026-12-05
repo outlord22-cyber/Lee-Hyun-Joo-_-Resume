@@ -37,7 +37,6 @@ steps:
   image: /media/nf3-passivation.webp
   mobile_image: /media/nf3-passivation-mobile.webp
   image_alt: NF₃ 연속 공정에서는 분해율이 낮아진 상태가 이어집니다. O₂ Passivation을 간헐적으로 적용하면 NF₃ 공정 재개 후 분해율이 회복됩니다.
-  caption: NF₃ 분해율 변화의 정성 모식도입니다. 노란 띠는 O₂ Passivation 구간, 곡선은 NF₃ 공정 중의 분해율 경향입니다. 처리 횟수와 간격은 예시입니다.
 - heading: 2. Vacuum Line Conductance 개선
   anchor: vacuum-conductance
   text: 2024.03.01–2024.04.01 · Downstream 계측 신호의 재현성 개선
