@@ -33,7 +33,15 @@ steps:
   anchor: tgv-etch-result
   text: 400 kHz Plasma 방전을 연속 유지하면서 Etch 5 s → N₂ Blow 10 s를 1 Cycle로 하여 총 40 Cycle 적용. Source–Substrate 거리 15 cm, 200℃ 조건에서 500 μm 두께 Glass 양면 관통, Top 개구부 약 50 μm의 모래시계형 Profile 구현. 정상 영역 대비 식각 선택비 약 5.5:1 (식각률 비)
   image: /media/etching.png
-  caption: Glass TGV Profile · 사용자가 제공한 원본 화면의 도식
+  caption: Glass TGV 양면 식각 후의 모래시계형 단면 도식
+- heading: 홀 형상을 깊이별로 보는 이유
+  anchor: nand-profile-study
+  text: Glass TGV 양면 식각에서는 홀 중앙부로 갈수록 폭이 좁아지는 테이퍼를 완화하기 위해 NF₃ 유량을 단계적으로 높였습니다. 입구 폭만으로는 중앙부가 얼마나 좁아졌는지 알기 어렵습니다.
+  study:
+    deck: memory
+    page: 52
+    label: 3D NAND 채널 홀 해설 보기
+    text: 이 경험을 바탕으로 3D NAND 채널 홀의 상부·중간·하부에서 선폭(CD)을 비교하는 법을 공부했습니다. 중간이 불룩해지는 보잉과 하부로 갈수록 좁아지는 테이퍼를 구분하고, 이런 측벽 형상이 후속 증착막의 피복성에 미치는 영향을 정리했습니다.
 - heading: 제품·Recipe별 식각 재현성 검증 및 평가 표준화
   anchor: etch-evaluation
   text: 2024.02.01–2024.03.02 · Plasma Source 제품과 Etch Recipe를 바꿔가며 4인치 SiO₂ Wafer를 식각했습니다. 조건 변경 후에는 Chamber Seasoning 상태를 확인한 뒤 같은 Recipe로 식각을 반복해 공정 재현성을 검증했습니다.

@@ -104,13 +104,22 @@ h3 { font-size: 16px; line-height: 1.55; }
 .summary { max-width: 70ch; margin-top: 16px; }
 .highlights { margin-top: 20px; }
 .highlights h2 { padding: 8px 12px; background: #e9eeec; border-left: 4px solid var(--green); border-radius: 4px; }
-.highlights ul { list-style: none; padding: 0; }
-.highlights li { border-bottom: 1px solid var(--line); }
-.highlights a { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 10px 8px; text-decoration: none; }
-.highlights strong { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-.highlights a:is(:hover, :focus-visible) { background: var(--sage); }
+.highlights ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; list-style: none; padding: 0; }
+.highlights a {
+  display: block; height: 100%; padding: 13px 16px; color: var(--text); background: white;
+  border: 1px solid var(--process-border); border-radius: 8px; text-decoration: none;
+}
+.highlights strong { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--process-accent); }
+.highlights strong::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.highlights strong::after {
+  content: ""; width: 7px; height: 7px; margin-left: auto;
+  border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg);
+}
+.highlights span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.65; text-wrap: pretty; }
+.highlights a:is(:hover, :focus-visible) { background: var(--process-bg); border-color: var(--process-accent); }
 @media (max-width: 620px) {
-  .highlights a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .highlights ul { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .highlights a { padding: 10px 13px; }
 }
 .contact-top, .bottom, .section-title, .employer-line, .career-case-head, .research-head, .edu-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .contact-top { margin-top: 18px; color: var(--muted); font-size: 13px; }
@@ -156,6 +165,32 @@ figcaption, .detail, .note { font-size: 13px; }
 .case-link, .case-notes summary { display: inline-block; padding: 4px 0; color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .case-notes summary { display: list-item; width: fit-content; cursor: pointer; }
 .project-step p { white-space: pre-line; }
+.evidence-title { margin-top: 18px; font-size: 15px; }
+.case-details { margin-top: 10px; background: white; border: 1px solid var(--process-border, var(--line)); border-radius: 8px; }
+.case-details details + details { border-top: 1px solid var(--process-border, var(--line)); }
+.case-details summary {
+  position: relative; min-height: 44px; padding: 11px 40px 11px 14px; cursor: pointer;
+  color: var(--process-accent, var(--green)); font-size: 14px; font-weight: 600; list-style: none;
+}
+.case-details summary::-webkit-details-marker { display: none; }
+.case-details summary::after {
+  content: ""; position: absolute; top: 50%; right: 17px; width: 7px; height: 7px;
+  border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-70%) rotate(45deg);
+}
+.case-details details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+.case-details summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.case-details summary span { display: inline-block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.case-details p, .case-preview { padding: 0 14px 14px; }
+.case-result { margin-top: 12px; padding: 13px 15px; background: var(--process-bg, var(--sage)); border-radius: 8px; }
+.case-result strong { color: var(--process-accent, var(--green)); }
+.case-result p, .study-context { margin-top: 5px; }
+.case-preview a { font-size: 13px; color: var(--process-accent, var(--green)); }
+.case-preview a + a { display: inline-block; margin-left: 10px; }
+.case-preview img { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 4px; }
+@media print {
+  .highlights li, .case-details details { break-inside: avoid; }
+  .case-details details::details-content { content-visibility: visible; }
+}
 .project-step figure, .project-step video { margin: 14px 0 4px; }
 #oes-monitoring picture { display: block; max-width: 600px; }
 #oes-monitoring picture img { width: 100%; }

@@ -9,7 +9,7 @@
 <body>
 <div class="layout">
 {% include sidebar.html %}
-<main class="main project-content">
+<main class="main project-content process-{{ page.url | split: '/' | last | remove: '.html' | escape }}">
 <a class="back" href="../index.html#career">주요 경력으로 돌아가기</a>
 <header><h1>{{ page.display_title | default: page.title | escape }}</h1><p class="gas">{{ page.gas | escape }}</p><time>{{ page.period | escape }}</time></header>
 {% for step in page.steps %}
@@ -22,6 +22,41 @@
 {% if step.text %}<p>{{ step.text | escape }}</p>{% endif %}
 {% if step.points and step.points.size > 0 %}
 <ol class="principle-list">{% for point in step.points %}<li>{{ point | escape }}</li>{% endfor %}</ol>
+{% endif %}
+{% if step.evidence and step.evidence.size > 0 %}
+{% if step.evidence_title %}<h3 class="evidence-title">{{ step.evidence_title | escape }}</h3>{% endif %}
+<div class="case-details">
+  {% for item in step.evidence %}
+  <details>
+    <summary>{{ item.label | escape }}</summary>
+    <p>{{ item.text | escape }}</p>
+  </details>
+  {% endfor %}
+</div>
+{% endif %}
+{% if step.finding.size > 0 or step.outcome.size > 0 %}
+<div class="case-result">
+  {% if step.finding.size > 0 %}<strong>{{ step.finding | escape }}</strong>{% endif %}
+  {% if step.outcome.size > 0 %}<p>{{ step.outcome | escape }}</p>{% endif %}
+</div>
+{% endif %}
+{% if step.study.deck %}
+{% assign deck = site.data.study_decks | where: "slug", step.study.deck | first %}
+{% assign preview_page = step.study.page | plus: 0 %}
+{% assign preview = deck.previews | where: "page", preview_page | first %}
+{% if preview %}
+{% assign slide_url = '/media/study/' | append: deck.slug | append: '-' | append: preview.page | append: '.webp' | relative_url %}
+<p class="study-context">{{ step.study.text | escape }}</p>
+<div class="case-details">
+  <details>
+    <summary>{{ step.study.label | escape }} <span>자기주도 학습 · PDF {{ preview.page }}쪽</span></summary>
+    <div class="case-preview">
+      <a href="{{ slide_url | escape }}"><img src="{{ slide_url | escape }}" alt="{{ preview.label | escape }}" width="1920" height="1080" loading="lazy">크게 보기</a>
+      <a href="{{ '/' | relative_url }}#study-{{ deck.slug | escape }}">{{ deck.title | escape }} 자료 보기</a>
+    </div>
+  </details>
+</div>
+{% endif %}
 {% endif %}
 {% if step.image and step.image != "" and image_type != 'gif' %}{% include project-figure.html step=step %}{% endif %}
 {% if step.measurements and step.measurements.size > 0 %}
