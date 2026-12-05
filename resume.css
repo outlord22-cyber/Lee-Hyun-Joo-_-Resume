@@ -101,7 +101,14 @@ h1 { margin: 12px 0; font-size: clamp(28px,3vw,38px); line-height: 1.2; letter-s
 h2 { font-size: clamp(18px,1.8vw,22px); line-height: 1.45; }
 h3 { font-size: 16px; line-height: 1.55; }
 .role { font-size: clamp(15px,1.4vw,17px); font-weight: 600; }
-.summary { max-width: 70ch; margin-top: 16px; }
+.intro .summary {
+  max-width: 48rem;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
 .highlights { margin-top: 20px; }
 .highlights h2 { padding: 8px 12px; background: #e9eeec; border-left: 4px solid var(--green); border-radius: 4px; }
 .highlights ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; list-style: none; padding: 0; }
@@ -266,7 +273,6 @@ figcaption, .detail, .note { font-size: 13px; }
   .intro, .project-content { border-top: 0; }
   .intro { padding: 24px 0 12px; }
   .intro h1 { margin: 7px 0; font-size: 29px; }
-  .summary { margin-top: 13px; }
   .contact-top { gap: 3px 12px; margin-top: 12px; }
   .project-shortcuts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
   .project-shortcuts a {
