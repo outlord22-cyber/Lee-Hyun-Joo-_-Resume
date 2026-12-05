@@ -4,7 +4,7 @@
 <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="portfolio-menu" hidden>목차<span aria-hidden="true"></span></button>
 </div>
 <div id="portfolio-menu" class="nav-panel">
-<div class="side-label">CONTENTS</div>
+<div class="side-label" lang="en">CONTENTS</div>
 <nav aria-label="섹션 이동" class="nav">
 <a href="{{ "/" | relative_url }}#overview">소개</a>
 <a href="{{ "/" | relative_url }}#skills">핵심 보유 스킬</a>
@@ -19,7 +19,7 @@
 <a href="{{ "/" | relative_url }}#research">연구</a>
 <a href="{{ "/" | relative_url }}#study">기술 학습 자료</a>
 <a href="{{ '/boards/papers.html' | relative_url }}"{% if page.url == '/boards/papers.html' %} aria-current="page"{% endif %}>연구 참고문헌</a>
-<a href="{{ '/boards/certificates.html' | relative_url }}"{% if page.url == '/boards/certificates.html' %} aria-current="page"{% endif %}>수료증 및 활동 증빙</a>
+<a href="{{ '/boards/certificates.html' | relative_url }}"{% if page.url == '/boards/certificates.html' %} aria-current="page"{% elsif page.url == '/boards/idec-memory.html' %} aria-current="location"{% endif %}>수료증 및 활동 증빙</a>
 <a href="{{ "/" | relative_url }}#education">학력 및 연락처</a>
 </nav>
 <div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="{{ '/boards/jobs.html' | relative_url }}"{% if page.url == '/boards/jobs.html' %} aria-current="page"{% endif %}>반도체 공정기술 채용</a><a href="{{ '/boards/training.html' | relative_url }}"{% if page.url == '/boards/training.html' %} aria-current="page"{% endif %}>공정·장비 교육</a><a href="{{ '/boards/tech.html' | relative_url }}"{% if page.url == '/boards/tech.html' %} aria-current="page"{% endif %}>TechInsights 기술 알림</a></nav>
@@ -52,5 +52,34 @@
   });
   mobile.addEventListener('change', () => setOpen(false));
   window.addEventListener('pageshow', () => setOpen(false));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = Array.from(sidebar.querySelectorAll('.nav a[href*="#"]'), link => ({
+      link,
+      section: document.getElementById(link.hash.slice(1))
+    })).filter(item => item.section);
+    if (!sections.length) return;
+
+    let current;
+    function highlightSection() {
+      const offset = mobile.matches ? sidebar.offsetHeight + 30 : 42;
+      let active = sections[0];
+      for (const item of sections) {
+        if (item.section.getBoundingClientRect().top > offset) break;
+        active = item;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        active = sections[sections.length - 1];
+      }
+      if (active.link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = active.link;
+      current.setAttribute('aria-current', 'location');
+    }
+    highlightSection();
+    window.addEventListener('scroll', highlightSection, {passive: true});
+    window.addEventListener('resize', highlightSection);
+    window.addEventListener('pageshow', highlightSection);
+  });
 })();
 </script>
