@@ -126,6 +126,7 @@ layout: null
 <li>진행 단계: 실험과 Simulation을 비교하여 구조적 저감 가능성을 검토 중. 작용 메커니즘의 정량 검증과 설계 조건 일반화는 후속 논문에서 정리 예정</li>
 </ul>
 </details>
+<a class="case-link" href="#particle-draft">연구 논문 초안 보기</a>
 </article>
 <article class="subproject-item">
 <h3 class="subproject-heading">5. Python/Pandas 공정 데이터 정리 자동화<span class="subproject-date">(2026.05.10 ~ 2026.05.13)</span></h3>
@@ -147,6 +148,17 @@ layout: null
 <div class="research-head"><h3>Reverse ESC / Particle Behavior</h3><span>연구 진행 중</span></div>
 <p>Face-up / Face-down 조건에서 입자 부착·탈락을 비교하고 전기장·중력·기류의 역할을 검토합니다.</p>
 <div class="detail">분석 방법: 챔버 실험, COMSOL 기반 구조·입자 거동 검토</div>
+{% assign draft = site.data.particle_draft %}
+<section class="study-deck manuscript" id="particle-draft" aria-labelledby="draft-title">
+  <div class="manuscript-status">연구 논문 초안 · 작성 중</div>
+  <h4 lang="en" id="draft-title">{{ draft.title | escape }}</h4>
+  <p class="note">추가 실험과 분석에 따라 연구 결과와 해석이 달라질 수 있습니다.</p>
+  <details class="study-samples">
+    <summary>초록 첫 문단 미리보기</summary>
+    <blockquote lang="en">{{ draft.abstract | escape }}</blockquote>
+  </details>
+  <a class="study-full" href="{{ '/media/research/particle-draft.pdf' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">초안 전체 {{ draft.pages }}쪽 보기 <span>PDF · 비밀번호 필요</span></a>
+</section>
 </article>
 <p class="note">연구 내용은 수행 중인 실험·분석 범위이며, 가설이나 예정 성과를 확정된 결과로 표기하지 않았습니다.</p>
 </section>

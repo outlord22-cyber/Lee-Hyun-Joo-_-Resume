@@ -316,6 +316,13 @@ figcaption, .detail, .note { font-size: 13px; }
 .study-samples img { width: 100%; margin-bottom: 5px; border: 1px solid var(--line); border-radius: 3px; }
 .study-full { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 8px 12px; background: var(--sage); border: 1px solid #c6d7cd; border-radius: 4px; color: var(--green); font-weight: 600; }
 .study-full span { font-size: 12px; font-weight: 400; }
+.manuscript-status { font-size: 12px; font-weight: 600; color: var(--green); }
+.manuscript h4 { margin: 5px 0; max-width: 65ch; font-size: 15px; line-height: 1.5; text-wrap: balance; }
+.manuscript .note { margin: 5px 0; }
+.manuscript blockquote {
+  margin: 6px 0 12px; padding-left: 14px; border-left: 2px solid #c6d7cd;
+  max-width: 70ch; font-size: 14px; line-height: 1.65; word-break: normal;
+}
 .study-attachment { margin: 10px 0 22px; }
 @media (max-width: 620px) {
   .study-samples ul { grid-template-columns: 1fr; gap: 4px; }
