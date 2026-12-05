@@ -6,7 +6,7 @@ period: 2026.02.01 ~ 2026.08.01
 order: 3
 summary:
 - SiH₄ 단독 조건에서 나타난 과도한 Si 성장과 응집을 줄이기 위해 H₂ 희석비와 공정 압력을 조정했습니다.
-- 0.300 Torr, SiH₄:H₂ = 1:15 조건에서 CNT 표면에 약 3–4 nm의 Si가 결절 형태로 분산 성장한 것을 TEM으로 확인했습니다.
+- 0.300 Torr, SiH₄:H₂ = 1:15 조건에서 CNT 표면에 Si를 증착했습니다. TEM 관찰 결과, 약 2–3 nm 크기의 Si 결절이 표면에 분산되어 있었습니다.
 steps:
 - heading: CNT 표면 형상과 선정 공정 조건
   anchor: growth-result
@@ -20,7 +20,7 @@ steps:
   - label: Ar Carrier 유량
     value: 10 slm
   - label: TEM 관찰 결과
-    value: CNT 외부 표면에 약 3–4 nm Si 결절이 분산 성장
+    value: CNT 외부 표면에 약 2–3 nm 크기의 Si 결절이 분산 성장
 - heading: OES로 확인한 Plasma 안정화 구간과 Si 계열 발광 변화
   anchor: oes-monitoring
   text: PPS 출구와 분말 회수 Trap 사이의 OES 포트에서 분광기의 전체 측정 파장 범위를 스캔했습니다. 주요 피크를 선정한 뒤, 시간에 따른 발광 세기 변화를 비교해 증착 중 Plasma가 안정되는 구간을 찾았습니다.
