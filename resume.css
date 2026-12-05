@@ -181,12 +181,6 @@ figcaption, .detail, .note { font-size: 13px; }
 .case-details summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .case-details summary span { display: inline-block; color: var(--muted); font-size: 12px; font-weight: 400; }
 .case-details p, .case-preview { padding: 0 14px 14px; }
-.research-methods { padding: 0 14px 14px; font-size: 13px; }
-.research-methods table { width: 100%; border-collapse: collapse; text-align: left; }
-.research-methods th, .research-methods td { padding: 6px; border-bottom: 1px solid var(--line); }
-.research-methods thead { color: var(--green); background: var(--sage); }
-.research-methods dl, .research-methods dd { margin: 0; }
-.research-methods dt { margin-top: 12px; font-weight: 600; color: var(--green); }
 .case-result { margin-top: 12px; padding: 13px 15px; background: var(--process-bg, var(--sage)); border-radius: 8px; }
 .case-result strong { color: var(--process-accent, var(--green)); }
 .case-result p, .study-context { margin-top: 5px; }

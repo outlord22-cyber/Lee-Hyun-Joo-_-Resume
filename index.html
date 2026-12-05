@@ -113,17 +113,15 @@ layout: null
 <a class="case-link" href="{{ "/projects/dry-cleaning.html" | relative_url }}#vacuum-conductance">배관 개선 사례 보기</a>
 </article>
 <article class="subproject-item">
-<h3 class="subproject-heading">4. Face-down Plasma Chamber의 입자 부착 연구<span class="subproject-date">(2026.04.01 ~ 진행중)</span></h3>
-<p>웨이퍼 방향과 가스 흐름을 함께 바꾼 Face-down 구조에서 표면 입자 부착이 줄어드는 경향을 SEM으로 확인했습니다.</p>
-<details class="case-notes"><summary>연구 방법과 관찰 결과</summary>
+<h3 class="subproject-heading">4. Face-down Plasma Chamber의 입자 부착 연구<span class="subproject-date">(2026.04.01 ~ 진행 중)</span></h3>
+<p>가스 주입구와 배기구 위치를 고정한 상태에서 웨이퍼 공정면의 방향에 따라 입자 부착 양상이 달라지는지 비교할 계획입니다.</p>
+<details class="case-notes"><summary>실험 설계와 평가 계획</summary>
 <p>한양대학교 Plasma Electronics Lab · Particle Contamination 저감 연구 · 논문 작성 중</p>
 <ul class="subproject-points">
-<li>구조 설계 · 웨이퍼를 챔버 상부 홀더에 Face-down으로 고정하고 가스 주입구와 배기구 위치를 바꿔, 기존 Face-up 구조와 입자 부착 양상을 비교</li>
-<li>실험 조건 구성: Particle Canister, Gas/Exhaust Line 및 Effective Exhaust Conductance를 조정할 수 있는 구조를 마련해 입자 주입 실험의 반복 가능성 확보</li>
-<li>공정 조건별 Plasma 모니터링: ICP Power 100–300 W 범위에서 조건별 Re-matching을 진행하고, Oscilloscope 및 Reflected Power 변화를 통해 Particle 주입 전후 Plasma Disturbance 비교</li>
-<li>실험 관찰: Face-up/Face-down 모두 전기적 변화가 관찰되었으나 Surface Replica Tape·SEM 분석에서는 Face-down 조건의 Wafer 표면 Particle 부착 억제 경향 확인</li>
-<li>해석: COMSOL Multiphysics의 Particle Flow/Trajectory 계산으로 Reverse 구성에서 Particle 이동 경로가 Wafer 부착과 어떻게 연결되는지 분석</li>
-<li>진행 단계: 실험과 Simulation을 비교하여 구조적 저감 가능성을 검토 중. 작용 메커니즘의 정량 검증과 설계 조건 일반화는 후속 논문에서 정리 예정</li>
+<li>실험 구성 · Particle Canister로 입자를 공급하고, 가스 공급량과 유효 배기 컨덕턴스를 조절해 Face-up과 Face-down의 비교 조건을 맞춥니다.</li>
+<li>Plasma 진단 · ICP 전력 100–300 W 범위에서 조건별로 임피던스 정합을 조정하고, 오실로스코프로 입자 주입 전후의 RF 반사전력 파형을 비교할 계획입니다.</li>
+<li>표면 분석 · 웨이퍼 공정면에서 레플리카 테이프로 입자를 포집한 뒤 SEM으로 두 배치의 입자 부착 양상을 비교할 계획입니다.</li>
+<li>해석 · COMSOL로 계산한 입자 이동 경로를 실험 결과와 대조해 전기장·중력·기류의 영향을 검토할 예정입니다.</li>
 </ul>
 </details>
 <a class="case-link" href="#particle-draft">연구 논문 초안 보기</a>
@@ -145,37 +143,16 @@ layout: null
 <div class="detail">주요 분석: Ar I 750.4 · 751.5 · 763.5 · 811.5 nm, RF·압력·가스 로그의 시계열 비교</div>
 </article>
 <article class="research-item" id="particle-research">
-<div class="research-head"><h3>Face-down Plasma Chamber · 웨이퍼 입자 부착 저감</h3><span>연구 진행 중</span></div>
-<p>입자 주입 후 Face-up과 Face-down 구조 모두에서 RF 반사전력 파형이 변했습니다. SEM으로 웨이퍼 표면을 비교한 결과, <strong>Face-down 구조에서 입자가 더 적게 부착되는 경향</strong>을 확인했습니다.</p>
-<div class="case-details">
-  <details>
-    <summary>챔버 구성과 측정 방법 비교</summary>
-    <div class="research-methods">
-      <table aria-label="Face-up과 Face-down 실험의 웨이퍼 배치 및 가스 흐름">
-        <thead><tr><th scope="col">실험 구성</th><th scope="col">Face-up</th><th scope="col">Face-down</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">웨이퍼 위치</th><td>하부 스테이지</td><td>상부 홀더</td></tr>
-          <tr><th scope="row">공정면 방향</th><td>위쪽</td><td>아래쪽</td></tr>
-          <tr><th scope="row">Ar 주입구</th><td>상부</td><td>하부</td></tr>
-          <tr><th scope="row">배기구</th><td>하부</td><td>상부</td></tr>
-        </tbody>
-      </table>
-      <dl>
-        <dt>전기적 응답과 표면 관찰</dt>
-        <dd>오실로스코프로 입자 주입 전후의 RF 반사전력 파형을 관찰했습니다. 4인치 웨이퍼의 공정면에 붙인 레플리카 테이프로 입자를 포집하고 SEM으로 부착 양상을 비교했습니다.</dd>
-        <dt>유동 해석과 후속 검증</dt>
-        <dd>두 실험에서 웨이퍼 방향과 가스 흐름이 함께 바뀌었습니다. COMSOL로 하부에서 주입한 가스가 웨이퍼 중앙에 집중되는지 살펴보고, 기류·중력·전기장이 입자 이동과 부착·탈락에 미치는 영향을 검토하고 있습니다.</dd>
-      </dl>
-    </div>
-  </details>
-</div>
+<div class="research-head"><h3>Reverse ESC / Particle Behavior</h3><span>연구 진행 중</span></div>
+<p>가스 주입구와 배기구 위치를 고정하고, 웨이퍼를 Face-up과 Face-down으로 배치해 입자 부착·탈락 양상을 비교할 계획입니다.</p>
+<div class="detail">평가 계획 · 챔버 실험과 COMSOL 해석을 통해 전기장·중력·기류가 입자 거동에 미치는 영향 검토</div>
 {% assign draft = site.data.particle_draft %}
 <section class="study-deck manuscript" id="particle-draft" aria-labelledby="draft-title">
   <div class="manuscript-status">연구 논문 초안 · 작성 중</div>
   <h4 lang="en" id="draft-title">{{ draft.title | escape }}</h4>
-  <p class="note">추가 실험과 분석에 따라 연구 결과와 해석이 달라질 수 있습니다.</p>
+  <p class="note">초안에 기재된 가스 주입·배기 구성은 현재 실험 계획에 맞춰 수정할 예정입니다. 결과는 아직 검증 전입니다.</p>
   <details class="study-samples">
-    <summary>초록 첫 문단 미리보기</summary>
+    <summary>초록 첫 문장 미리보기</summary>
     <blockquote lang="en">{{ draft.abstract | escape }}</blockquote>
   </details>
   <a class="study-full" href="{{ '/media/research/particle-draft.pdf' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">초안 전체 {{ draft.pages }}쪽 보기 <span>PDF · 비밀번호 필요</span></a>
