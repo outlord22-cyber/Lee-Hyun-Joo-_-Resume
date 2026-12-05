@@ -101,7 +101,7 @@ h1 { margin: 12px 0; font-size: clamp(28px,3vw,38px); line-height: 1.2; letter-s
 h2 { font-size: clamp(18px,1.8vw,22px); line-height: 1.45; }
 h3 { font-size: 16px; line-height: 1.55; }
 .role { font-size: clamp(15px,1.4vw,17px); font-weight: 600; }
-.intro .summary {
+.intro .summary, .employer-copy {
   max-width: 48rem;
   margin-top: 10px;
   color: var(--muted);
