@@ -1,50 +1,116 @@
 {
   "jobs": [
     {
+      "date": "2026-12-05",
+      "title": "Micron 대만 ADT 박막 공정개발 엔지니어",
+      "summary": "대만 타이중에서 첨단 박막 공정 개발·최적화 및 신규 기술 양산 적용을 담당할 엔지니어 모집. 관련 학사 이상 또는 동등 경험과 박막 공정 경험을 요구하며 마감일은 미표기.",
+      "url": "https://micron.eightfold.ai/careers/job/45866606"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "솔브레인멤시스 CMP 공정 엔지니어 경력 채용",
+      "summary": "경기 파주에서 학사 이상·경력 3년 이상 CMP 공정 엔지니어를 모집합니다. 잡코리아 접수는 2027년 1월 4일까지이며 채용 시 조기 마감될 수 있습니다.",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50482895"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Micron 대만 타이난 공정·장비 엔지니어 채용 행사",
+      "summary": "2027년 1월 9일 타이난 채용 행사를 위한 이력서 접수가 시작됐습니다. 공정·장비 엔지니어 등 여러 직무를 모집하며 주야간 12시간 교대근무 조건이 있습니다.",
+      "url": "https://micron.wd1.myworkdayjobs.com/External/job/Tainan-Taiwan/XMLNAME--Micron--1-9--_JR119678"
+    },
+    {
       "date": "2026-12-04",
       "title": "Micron 싱가포르 공정·장비 엔지니어",
-      "url": "https://careers.micron.com/careers/apply?pid=44149611",
-      "summary": "공정·장비 문제 진단, 소재 및 공정 조건 평가·최적화, 신규 장비 검증을 담당하며 공학·이학 학사 이상을 요구합니다. 원문 게시일 및 마감일 미표기로 12월 4일 확인 기준입니다."
+      "summary": "공정·장비 문제 진단, 소재 및 공정 조건 평가·최적화, 신규 장비 검증을 담당하며 공학·이학 학사 이상을 요구합니다. 원문 게시일 및 마감일 미표기로 12월 4일 확인 기준입니다.",
+      "url": "https://careers.micron.com/careers/apply?pid=44149611"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "트리노테크놀로지 전력반도체 생산기술 공정 채용",
+      "summary": "서울 노원구에서 전력반도체 후공정 개발·관리 및 신규제품 공정평가 인력을 모집합니다. 학사 이상, 경력무관이며 2027년 1월 2일 23:59까지 사람인에서 접수합니다.",
+      "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55741865"
     },
     {
       "date": "2026-12-03",
       "title": "Applied Materials 화성 기술제품지원(TPS) 엔지니어",
-      "url": "https://jobs.appliedmaterials.com/job/hwaseong-si/technical-product-support-tps-engineer/95/104117155040",
-      "summary": "고객 장비의 복합 기술 문제 해결, 성능 개선, 신규 하드웨어·공정 검증 및 성능 데이터 분석을 담당하는 정규직 채용입니다. 마감일 및 최소 학력·경력은 공개 JD에 명시되지 않았습니다."
+      "summary": "고객 장비의 복합 기술 문제 해결, 성능 개선, 신규 하드웨어·공정 검증 및 성능 데이터 분석을 담당하는 정규직 채용입니다. 마감일 및 최소 학력·경력은 공개 JD에 명시되지 않았습니다.",
+      "url": "https://jobs.appliedmaterials.com/job/hwaseong-si/technical-product-support-tps-engineer/95/104117155040"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Micron 대만 ID1 Dry Etch Shift PE Engineer",
+      "summary": "대만 타오위안 Fab 11의 Dry Etch 공정 평가·최적화, 수율 개선 및 공정 제어 지원 직무(JR98189)이며 12월 3일 재게시가 확인된다. 학력·경력 및 접수 마감일은 공개 상세 정보에 명시되지 않았다.",
+      "url": "https://micron.wd1.myworkdayjobs.com/en-US/external/job/Taoyuan---Fab-11-Taiwan/ID1-Dry-Etch-Shift-PE-Engineer_JR98189"
     },
     {
       "date": "2026-11-29",
       "title": "SFA반도체 PKG기술팀 Back-End 공정 엔지니어 신입",
-      "url": "https://recruit.sfa.co.kr/sfasemicon/recruit?id=1565",
-      "summary": "천안 1공장 패키지 후공정 관리, 신제품 검토, 수율·불량 개선 정규직 채용으로 학사 이상과 공인어학성적이 필요합니다. 접수는 11월 30일부터 12월 14일 00시까지입니다."
+      "summary": "천안 1공장 패키지 후공정 관리, 신제품 검토, 수율·불량 개선 정규직 채용으로 학사 이상과 공인어학성적이 필요합니다. 접수는 11월 30일부터 12월 14일 00시까지입니다.",
+      "url": "https://recruit.sfa.co.kr/sfasemicon/recruit?id=1565"
+    },
+    {
+      "date": "2026-11-11",
+      "title": "원익IPS 반도체 CVD 공정개발 경력 채용",
+      "summary": "평택 근무 CVD 장비 공정개발·레시피 최적화 및 공정·하드웨어 검증 직무로, 학사 이상 및 관련 경력 3년 이상을 요구한다. 사람인 접수 마감은 2026년 12월 11일 23:59이다.",
+      "url": "https://m.saramin.co.kr/job-search/view?rec_idx=55540975"
+    },
+    {
+      "date": "2026-10-25",
+      "title": "Micron 싱가포르 PCVD 장비개발 엔지니어",
+      "summary": "싱가포르 Fab 10N/X에서 PCVD 장비 개발·검증·최적화 및 양산 이관을 수행하는 직무(JR113533)로, 관련 공학 학사 이상과 반도체 장비 실무 경험을 요구한다. 마감일은 공개 정보에 명시되지 않았다.",
+      "url": "https://micron.wd1.myworkdayjobs.com/external/job/Fab-10NX-Singapore/Engineer--Equipment-Development---PCVD_JR113533"
     }
   ],
   "training": [
     {
       "date": "2026-12-01",
       "title": "한국나노기술원 1월 DRIE·PECVD 오픈팹 장비교육",
-      "url": "https://css.kanc.re.kr/cgnb02/snb05.do?cid=5788&hcid=1995&mode=view",
-      "summary": "2027년 1월 12일 6인치 Si DRIE 및 형상 측정 장비, 1월 20일 8인치 PECVD·W Plasma CVD 장비교육을 각각 3명 모집한다. 신청은 2026년 12월 14일까지이며, 무료 오픈팹 교육은 장비 직접사용 계획이 있는 이용자에 한한다."
+      "summary": "2027년 1월 12일 6인치 Si DRIE 및 형상 측정 장비, 1월 20일 8인치 PECVD·W Plasma CVD 장비교육을 각각 3명 모집한다. 신청은 2026년 12월 14일까지이며, 무료 오픈팹 교육은 장비 직접사용 계획이 있는 이용자에 한한다.",
+      "url": "https://css.kanc.re.kr/cgnb02/snb05.do?cid=5788&hcid=1995&mode=view"
     }
   ],
   "tech": [
     {
+      "date": "2026-12-04",
+      "title": "AMD·TSMC, 미국 A14 공정 적용 계획 공개",
+      "summary": "AMD는 차세대 HPC 제품에 TSMC 애리조나 A14 공정을 활용하고 6세대 EPYC의 2nm 현지 생산을 확대할 계획이라고 밝혔다. TSMC는 12월 4일 애리조나 제5 팹 착공과 첨단 노드·패키징을 포함한 캠퍼스 확장 계획을 발표했다.",
+      "url": "https://newsroom.amd.com/news/amd-tsmc-build-future-advanced-computing-america/"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Taiyo·imec, 300mm 웨이퍼에서 500nm RDL 구현",
+      "summary": "감광성 절연재 FPIM을 이용한 듀얼 다마신 RDL 공정에서 최소 CD 500nm를 구현하고 기존 CMP 및 현상액 등과의 호환성을 확인했다고 EPTC 2026에서 발표했다. 다층 Via 구조와 신뢰성 검증은 후속 과제다.",
+      "url": "https://www.taiyo-hd.co.jp/en/news/news20261204000001/main/0/link/en20261204_01.pdf"
+    },
+    {
       "date": "2026-12-03",
       "title": "후지필름, 감광성 폴리이미드 필름 샘플 생산 개시",
-      "url": "https://www.fujifilm.com/kr/en/news/hq/14262",
-      "summary": "후지필름은 첨단 패키징용 감광성 폴리이미드 필름의 샘플 생산을 시작했다. 회사 발표에 따르면 10 µm 두께에서 직경 7 µm 비아 형성이 가능하고 1/1 µm line/space 배선에서 절연 신뢰성을 확인했다."
+      "summary": "후지필름은 첨단 패키징용 감광성 폴리이미드 필름의 샘플 생산을 시작했다. 회사 발표에 따르면 10 µm 두께에서 직경 7 µm 비아 형성이 가능하고 1/1 µm line/space 배선에서 절연 신뢰성을 확인했다.",
+      "url": "https://www.fujifilm.com/kr/en/news/hq/14262"
     },
     {
       "date": "2026-12-03",
       "title": "GlobalFoundries, 55nm BCD Gen2·BCD-HV 공정 공개",
-      "url": "https://gf.com/news-and-events/news/globalfoundries-expands-industry-leading-bcd-portfolio-with-new-high-density-high-efficiency-platforms-for-intelligent-power-and-mixed-signal-systems/",
-      "summary": "GlobalFoundries는 5~45 V LDMOS 기반 BCD Gen2와 최대 165 V 대응 BCD-HV를 발표했다. BCD-HV는 싱가포르에서 양산 가능하며 Gen2는 2027년 중반 양산 확대 예정이다."
+      "summary": "GlobalFoundries는 5~45 V LDMOS 기반 BCD Gen2와 최대 165 V 대응 BCD-HV를 발표했다. BCD-HV는 싱가포르에서 양산 가능하며 Gen2는 2027년 중반 양산 확대 예정이다.",
+      "url": "https://gf.com/news-and-events/news/globalfoundries-expands-industry-leading-bcd-portfolio-with-new-high-density-high-efficiency-platforms-for-intelligent-power-and-mixed-signal-systems/"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Hitachi High-Tech·Fractilia, CD-SEM 확률적 패턴 편차 계측 자동화",
+      "summary": "CD-SEM과 계측 소프트웨어를 통합해 영상 잡음을 분리하고 LER·LWR·LCDU를 자동 정량화하는 공동 개발을 시작했다. 향후 PoC를 통해 통합 워크플로의 계측 결과를 검증할 예정이다.",
+      "url": "https://www.hitachi-hightech.com/global/en/news/nr20261203.html"
     },
     {
       "date": "2026-12-02",
       "title": "IBM·ASML, Albany High-NA EUV 첫 웨이퍼 노광",
-      "url": "https://research.ibm.com/blog/first-light-brings-high-na-euv-research-to-albany",
-      "summary": "IBM Research는 NY Creates Albany 연구센터의 ASML High-NA EUV 장비가 첫 광 발생과 웨이퍼 노광을 달성했다고 발표했다. NA 0.55 시스템의 패턴 정밀도 검증 및 레지스트·마스크·계측 통합 연구가 이어진다."
+      "summary": "IBM Research는 NY Creates Albany 연구센터의 ASML High-NA EUV 장비가 첫 광 발생과 웨이퍼 노광을 달성했다고 발표했다. NA 0.55 시스템의 패턴 정밀도 검증 및 레지스트·마스크·계측 통합 연구가 이어진다.",
+      "url": "https://research.ibm.com/blog/first-light-brings-high-na-euv-research-to-albany"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Nature, III-V/SiN 웨이퍼급 이종 광집적 플랫폼 발표",
+      "summary": "연구진은 파운드리 제작 SiN 광회로에 III-V 반도체층을 직접 접합해 1560nm에서 층간 결합 손실 0.025dB 미만을 시연했다. 능동 광소자와 저손실 수동 회로의 통합 가능성을 제시했으며 대량생산 이전 추가 검증이 필요하다.",
+      "url": "https://www.nature.com/articles/s41586-026-11355-0"
     }
   ]
 }

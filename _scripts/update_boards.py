@@ -1,0 +1,234 @@
+"""Collect official public notices for the three GitHub Pages boards."""
+import json
+import re
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+from lxml import html
+
+DATA = Path(__file__).resolve().parents[1] / "_data" / "board_alerts.json"
+AMAT = "https://jobs.appliedmaterials.com/location/south-korea-jobs/95/1835841/2"
+LAM = "https://opportunities.lamresearch.com/search/?q=&locationsearch=Korea"
+KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
+NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
+TECH = "https://www.techinsights.com/resources/blogs"
+
+JOB = re.compile(r"process|공정|application engineer|product support|technical support engineer|equipment engineer|장비기술|metrology|defect inspection|\b(?:etch|deposition|lithography|FPE|TPS|TSE)\b", re.I)
+SKIP_JOB = re.compile(r"technician|field service|software|sales|intern(?:ship)?\b|인턴", re.I)
+TRAINING = re.compile(r"반도체|장비|공정|오픈팹|패키징|나노|Etch|CVD|CMP|리소그래피", re.I)
+SKIP_TRAINING = re.compile(r"\[마감\]|모집\s*종료|취업준비생\s*전용|미취업자\s*(?:전용|대상)|선발\s*결과")
+TECH_TOPIC = re.compile(r"semiconductor|advanced packaging|manufacturing|lithograph|teardown|\b(?:wafer|DRAM|NAND|HBM|fab|chiplet|CMOS)\b", re.I)
+
+# Labels are shown only if the corresponding expression occurs in the source.
+JD_TOPICS = [
+    (r"process (development|improvement)|develop.{0,15}processes", "공정 개발·개선"),
+    (r"analy[sz]e (?:test |process )?data|data analysis", "데이터 분석"),
+    (r"customer demo", "고객 데모 평가"), (r"troubleshoot", "문제 진단"),
+    (r"escalation", "고객 기술 이슈 대응"), (r"metrology", "계측"),
+    (r"\byield\b", "수율"), (r"calibrat", "장비 교정"),
+    (r"deposition", "증착"), (r"\betch(?:ing)?\b", "식각"),
+]
+TECH_TOPICS = [
+    (r"glass.core|glass substrate", "유리 기판"), (r"advanced packaging", "첨단 패키징"),
+    (r"\bHBM\b", "HBM"), (r"\bDRAM\b", "DRAM"), (r"\bNAND\b", "NAND"),
+    (r"lithograph|\bEUV\b", "노광"), (r"\byield\b", "수율"), (r"chiplet", "칩렛"),
+    (r"\bCMOS\b", "CMOS"), (r"sensor", "센서"), (r"teardown", "제품 분해 분석"),
+    (r"emission|carbon", "탄소 배출"), (r"manufactur|\bfab\b", "반도체 제조"),
+]
+
+
+def clean(value):
+    return " ".join(value.split())
+
+
+def text(node, xpath):
+    return clean(node.xpath("string(" + xpath + ")"))
+
+
+def topics(evidence, patterns):
+    return [label for pattern, label in patterns if re.search(pattern, evidence, re.I)][:3]
+
+
+def canonical(url):
+    parts = urlsplit(url)
+    query = [(k, v) for k, v in parse_qsl(parts.query)
+             if k not in {"page", "utm_source", "utm_medium", "utm_campaign"}]
+    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path.rstrip("/"),
+                       urlencode(sorted(query)), ""))
+
+
+def identity(url):
+    parts = urlsplit(canonical(url))
+    if parts.hostname in {"jobs.appliedmaterials.com", "opportunities.lamresearch.com"}:
+        last = parts.path.rsplit("/", 1)[-1]
+        if last.isdigit():
+            return (parts.hostname, last)
+    return canonical(url)
+
+
+def same_site(base, href):
+    url = urljoin(base, href)
+    parts = urlsplit(url)
+    if not href or parts.scheme != "https" or parts.netloc != urlsplit(base).netloc:
+        raise ValueError("Invalid source link")
+    return url
+
+
+def fetch(url):
+    for attempt in range(2):
+        try:
+            request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PublicNoticeReader/1.0)",
+                                            "Accept": "text/html"})
+            with urlopen(request, timeout=15) as response:
+                return html.fromstring(response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
+        except OSError:
+            if attempt:
+                raise
+            time.sleep(1)
+
+
+def rows(document, xpath):
+    matches = document.xpath(xpath)
+    if not matches:
+        raise ValueError("Public listing layout changed or empty")
+    return matches
+
+
+def job_pages(start, is_lam):
+    url = start
+    visited = set()
+    while url and url not in visited and len(visited) < 5:
+        visited.add(url)
+        doc = fetch(url)
+        if is_lam:
+            cards = rows(doc, '//tr[@class="data-row"]')
+            next_links = doc.xpath('//ul[contains(@class,"pagination")]//li[contains(@class,"active")]/following-sibling::li[1]/a/@href')
+        else:
+            cards = rows(doc, '//li[@class="search-results-list__item"]')
+            next_links = doc.xpath('//a[@class="next"]/@href')
+        for card in cards:
+            if is_lam:
+                a = card.xpath('.//a[@class="jobTitle-link"]')[0]
+                location = text(card, './/td[@headers="hdrLocation"]')
+                stamp = text(card, './/td[@headers="hdrDate"]')
+                date = datetime.strptime(stamp, "%b %d, %Y").date()
+                if not re.search(r"\bKR\b|Korea", location, re.I):
+                    continue
+            else:
+                a = card.xpath('.//a[@data-job-id]')[0]
+                location = text(card, './/*[contains(@class,"job-location")]')
+                stamp = text(card, './/*[contains(@class,"job-date")]')
+                date = datetime.strptime(stamp, "%m/%d/%Y").date()
+            title = clean(a.text_content())
+            if JOB.search(title) and not SKIP_JOB.search(title):
+                yield date, title, same_site(start, a.get("href")), location
+        url = same_site(start, next_links[0]) if next_links else None
+
+
+def training_notices(start, is_nnfc):
+    doc = fetch(start)
+    selector = '//tr[.//*[@data-ntt-id]]' if is_nnfc else '//tr[td[@class="list_title"]/a]'
+    for row in rows(doc, selector):
+        if is_nnfc:
+            title = text(row, './/*[@class="bbs-subject-txt"]')
+            href = "view.do?" + urlencode({"nttId": text(row, './/*[@data-ntt-id]/@data-ntt-id')})
+            stamp = text(row, './/td[@class="regDate"]')
+        else:
+            title = text(row, './/td[@class="list_title"]/a')
+            href = text(row, './/td[@class="list_title"]/a/@href')
+            stamp = text(row, './/td[@class="list_date"]').replace(".", "-")
+        if TRAINING.search(title) and not SKIP_TRAINING.search(title):
+            yield datetime.fromisoformat(stamp).date(), title, same_site(start, href), ""
+
+
+def tech_notices():
+    for card in rows(fetch(TECH), '//span[@class="field-content"][h6/a and .//time]'):
+        a = card.xpath('h6/a')[0]
+        title = clean(a.text_content())
+        teaser = text(card, './/p[contains(@class,"blog-text")]')
+        tags = text(card, './/*[@data-topics]/@data-topics')
+        if "Market" in tags.split("|") or not TECH_TOPIC.search(" ".join([title, teaser, tags])):
+            continue
+        stamp = text(card, './/time/@datetime')
+        yield datetime.fromisoformat(stamp).date(), title, same_site(TECH, a.get("href")), teaser
+
+
+def summarize(board, name, title, url, info):
+    if board == "tech":
+        labels = topics(title + " " + info, TECH_TOPICS)
+        sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", info.strip())
+        sentence = next((line for line in sentences if TECH_TOPIC.search(line)), sentences[0])
+        words = sentence.split()
+        excerpt = sentence if len(words) <= 20 else " ".join(words[:20]).rstrip(",;:") + "…"
+        prefix = " · ".join(labels)
+        return " — ".join(part for part in (prefix, excerpt) if part) or title
+    doc = fetch(url)
+    if board == "jobs":
+        evidence = " ".join(el.text_content() for el in doc.xpath(
+            '//*[contains(@class,"ats-description") or @class="jobdescription"]//li')[:12])
+        labels = topics(title + " " + evidence, JD_TOPICS)
+        summary = f"{name}의 {info} 근무 공고입니다."
+        return summary + (" 공고에서 다루는 업무·기술은 " + ", ".join(labels) + "입니다." if labels else "")
+    body = text(doc, '//*[contains(@class,"bbs--view--content") or contains(@class,"board_view_cont")]')
+    if SKIP_TRAINING.search(body):
+        return None
+    period = re.search(r"(?:신청|접수)\s*기간\s*[:：]?\s*([0-9][^■()\n]{4,80})", body or title)
+    if period:
+        return f"{name} 교육 안내입니다. 신청 기간은 {period[1].strip(' .')}입니다."
+    labels = [term for term in ("DRIE", "PECVD", "CMP", "E-beam", "공정 실습", "장비교육") if term.lower() in (title+" "+body).lower()]
+    if labels:
+        return name + "에서 " + "·".join(labels) + " 교육을 안내합니다."
+    return f"{name}의 교육 공지입니다. " + (clean(re.split(r"[.!?]\s", body)[0])[:110] if body and not body.startswith("안녕") else title)
+
+
+def main():
+    sources = [
+        ("jobs", "Applied Materials", lambda: job_pages(AMAT, False)),
+        ("jobs", "Lam Research", lambda: job_pages(LAM, True)),
+        ("training", "한국나노기술원", lambda: training_notices(KANC, False)),
+        ("training", "나노종합기술원", lambda: training_notices(NNFC, True)),
+        ("tech", "TechInsights", tech_notices),
+    ]
+    data = json.loads(DATA.read_text())
+    today = datetime.now(ZoneInfo("Asia/Seoul")).date()
+    errors = []
+    for board, name, collect in sources:
+        seen = {identity(item["url"]) for item in data[board]}
+        count = 0
+        try:
+            for date, title, url, info in collect():
+                key = identity(url)
+                if key in seen or not today - timedelta(days=14) <= date <= today:
+                    continue
+                try:
+                    summary = summarize(board, name, title, url, info)
+                except (OSError, ValueError) as exc:
+                    errors.append(f"{name}: {type(exc).__name__} reading article")
+                    continue
+                if summary:
+                    data[board].append(dict(date=date.isoformat(), title=title, url=url,
+                                            summary=summary, source=name))
+                    seen.add(key)
+                    count += 1
+        except (OSError, ValueError, IndexError) as exc:
+            errors.append(f"{name}: {type(exc).__name__} reading list")
+        print(f"{name}: +{count}")
+    for articles in data.values():
+        articles.sort(key=lambda item: item["date"], reverse=True)
+    result = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    if result != DATA.read_text():
+        temporary = DATA.with_suffix(".tmp")
+        temporary.write_text(result)
+        temporary.replace(DATA)
+    for error in errors:
+        print(error, file=sys.stderr)
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

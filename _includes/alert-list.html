@@ -1,8 +1,9 @@
+<p class="note">GitHub 자동 수집 · 매일 오전 9시 17분 확인 예정 (한국 시간)</p>
 <div id="board-posts" data-board="{{ page.alert_board | escape }}">
   {% assign articles = site.data.board_alerts[page.alert_board] %}
   {% for article in articles %}
   <article class="board-post">
-    <time datetime="{{ article.date | escape }}">{{ article.date | escape }}</time>
+    <time datetime="{{ article.date | escape }}">{{ article.date | escape }}</time>{% if article.source %} · {{ article.source | escape }}{% endif %}
     <h2>{{ article.title | escape }}</h2>
     <p>{{ article.summary | escape }}</p>
     <a href="{{ article.url | escape }}">원문 보기 · {{ article.url | split: '/' | slice: 2 | first | escape }}</a>
@@ -11,5 +12,3 @@
   <p>아직 게시된 알림이 없습니다.</p>
   {% endfor %}
 </div>
-<p id="board-status" class="note" role="status"></p>
-<script src="{{ '/boards/alerts.js' | relative_url }}" defer></script>
