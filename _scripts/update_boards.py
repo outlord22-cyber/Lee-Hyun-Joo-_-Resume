@@ -5,6 +5,7 @@ import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -17,6 +18,16 @@ LAM = "https://opportunities.lamresearch.com/search/?q=&locationsearch=Korea"
 KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
 NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
 TECH = "https://www.techinsights.com/resources/blogs"
+IDEC = "https://www.idec.or.kr/edu/apply/"
+IDEC_NAME = "IDEC 반도체설계교육센터"
+IDEC_SUBJECT = re.compile(
+    r"공정|장비|메모리|소자|반도체.{0,8}(?:소재|물리|측정|테스트|분석)|소재.{0,8}반도체|"
+    r"패키징|패키지|식각|박막|증착|노광|리소그래피|플라즈마|플라스마|수율|결함|불량|신뢰성|"
+    r"웨이퍼|TCAD|낸드|디램|공정통합|파티클|전력반도체|"
+    r"\b(?:NAND|DRAM|HBM|memory|etch(?:ing)?|deposition|plasma|lithography|metrology|"
+    r"semiconductor devices?|semiconductor process(?:ing)?|wafer|packaging|yield|"
+    r"CMP|ALD|CVD|PECVD|TSV|TGV|EUV)\b", re.I)
+
 JOBKOREA = "https://www.jobkorea.co.kr"
 # JobKorea's public search filters: semiconductor/display/optics and process engineers.
 JOBKOREA_SEARCH = {"stext": "반도체 공정엔지니어", "industry": "1000053", "duty": "1000332",
@@ -71,6 +82,10 @@ def canonical(url):
 
 def identity(url):
     parts = urlsplit(canonical(url))
+    if parts.hostname == "www.idec.or.kr" and parts.path == "/edu/apply/view":
+        number = dict(parse_qsl(parts.query)).get("no", "")
+        if number.isdecimal():
+            return (parts.hostname, number)
     if parts.hostname in {"jobs.appliedmaterials.com", "opportunities.lamresearch.com"}:
         last = parts.path.rsplit("/", 1)[-1]
         if last.isdigit():
@@ -239,6 +254,69 @@ def training_notices(start, is_nnfc):
             yield datetime.fromisoformat(stamp).date(), title, same_site(start, href), ""
 
 
+def idec_page(url):
+    request = Request(url, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "text/html"})
+    try:
+        with urlopen(request, timeout=12) as response:
+            return html.fromstring(response.read().decode(response.headers.get_content_charset() or "utf-8"))
+    except OSError as exc:
+        if isinstance(exc, HTTPError) and exc.code not in (500, 502, 503, 504):
+            raise
+    # Read the same public listing if the official host times out from the runner.
+    reader = Request("https://r.jina.ai/" + url, headers={"Accept": "application/json",
+                                                           "X-Respond-With": "html"})
+    with urlopen(reader, timeout=35) as response:
+        data = json.load(response)["data"]
+    if data.get("httpStatus") != 200 or data.get("url") != url or not data.get("html"):
+        raise ValueError("IDEC listing unavailable")
+    return html.fromstring(data["html"])
+
+
+def idec_notices(start, today):
+    url = start
+    page = 1
+    day = today.isoformat()
+    while url:
+        doc = idec_page(url)
+        tables = rows(doc, '//table[.//th[contains(., "강의제목")]]')
+        course_rows = tables[0].xpath('.//tr[td[5]]')
+        if not course_rows and not re.search(r"(없습니다|없음)", clean(tables[0].text_content())):
+            raise ValueError("Unrecognized IDEC course table")
+        has_upcoming_course = False
+        for row in course_rows:
+            campus, mode, title = [text(row, f"td[{n}]").strip("\ufeff ") for n in (1, 2, 3)]
+            dates = re.findall(r"\d{4}-\d{2}-\d{2}", text(row, "td[4]"))
+            if len(dates) != 4:
+                raise ValueError("Missing IDEC course or application dates")
+            first_class, last_class, opens, closes = dates
+            has_upcoming_course |= last_class >= day
+            if text(row, "td[5]") != "신청중" or not opens <= day <= closes or last_class < day:
+                continue
+            if not IDEC_SUBJECT.search(title):
+                continue
+            href = text(row, './/a[contains(@href,"/edu/apply/view/")]/@href')
+            if not href:
+                match = re.search(r"""['"](/edu/apply/view/\?[^'"]+)['"]""", row.get("onclick", ""))
+                if not match:
+                    raise ValueError("Missing IDEC course link")
+                href = match[1]
+            link = same_site(start, href)
+            params = dict(parse_qsl(urlsplit(link).query))
+            if not params.get("no", "").isdecimal():
+                raise ValueError("Missing IDEC course number")
+            # Keep the same course URL as the list, regardless of its pagination.
+            target = {key: params[key] for key in ("no", "type") if key in params}
+            link = urljoin(IDEC, "view/") + "?" + urlencode(target)
+            summary = f"{campus} · {mode} · 교육 {first_class} ~ {last_class}"
+            # The listing gives enrollment dates only. Archive the day first seen open.
+            yield today, title, link, (summary, f"{opens} ~ {closes}")
+        if not has_upcoming_course:
+            return
+        page += 1
+        next_links = doc.xpath('//a[normalize-space(.)=$number]/@href', number=str(page))
+        url = same_site(start, next_links[0]) if next_links else None
+
+
 def tech_notices():
     for card in rows(fetch(TECH), '//span[@class="field-content"][h6/a and .//time]'):
         a = card.xpath('h6/a')[0]
@@ -252,6 +330,18 @@ def tech_notices():
 
 
 def summarize(board, name, title, url, info):
+    if name == IDEC_NAME:
+        summary, period = info
+        try:
+            detail = idec_page(url)
+            cell = detail.xpath('//th[contains(.,"신청 및 취소기간")]/following-sibling::td[1]')
+            if cell:
+                lines = [clean(line) for line in cell[0].itertext() if clean(line)]
+                period = " / ".join(re.sub(r"전\s+체", "전체", line) for line in lines) or period
+        except (OSError, ValueError, KeyError):
+            # The listing still provides the overall opening and closing dates.
+            return f"{summary} · 전체 모집 기간 {period} (대상별 일정은 원문 참고)"
+        return f"{summary} · 신청 {period}"
     if board == "tech":
         labels = topics(title + " " + info, TECH_TOPICS)
         sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", info.strip())
@@ -289,6 +379,8 @@ def main():
         ("jobs", "잡코리아", lambda: jobkorea_notices(today)),
         ("training", "한국나노기술원", lambda: training_notices(KANC, False)),
         ("training", "나노종합기술원", lambda: training_notices(NNFC, True)),
+        ("training", IDEC_NAME, lambda: idec_notices(IDEC + "list/", today)),
+        ("training", IDEC_NAME, lambda: idec_notices(IDEC + "lst2/?type=lst2", today)),
         ("tech", "TechInsights", tech_notices),
     ]
     data = json.loads(DATA.read_text())
