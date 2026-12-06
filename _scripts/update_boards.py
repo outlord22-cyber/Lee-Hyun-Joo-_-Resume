@@ -17,6 +17,13 @@ LAM = "https://opportunities.lamresearch.com/search/?q=&locationsearch=Korea"
 KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
 NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
 TECH = "https://www.techinsights.com/resources/blogs"
+JOBKOREA = "https://www.jobkorea.co.kr"
+# JobKorea's public search filters: semiconductor/display/optics and process engineers.
+JOBKOREA_SEARCH = {"stext": "반도체 공정엔지니어", "industry": "1000053", "duty": "1000332",
+                   "tabType": "recruit", "ord": "RegDtDesc"}
+PORTAL_PROCESS = re.compile(r"식각|증착|노광|계측|수율|반도체\s*분석|박막|유리기판|\b(?:EUV|DRIE|CVD|ALD|CMP|TGV|TSV)\b", re.I)
+PORTAL_EXCLUDE = re.compile(r"영업|소프트웨어|인재풀|유지보수|생산직|오퍼레이터|필드\s*서비스|해외\s*근무", re.I)
+KOREA_REGION = re.compile(r"^(?:대한민국|전국|국내|서울|부산|인천|대구|광주|대전|울산|세종|경기|강원|충[남북청]|전[남북라]|경[남북상]|제주)")
 
 JOB = re.compile(r"process|공정|application engineer|product support|technical support engineer|equipment engineer|장비기술|metrology|defect inspection|\b(?:etch|deposition|lithography|FPE|TPS|TSE)\b", re.I)
 SKIP_JOB = re.compile(r"technician|field service|software|sales|intern(?:ship)?\b|인턴", re.I)
@@ -130,6 +137,92 @@ def job_pages(start, is_lam):
         url = same_site(start, next_links[0]) if next_links else None
 
 
+def jobkorea_search_results(doc):
+    # The public search page embeds each card's posting ID and original date in
+    # its server-rendered search data. Other lists on the page contain ads and companies.
+    for script in doc.xpath('//script[not(@src)]/text()'):
+        prefix = "self.__next_f.push("
+        script = script.strip().rstrip(";")
+        if not script.startswith(prefix) or "JOB_LIST" not in script:
+            continue
+        frame = json.loads(script[len(prefix):-1])
+        if not isinstance(frame, list) or len(frame) < 2 or not isinstance(frame[1], str):
+            continue
+        _, marker, tail = frame[1].partition('"queries":')
+        if marker:
+            queries, _ = json.JSONDecoder().raw_decode(tail.lstrip())
+            for query in queries:
+                if query.get("queryKey", [])[:1] == ["JOB_LIST"]:
+                    result = query["state"].get("data")
+                    if isinstance(result, dict) and isinstance(result.get("content"), list):
+                        return result
+    raise ValueError("JobKorea public search results unavailable")
+
+
+def jobkorea_notices(today):
+    page = 1
+    earliest = today - timedelta(days=14)
+    while True:
+        url = JOBKOREA + "/Search?" + urlencode({**JOBKOREA_SEARCH, "Page_No": page})
+        result = jobkorea_search_results(fetch(url))
+        if result.get("pageNumber") != page - 1:
+            raise ValueError("Unexpected JobKorea results page")
+        dates = []
+        for job in result["content"]:
+            date = datetime.fromisoformat(job["createdAt"]).date()
+            dates.append(date)
+            title = clean(job["title"])
+            if not earliest <= date <= today or SKIP_JOB.search(title) or PORTAL_EXCLUDE.search(title):
+                continue
+            if not (JOB.search(title) or PORTAL_PROCESS.search(title)):
+                continue
+            end = (job.get("applicationPeriod") or {}).get("end")
+            if end and datetime.fromisoformat(end).date() < today:
+                continue
+            posting_id = str(job["id"])
+            if not posting_id.isdecimal():
+                raise ValueError("Invalid JobKorea posting ID")
+            yield date, title, f"{JOBKOREA}/Recruit/GI_Read/{posting_id}", ""
+        if page >= result["totalPages"] or (dates and max(dates) < earliest):
+            return
+        page += 1
+
+
+def jobkorea_summary(doc):
+    now = datetime.now(ZoneInfo("Asia/Seoul"))
+    for raw in doc.xpath('//script[@type="application/ld+json"]/text()'):
+        job = json.loads(raw)
+        if not isinstance(job, dict) or job.get("@type") != "JobPosting":
+            continue
+        employer = job.get("hiringOrganization") or {}
+        company = employer.get("name", "") if isinstance(employer, dict) else ""
+        places = job.get("jobLocation") or []
+        places = places if isinstance(places, list) else [places]
+        locations = []
+        for place in places:
+            address = place.get("address", {}) if isinstance(place, dict) else {}
+            location = (address.get("streetAddress") or address.get("addressRegion") or "") if isinstance(address, dict) else str(address or "")
+            if KOREA_REGION.match(location.strip()):
+                locations.append(" ".join(location.split()[:2]))
+        if not locations:
+            return None
+        fields = [company, " / ".join(dict.fromkeys(locations))]
+        fields.extend(job.get(key) for key in ("experienceRequirements", "educationRequirements"))
+        expires = job.get("validThrough")
+        if expires:
+            deadline = datetime.fromisoformat(expires)
+            if deadline.tzinfo is None:
+                deadline = deadline.replace(tzinfo=now.tzinfo)
+            if deadline.date() < now.date() or ("T" in expires and deadline < now):
+                return None
+            if deadline.year <= now.year + 1:
+                fields.append(f"{deadline:%Y.%m.%d} 마감")
+        return " · ".join(clean(field) for field in fields if isinstance(field, str) and field.strip())
+    if "마감된 공고" in clean(doc.text_content()) or "삭제된 공고" in clean(doc.text_content()):
+        return None
+    raise ValueError("JobKorea posting details unavailable")
+
+
 def training_notices(start, is_nnfc):
     doc = fetch(start)
     selector = '//tr[.//*[@data-ntt-id]]' if is_nnfc else '//tr[td[@class="list_title"]/a]'
@@ -168,6 +261,8 @@ def summarize(board, name, title, url, info):
         prefix = " · ".join(labels)
         return " — ".join(part for part in (prefix, excerpt) if part) or title
     doc = fetch(url)
+    if name == "잡코리아":
+        return jobkorea_summary(doc)
     if board == "jobs":
         evidence = " ".join(el.text_content() for el in doc.xpath(
             '//*[contains(@class,"ats-description") or @class="jobdescription"]//li')[:12])
@@ -187,15 +282,16 @@ def summarize(board, name, title, url, info):
 
 
 def main():
+    today = datetime.now(ZoneInfo("Asia/Seoul")).date()
     sources = [
         ("jobs", "Applied Materials", lambda: job_pages(AMAT, False)),
         ("jobs", "Lam Research", lambda: job_pages(LAM, True)),
+        ("jobs", "잡코리아", lambda: jobkorea_notices(today)),
         ("training", "한국나노기술원", lambda: training_notices(KANC, False)),
         ("training", "나노종합기술원", lambda: training_notices(NNFC, True)),
         ("tech", "TechInsights", tech_notices),
     ]
     data = json.loads(DATA.read_text())
-    today = datetime.now(ZoneInfo("Asia/Seoul")).date()
     errors = []
     for board, name, collect in sources:
         seen = {identity(item["url"]) for item in data[board]}
@@ -215,7 +311,7 @@ def main():
                                             summary=summary, source=name))
                     seen.add(key)
                     count += 1
-        except (OSError, ValueError, IndexError) as exc:
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
             errors.append(f"{name}: {type(exc).__name__} reading list")
         print(f"{name}: +{count}")
     for articles in data.values():
