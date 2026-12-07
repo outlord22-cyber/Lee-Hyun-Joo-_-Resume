@@ -1,4 +1,6 @@
-import { mountLedger } from "./my-space-ledger.js";
+import { mountLedger } from "./my-space-ledger.js?v=2";
+
+import { mountSpending } from "./spending-board.js?v=1";
 
 (() => {
   const id = value => document.getElementById(value);
@@ -51,11 +53,20 @@ import { mountLedger } from "./my-space-ledger.js";
     boardSession = new AbortController();
     const signal = boardSession.signal;
     let ledgerMounted = false;
+    let spendingSession;
+    signal.addEventListener("abort", () => spendingSession?.abort(), {once:true});
     function showSection() {
+      spendingSession?.abort();
+      const inSpending = location.hash === "#spending";
       const inLedger = location.hash === "#money";
-      id("space-home").hidden = inLedger;
+      id("space-home").hidden = inLedger || inSpending;
+      id("spending-panel").hidden = !inSpending;
       id("money-panel").hidden = !inLedger;
-      if (inLedger) {
+      if (inSpending) {
+        spendingSession = new AbortController();
+        mountSpending(id("spending-panel"), key, spendingSession.signal);
+        id("spending-title").focus();
+      } else if (inLedger) {
         if (!ledgerMounted) {
           ledgerMounted = true;
           mountLedger(id("money-panel"), key, signal);

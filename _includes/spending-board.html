@@ -1,0 +1,38 @@
+<section id="spending-panel" class="spend" aria-labelledby="spending-title" hidden>
+  <div class="spend-top"><a href="#home">← 내 공간</a><a href="#money">일일 가계부 ↗</a></div>
+  <header><h2 id="spending-title" tabindex="-1">자금 사용 게시판</h2><p id="spending-period"></p></header>
+  <label class="spend-upload">분석 자료 불러오기
+    <input type="file" id="spending-import" accept=".json,application/json" disabled>
+  </label>
+  <p class="spend-hint" id="spending-file-note">개인용 소비 요약 파일(JSON)을 선택하면 이 브라우저에 암호화해 저장해요.</p>
+  <p id="spending-status" role="status"></p>
+  <div class="spend-controls">
+    <label>연도<select id="spending-year"></select></label>
+    <label>기간<select id="spending-month"></select></label>
+    <label>자료<select id="spending-source"><option value="combined">누적 분석 + 이후 가계부</option><option value="ledger">일일 가계부만</option></select></label>
+  </div>
+  <div id="spending-empty" hidden></div>
+  <div id="spending-content" hidden>
+    <div class="spend-summary">
+      <div><span>순지출</span><strong id="spending-net"></strong></div>
+      <div><span>필수 비용</span><strong id="spending-need"></strong></div>
+      <div><span>줄일 수 있는 비용</span><strong id="spending-flex"></strong></div>
+      <div><span>확인 필요</span><strong id="spending-review"></strong></div>
+    </div>
+    <div class="spend-card">
+      <div class="spend-heading"><h3>월별 지출 흐름</h3><span>막대를 누르면 해당 월로 이동</span></div>
+      <div id="spending-trend" class="spend-trend"></div>
+    </div>
+    <div class="spend-columns">
+      <div class="spend-card"><h3>지출 순위</h3><ol id="spending-ranking"></ol><details id="spending-more"><summary>나머지 순위</summary><ol id="spending-ranking-rest" start="7"></ol></details></div>
+      <div class="spend-card"><h3>비용 성격별 비중</h3><div id="spending-share" class="spend-share" aria-hidden="true"></div><ul id="spending-legend"></ul><p class="spend-hint">필수는 생활 유지·계약에 드는 비용, 줄일 수 있는 비용은 빈도나 금액을 조정할 여지가 있는 지출이에요.</p></div>
+    </div>
+    <div class="spend-card"><h3>반복 소비 습관</h3><div id="spending-habits" class="spend-habits"></div></div>
+    <details class="spend-card" id="spending-edit"><summary>필수·줄일 수 있는 비용 분류 조정</summary>
+      <p class="spend-hint">사용 목적을 아는 항목은 직접 바꿀 수 있어요. 같은 항목의 모든 달에 적용하고 이 브라우저에 저장해요.</p>
+      <label>표시할 항목<select id="spending-bucket"><option value="review">확인 필요</option><option value="need">필수 비용</option><option value="flex">줄일 수 있는 비용</option><option value="all">전체</option></select></label>
+      <div id="spending-items"></div>
+    </details>
+    <p class="spend-hint" id="spending-method"></p>
+  </div>
+</section>

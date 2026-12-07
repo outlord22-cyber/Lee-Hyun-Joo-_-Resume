@@ -1,5 +1,5 @@
 <div id="money-panel" class="ledger" hidden>
-  <a href="#home" class="ledger-back">← 내 공간</a>
+  <a href="#home" class="ledger-back">← 내 공간</a> · <a href="#spending" class="ledger-back">자금 사용 게시판 →</a>
   <h2 tabindex="-1" id="money-title">일일 가계부</h2>
   <div class="ledger-totals">
     <div><span>오늘 쓴 금액</span><strong id="money-today">—</strong></div>
@@ -13,6 +13,7 @@
           <label>날짜<input name="date" type="date" required></label>
           <label>사용 금액 (원)<input name="amount" type="text" inputmode="numeric" placeholder="예: 8,500" required></label>
           <label>분류<select name="category" required></select></label>
+          <label>비용 성격<select name="priority"><option value="review">확인 필요</option><option value="need">필수 비용</option><option value="flex">줄일 수 있는 비용</option></select></label>
           <label>메모 <small>(선택)</small><input name="memo" type="text" maxlength="160" placeholder="예: 점심 식사"></label>
         </div>
         <button type="submit" id="expense-save">지출 저장</button>

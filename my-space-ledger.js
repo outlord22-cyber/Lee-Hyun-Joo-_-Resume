@@ -13,6 +13,7 @@ function validExpense(e) {
   return /^\d{4}-\d{2}-\d{2}$/.test(e.date) && Number.isFinite(+day) && day.toISOString().slice(0,10) === e.date
     && Number.isSafeInteger(e.amount) && e.amount > 0 && e.amount <= 999999999999
     && categories.includes(e.category) && typeof e.memo === "string" && e.memo.length <= 160
+    && (e.priority === undefined || ["need", "flex", "review"].includes(e.priority))
     && Number.isSafeInteger(e.createdAt);
 }
 function cipher(id, iv) {
@@ -48,6 +49,14 @@ function transaction(db, mode, operation) {
   });
 }
 const readAll = db => transaction(db, "readonly", store => store.getAll());
+
+export async function readExpenses(key) {
+  const db = await openDatabase();
+  try {
+    const rows = await readAll(db);
+    return await Promise.all(rows.map(row => decrypt(key, row)));
+  } finally { db.close(); }
+}
 
 async function restore(db, key, file) {
   const backup = JSON.parse(await file.text());
@@ -165,7 +174,7 @@ export async function mountLedger(panel, key, signal) {
       fields.amount.reportValidity();
       return;
     }
-    const entry = {date:fields.date.value, amount, category:fields.category.value, memo:fields.memo.value.trim(), createdAt:Date.now()};
+    const entry = {date:fields.date.value, amount, category:fields.category.value, priority:fields.priority.value, memo:fields.memo.value.trim(), createdAt:Date.now()};
     if (!validExpense(entry)) { message.textContent = "날짜와 금액을 확인해 주세요."; return; }
     save.disabled = true;
     try {
@@ -174,6 +183,7 @@ export async function mountLedger(panel, key, signal) {
       await transaction(db, "readwrite", store => store.add(row));
       if (signal.aborted) return;
       fields.amount.value = fields.memo.value = "";
+      fields.priority.value = "review";
       month.value = entry.date.slice(0,7);
       message.textContent = "지출을 저장했어요.";
       await changed();
