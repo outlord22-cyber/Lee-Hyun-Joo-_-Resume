@@ -1,8 +1,8 @@
-import { mountFinance, selectFinanceTab } from "./finance-board.js?v=2";
-import { mountSavings } from "./savings-board.js?v=1";
+import { mountFinance, selectFinanceTab } from "./finance-board.js?v=3";
+import { mountSavings } from "./savings-board.js?v=2";
 import { mountLedger } from "./my-space-ledger.js?v=2";
 
-import { mountSpending } from "./spending-board.js?v=4";
+import { mountSpending } from "./spending-board.js?v=5";
 
 (() => {
   const id = value => document.getElementById(value);
@@ -64,7 +64,7 @@ import { mountSpending } from "./spending-board.js?v=4";
       const panels = {spending:"소비분석", money:"가계부", finance:"투자·대출 분석", savings:"1억 모으기"};
       const route = location.hash.slice(1);
       const inFinance = ["finance", "finance/invest", "finance/loans"].includes(route);
-      const section = inFinance ? "finance" : route;
+      const section = inFinance ? "finance" : route.split("?", 1)[0];
       const inBoard = Object.hasOwn(panels, section);
       document.title = inBoard ? panels[section] + " | 내 공간" : pageTitle;
       id("space-home").hidden = inBoard;

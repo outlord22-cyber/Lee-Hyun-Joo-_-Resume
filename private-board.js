@@ -6,10 +6,12 @@ function b64(data) {
   for (let i=0;i<view.length;i+=8192) chunks.push(String.fromCharCode(...view.subarray(i,i+8192)));
   return btoa(chunks.join(""));
 }
-async function savePrivate(key, name, value, signal) {
+async function savePrivate(key, name, value, signal, {onlyIfMissing = false} = {}) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:encode.encode(name)},key,encode.encode(value));
-  if (!signal.aborted) localStorage.setItem(name, JSON.stringify([b64(iv),b64(data)]));
+  if (!signal.aborted && (!onlyIfMissing || localStorage.getItem(name) === null)) {
+    localStorage.setItem(name, JSON.stringify([b64(iv),b64(data)]));
+  }
 }
 async function readPrivate(key, name) {
   const raw = localStorage.getItem(name);

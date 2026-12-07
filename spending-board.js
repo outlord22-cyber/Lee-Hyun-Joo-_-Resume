@@ -41,7 +41,7 @@ export function parseHistory(raw) {
   }
   return h;
 }
-async function historicalRows(history) {
+export async function historicalRows(history) {
   if (!history) return [];
   const rows = [];
   const keys = await Promise.all(history.groups.map(async group => {
@@ -63,6 +63,20 @@ export function ledgerRows(entries, history, combined) {
     bucket:e.priority || "review", amount:e.amount, count:1
   }));
 }
+export const historyName = prefix + "history";
+export const bucketPrefix = prefix + "group/";
+export function rowsForPeriod(rows, year, month) {
+  return rows.filter(row => row.month.startsWith(year + "-") && (!month || row.month.slice(5) === month));
+}
+export function effectiveBucket(row, settings) {
+  return settings.get(row.id) || row.bucket;
+}
+export async function readBucketSettings(key) {
+  const names = Object.keys(localStorage).filter(name => name.startsWith(bucketPrefix));
+  const pairs = await Promise.all(names.map(async name => [name.slice(bucketPrefix.length), await readPrivate(key, name)]));
+  return new Map(pairs.filter(([, value]) => Object.hasOwn(buckets, value)));
+}
+
 function grouped(rows, field) {
   const totals = new Map();
   for (const row of rows) {
@@ -88,9 +102,9 @@ export async function mountSpending(panel, key, signal) {
   let previousFirstImport;
   let historyNotice="", ledgerNotice="", settingsNotice="";
   const notifyStatus = () => announce([historyNotice,ledgerNotice,settingsNotice].filter(Boolean).join(" "));
-  const effectiveBucket = row => settings.get(row.id) || row.bucket;
+  const bucketFor = row => effectiveBucket(row, settings);
   const combined = () => source.value === "combined";
-  const periodRows = () => rows.filter(r => r.month.startsWith(year.value+"-") && (!month.value || r.month.endsWith("-"+month.value)));
+  const periodRows = () => rowsForPeriod(rows, year.value, month.value);
 
   function drawMonths() {
     const fragment=document.createDocumentFragment(), chosenYear=year.value;
@@ -126,7 +140,7 @@ export async function mountSpending(panel, key, signal) {
   }
   function drawBuckets(selected,total) {
     const values={need:0,flex:0,review:0};
-    for (const r of selected) values[effectiveBucket(r)]+=r.amount;
+    for (const r of selected) values[bucketFor(r)]+=r.amount;
     const parts=Object.entries(buckets).map(([key,label])=>({label,amount:values[key],color:bucketColors[key]}));
     const shareable=total>0 && parts.every(p=>p.amount>=0);
     const flexPct=shareable?pct(values.flex,total):"—";
@@ -154,7 +168,7 @@ export async function mountSpending(panel, key, signal) {
       const [y,mm]=m.split("-").map(Number);
       return new Date(Date.UTC(y,mm,0)).toISOString().slice(0,10)<=history.end;
     }):[];
-    const advice=spendingAdvice(annual,selected,complete,month.value?year.value+"-"+month.value:"",effectiveBucket);
+    const advice=spendingAdvice(annual,selected,complete,month.value?year.value+"-"+month.value:"",bucketFor);
     get("coach-title").textContent=advice.title;get("coach-evidence").textContent=advice.evidence;get("coach-action").textContent=advice.action;
   }
   function drawHabits(selected) {
@@ -174,7 +188,7 @@ export async function mountSpending(panel, key, signal) {
     const items=get("items");items.replaceChildren();
     const samples=new Map(selected.map(r=>[r.id,r]));
     for (const [id,amount] of grouped(selected,"id")) {
-      const r=samples.get(id), bucket=effectiveBucket(r);
+      const r=samples.get(id), bucket=bucketFor(r);
       if (bucketFilter.value!=="all" && bucketFilter.value!==bucket) continue;
       const wrapper=el("div",undefined,"edit-row"),text=el("div"),select=el("select");
       text.append(el("strong",r.detail),el("small",r.category+" · "+won(amount)));
@@ -186,6 +200,8 @@ export async function mountSpending(panel, key, signal) {
   }
   function draw() {
     const selected=periodRows(),total=sum(selected);
+    const view = new URLSearchParams({source:source.value, year:year.value, month:month.value});
+    get("goal-link").setAttribute("href", "#savings?" + view);
     const hasRows=rows.length>0;
     const hasRecords=archived.length>0 || manual.length>0;
     const firstImport=!hasRecords && !history;
@@ -239,9 +255,8 @@ export async function mountSpending(panel, key, signal) {
   } catch {if (signal.aborted) return;historyNotice="저장된 누적 자료를 열지 못했어요. 소비 요약 파일을 다시 선택해 주세요.";}
   if (signal.aborted) return;
   async function loadPrefs() {
-    const names=Object.keys(localStorage).filter(n=>n.startsWith(prefix+"group/"));
-    const pairs=await Promise.all(names.map(async n=>[n.slice((prefix+"group/").length),await readPrivate(key,n)]));
-    if (!signal.aborted) settings=new Map(pairs.filter(([,v])=>Object.hasOwn(buckets,v)));
+    const loaded = await readBucketSettings(key);
+    if (!signal.aborted) settings = loaded;
   }
   try {await loadPrefs();} catch {settingsNotice="저장된 비용 구분을 읽지 못해 기본 분류를 표시해요.";}
   if (signal.aborted) return;

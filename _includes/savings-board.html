@@ -14,8 +14,9 @@
       </div>
       <div class="goal-actions">
         <button type="submit">계획 저장</button>
-        <label class="spending-file-button">개인 계획 불러오기<input name="file" type="file" accept=".json,application/json"></label>
+        <label class="spending-file-button">내 자료 불러오기<input name="file" type="file" accept=".json,application/json"></label>
       </div>
+      <p class="spend-hint">소비·자산 내역이 담긴 계획 파일을 연결해요. 이미 저장한 계획이 있으면 내역만 갱신해요.</p>
       <p id="savings-reference" class="spend-hint"></p>
     </fieldset>
   </form>
@@ -41,13 +42,23 @@
       <table><thead><tr><th>월 지출</th><th>월 저축 가능액</th><th>1억까지</th></tr></thead><tbody id="savings-scenarios"></tbody></table>
       <p class="spend-hint">월 소득에서 지출을 뺀 금액을 매달 전액 저축한다고 가정해요. 마지막 달은 남은 금액만 채우면 돼요.</p>
     </section>
-    <section id="savings-categories" class="spend-card" hidden>
-      <div class="spend-heading"><h3>어떤 지출에서 줄일까?</h3>
-        <label>항목별 감축률<select id="savings-rate"><option value="10">10%</option><option value="25" selected>25%</option><option value="50">50%</option></select></label>
-      </div>
-      <p class="spend-hint">가져온 소비 요약에서 조정 가능으로 분류된 항목 중 월평균 지출이 큰 순서예요.</p>
-      <table><thead><tr><th>항목</th><th>기존 월평균</th><th>월 절감액</th></tr></thead><tbody id="savings-category-rows"></tbody></table>
-      <p id="savings-category-note"></p>
-    </section>
   </div>
+  <section class="spend-card" aria-labelledby="savings-assets-title">
+    <div class="spend-heading"><h3 id="savings-assets-title">현재 투자·저축 현황</h3><a href="#finance/invest">보유 종목 ↗</a></div>
+    <p id="savings-asset-source" class="spend-hint"></p>
+    <table id="savings-asset-table" hidden><thead><tr><th>구분</th><th>금액</th></tr></thead><tbody id="savings-asset-rows"></tbody></table>
+    <p id="savings-asset-total"></p>
+    <details id="savings-deposits" hidden><summary>월별 저축 납입 내역</summary>
+      <table><thead><tr><th>월</th><th>적금</th><th>청약</th><th>합계</th></tr></thead><tbody id="savings-deposit-rows"></tbody></table>
+      <p class="spend-hint">각 저축계좌에 실제로 입금된 금액이에요. 주식의 월 정기 투자액은 자료에서 확인되지 않아요.</p>
+    </details>
+  </section>
+  <section id="savings-categories" class="spend-card">
+    <div class="spend-heading"><h3>어떤 지출에서 줄일까?</h3>
+      <label>항목별 감축률<select id="savings-rate"><option value="10">10%</option><option value="25" selected>25%</option><option value="50">50%</option></select></label>
+    </div>
+    <p id="savings-category-source" class="spend-hint"></p>
+    <table id="savings-category-table" hidden><thead><tr><th>항목</th><th>기간 순지출</th><th>월평균</th><th>월 절감액</th></tr></thead><tbody id="savings-category-rows"></tbody></table>
+    <p id="savings-category-note"></p>
+  </section>
 </section>

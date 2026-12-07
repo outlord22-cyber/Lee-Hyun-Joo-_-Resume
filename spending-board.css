@@ -127,3 +127,8 @@
   .goal-metrics dd { margin: 0; }
   .savings th,.savings td { padding: 7px 3px; }
 }
+#savings-category-table th small { display: block; color: #53675f; font-weight: 400; }
+#savings-category-table th, #savings-category-table td { overflow-wrap: anywhere; }
+@media(max-width:540px) {
+  #savings-category-table { font-size: 12px; }
+}

@@ -27,6 +27,14 @@ function parsePositions(raw) {
   return data;
 }
 
+export const positionsName = storageName;
+export async function readInvestmentSnapshot(key) {
+  const raw = await readPrivate(key, storageName);
+  if (!raw) return null;
+  const {asOf, investments} = parsePositions(raw);
+  return {asOf, cost:sum(investments, "cost"), value:sum(investments, "value")};
+}
+
 function allocation(rows, field, total, get, section, caption) {
   const groups = new Map();
   for (const row of rows) groups.set(row.label, (groups.get(row.label) || 0) + row[field]);
