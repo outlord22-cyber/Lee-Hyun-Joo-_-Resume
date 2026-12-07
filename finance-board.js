@@ -49,6 +49,63 @@ function tableRow(name, values) {
   return row;
 }
 
+const dayMs = 86_400_000;
+const koreaDate = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
+
+function breakEven(cost, value, annualRate, asOf, today) {
+  if (!cost && !value) return {rise:"—", status:"보유액 없음"};
+  if (value >= cost) return {rise:"0%", status:value === cost ? "본전 도달" : "이미 수익", detail:"자료 기준일 현재"};
+  if (!value) return {rise:"계산 불가", status:"평가액 0원"};
+  const gap = (cost-value)/value;
+  const rise = gap*100 < 0.01 ? "0.01% 미만" : "+" + rateText(gap*100);
+  if (annualRate <= 0) return {rise, status:"도달 불가", detail:"선택한 상승률 기준"};
+
+  // Exponential interpolation of an effective annual rate over 365 calendar days.
+  const exactDays = 365 * Math.log1p(gap) / Math.log1p(annualRate/100);
+  const days = Math.max(1, Math.ceil(exactDays - 4*Number.EPSILON*exactDays));
+  const target = Date.parse(asOf+"T00:00:00Z") + days*dayMs;
+  if (target > Date.UTC(9999,11,31)) return {rise, status:"날짜 범위 초과"};
+  const remaining = (target-Date.parse(today+"T00:00:00Z"))/dayMs;
+  const status = remaining < 0 ? "가정일 경과" : remaining === 0 ? "D-day" : "D-" + remaining.toLocaleString("ko-KR");
+  const duration = days < 365 ? days.toLocaleString("ko-KR")+"일" : "약 "+(days/365).toFixed(1)+"년";
+  return {rise, status, detail:new Date(target).toISOString().slice(0,10), duration};
+}
+
+function drawRecovery(data, get) {
+  const annualRate = Number(get("growth").value);
+  const today = koreaDate.format(new Date());
+  get("recovery-note").textContent = data.asOf + " 평가액에서 출발해 원금에 닿는 날짜를 계산해요. D-day는 오늘(" + today + ", 한국 시간)부터 그 날짜까지 남은 일수예요.";
+  const positions = new Map();
+  for (const h of data.investments) {
+    const position = positions.get(h.name) || {name:h.name,cost:0,value:0};
+    position.cost += h.cost;
+    position.value += h.value;
+    positions.set(h.name,position);
+  }
+  const ranked = [...positions.values()].sort((a,b) => b.value - a.value);
+  const rows = ranked.map(h => {
+    const result = breakEven(h.cost,h.value,annualRate,data.asOf,today);
+    const row = tableRow(h.name,[result.rise,""]);
+    const cell = row.lastElementChild;
+    cell.append(el("strong",result.status));
+    if (result.detail) cell.append(el("small",result.detail));
+    if (result.duration) cell.append(el("small","기준일부터 "+result.duration));
+    return row;
+  });
+  get("recovery-rows").replaceChildren(...rows);
+  get("recovery-empty").hidden = rows.length > 0;
+}
+
+export function selectFinanceTab(panel, selected) {
+  for (const name of ["invest","loans"]) {
+    const tab = panel.querySelector("#finance-"+name+"-tab");
+    const active = name === selected;
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panel.querySelector("#finance-"+name+"-view").hidden = !active;
+  }
+}
+
 function drawInvestments(data, get) {
   const holdings = [...data.investments].sort((a,b) => b.value - a.value);
   const cost = sum(holdings,"cost"), value = sum(holdings,"value"), gain = value-cost;
@@ -102,11 +159,29 @@ function drawDebt(data, get) {
 export async function mountFinance(panel, key, signal) {
   const get = suffix => panel.querySelector("#finance-"+suffix);
   const input = get("import"), content = get("content"), status = get("status");
+  let positions = null;
+  function refreshRecovery() {
+    if (positions) drawRecovery(positions,get);
+  }
+  get("growth").addEventListener("change",refreshRecovery,{signal});
+  window.addEventListener("focus",refreshRecovery,{signal});
+  for (const name of ["invest","loans"]) {
+    get(name+"-tab").addEventListener("keydown",event => {
+      const other = name === "invest" ? "loans" : "invest";
+      const target = {ArrowLeft:other,ArrowRight:other,Home:"invest",End:"loans"}[event.key];
+      if (typeof target !== "string") return;
+      event.preventDefault();
+      get(target+"-tab").focus();
+      get(target+"-tab").click();
+    },{signal});
+  }
   function show(data) {
+    positions = data;
     content.hidden = !data;
     get("date").textContent = data ? data.asOf + " 기준 · 엑셀에 기록된 보유 종목과 대출 잔액" : "";
     if (data) {
       drawInvestments(data,get);
+      refreshRecovery();
       drawDebt(data,get);
     }
   }
@@ -117,7 +192,7 @@ export async function mountFinance(panel, key, signal) {
       const raw = await readPrivate(key,storageName);
       if (signal.aborted || current !== revision) return;
       show(raw ? parsePositions(raw) : null);
-      status.textContent = raw ? "" : "처음 열었어요. 요약 파일을 불러오면 두 분석이 함께 표시돼요.";
+      status.textContent = raw ? "" : "투자·대출 요약 파일을 한 번 불러오면 두 탭에서 확인할 수 있어요.";
     } catch {
       if (signal.aborted || current !== revision) return;
       show(null);

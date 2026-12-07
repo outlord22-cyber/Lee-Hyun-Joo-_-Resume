@@ -61,3 +61,15 @@
 .finance .loss { color:#8c452b; }
 .finance .gain { color:#24674d; }
 .finance #finance-upcoming { padding-left:1.1rem; list-style:disc; }
+.finance-tabs { display:flex; gap:4px; width:fit-content; margin:14px 0 18px; padding:4px; background:#edf3ef; border-radius:10px; }
+.finance-tabs a { display:grid; place-items:center; min-width:5rem; min-height:40px; padding:0 12px; border-radius:7px; text-decoration:none; }
+.finance-tabs a[aria-selected="true"] { background:#245748; color:#fff; }
+.finance-tabs a:focus-visible { outline:2px solid #925936; outline-offset:2px; }
+.recovery-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:9px; }
+.finance .recovery-heading label { display:flex; align-items:center; gap:7px; margin:0; }
+.finance-recovery td strong,.finance-recovery td small { display:block; }
+.finance-recovery td small { color:#53675f; font-size:12px; }
+.finance-recovery th:first-child { min-width:0; }
+@media(max-width:500px) {
+  .finance-recovery th,.finance-recovery td { padding:8px 3px; font-size:13px; }
+}

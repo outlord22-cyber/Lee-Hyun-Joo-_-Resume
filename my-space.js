@@ -1,4 +1,4 @@
-import { mountFinance } from "./finance-board.js?v=1";
+import { mountFinance, selectFinanceTab } from "./finance-board.js?v=2";
 import { mountLedger } from "./my-space-ledger.js?v=2";
 
 import { mountSpending } from "./spending-board.js?v=3";
@@ -57,15 +57,28 @@ import { mountSpending } from "./spending-board.js?v=3";
     const signal = boardSession.signal;
     let ledgerMounted = false;
     let activeAnalysis;
+    let activeSection;
     signal.addEventListener("abort", () => activeAnalysis?.abort(), {once:true});
     function showSection() {
-      activeAnalysis?.abort();
       const panels = {spending:"소비분석", money:"가계부", finance:"투자·대출 분석"};
-      const section = location.hash.slice(1);
+      const route = location.hash.slice(1);
+      const inFinance = ["finance", "finance/invest", "finance/loans"].includes(route);
+      const section = inFinance ? "finance" : route;
       const inBoard = Object.hasOwn(panels, section);
       document.title = inBoard ? panels[section] + " | 내 공간" : pageTitle;
       id("space-home").hidden = inBoard;
       for (const name of Object.keys(panels)) id(name+"-panel").hidden = name !== section;
+      if (inFinance) {
+        const tab = route === "finance/loans" ? "loans" : "invest";
+        selectFinanceTab(id("finance-panel"),tab);
+        document.title = (tab === "loans" ? "대출" : "투자") + " | 투자·대출 분석 | 내 공간";
+        if (activeSection === section) {
+          id("finance-"+tab+"-tab").focus();
+          return;
+        }
+      }
+      activeAnalysis?.abort();
+      activeSection = section;
       if (section === "spending" || section === "finance") {
         activeAnalysis = new AbortController();
         const mount = section === "spending" ? mountSpending : mountFinance;
