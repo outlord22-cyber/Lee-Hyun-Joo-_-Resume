@@ -1,8 +1,8 @@
 import { mountFinance, selectFinanceTab } from "./finance-board.js?v=3";
-import { mountSavings } from "./savings-board.js?v=2";
-import { mountLedger } from "./my-space-ledger.js?v=2";
+import { mountSavings } from "./savings-board.js?v=3";
+import { mountLedger } from "./my-space-ledger.js?v=3";
 
-import { mountSpending } from "./spending-board.js?v=5";
+import { mountSpending } from "./spending-board.js?v=6";
 
 (() => {
   const id = value => document.getElementById(value);

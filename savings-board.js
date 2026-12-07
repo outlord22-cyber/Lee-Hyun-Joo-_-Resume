@@ -1,8 +1,8 @@
 import { el, won } from "./board-chart.js?v=1";
 import { readPrivate, savePrivate } from "./private-board.js?v=2";
-import { parseHistory, historyName, bucketPrefix } from "./spending-board.js?v=5";
+import { parseHistory, historyName, bucketPrefix } from "./spending-board.js?v=6";
 import { positionsName, readInvestmentSnapshot } from "./finance-board.js?v=3";
-import { outsideBudget, readSpendingLink, renderAssets, renderFlexible, validAssets } from "./savings-links.js?v=1";
+import { outsideBudget, readSpendingLink, renderAssets, renderFlexible, validAssets } from "./savings-links.js?v=2";
 
 const target = 100_000_000;
 const storageName = "lee.resume.savings-goal.v1";

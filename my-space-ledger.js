@@ -4,29 +4,52 @@ const today = () => new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul"}).fo
 const formatMoney = value => won.format(value) + "원";
 const backupFormat = "my-space-expenses-v1";
 const encoder = new TextEncoder();
-const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+function base64(data) {
+  const view = new Uint8Array(data), chunks = [];
+  for (let i = 0; i < view.length; i += 8192) chunks.push(String.fromCharCode(...view.subarray(i, i + 8192)));
+  return btoa(chunks.join(""));
+}
 const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 
+const maxMoney = 999_999_999_999;
+const maxCipherText = 2_000_000;
+const isMoney = n => Number.isSafeInteger(n) && n >= 0 && n <= maxMoney;
+function validDay(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const day = new Date(value + "T00:00:00Z");
+  return Number.isFinite(+day) && day.toISOString().slice(0,10) === value;
+}
+function parseMoney(value) {
+  const text = value.trim();
+  if (!text) return 0;
+  return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text) ? Number(text.replaceAll(",", "")) : NaN;
+}
+const received = e => (e.reimbursements || []).reduce((sum, r) => sum + r.amount, 0);
+const outstanding = e => (e.reimbursementExpected || 0) - received(e);
+export const ownExpense = e => e.amount - received(e);
+
 function validExpense(e) {
-  const day = new Date(e.date + "T00:00:00Z");
-  return /^\d{4}-\d{2}-\d{2}$/.test(e.date) && Number.isFinite(+day) && day.toISOString().slice(0,10) === e.date
-    && Number.isSafeInteger(e.amount) && e.amount > 0 && e.amount <= 999999999999
-    && categories.includes(e.category) && typeof e.memo === "string" && e.memo.length <= 160
-    && (e.priority === undefined || ["need", "flex", "review"].includes(e.priority))
-    && Number.isSafeInteger(e.createdAt);
+  if (!e || !validDay(e.date) || !isMoney(e.amount) || !e.amount || !categories.includes(e.category)
+      || typeof e.memo !== "string" || e.memo.length > 160 || !Number.isSafeInteger(e.createdAt)
+      || !(e.priority === undefined || ["need", "flex", "review"].includes(e.priority))) return false;
+  const expected = e.reimbursementExpected === undefined ? 0 : e.reimbursementExpected;
+  const receipts = e.reimbursements === undefined ? [] : e.reimbursements;
+  return isMoney(expected) && expected <= e.amount && Array.isArray(receipts) &&
+    receipts.every(r => r && validDay(r.date) && isMoney(r.amount) && r.amount > 0) && received(e) <= expected;
 }
 function cipher(id, iv) {
   return {name:"AES-GCM", iv, additionalData:encoder.encode(backupFormat + "/" + id)};
 }
-async function encrypt(key, record) {
-  const id = crypto.randomUUID();
+async function encrypt(key, record, id = crypto.randomUUID()) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const data = await crypto.subtle.encrypt(cipher(id, iv), key, encoder.encode(JSON.stringify(record)));
-  return {id, iv:base64(iv), data:base64(data)};
+  const encoded = base64(data);
+  if (encoded.length > maxCipherText) throw Error("Entry too large");
+  return {id, iv:base64(iv), data:encoded};
 }
 async function decrypt(key, record) {
-  if (!uuid.test(record.id) || typeof record.iv !== "string" || typeof record.data !== "string" || record.data.length > 4096) throw Error("Invalid record");
+  if (!uuid.test(record.id) || typeof record.iv !== "string" || typeof record.data !== "string" || record.data.length > maxCipherText) throw Error("Invalid record");
   const plain = await crypto.subtle.decrypt(cipher(record.id, bytes(record.iv)), key, bytes(record.data));
   const entry = JSON.parse(new TextDecoder().decode(plain));
   if (!validExpense(entry)) throw Error("Invalid expense");
@@ -49,6 +72,23 @@ function transaction(db, mode, operation) {
   });
 }
 const readAll = db => transaction(db, "readonly", store => store.getAll());
+
+// Compare and replace in one IndexedDB transaction so two open tabs cannot lose a settlement.
+async function replaceIfCurrent(db, original, replacement) {
+  let written = false;
+  await transaction(db, "readwrite", store => {
+    const lookup = store.get(original.id);
+    lookup.onsuccess = () => {
+      const current = lookup.result;
+      if (current?.iv === original.iv && current.data === original.data) {
+        store.put(replacement);
+        written = true;
+      }
+    };
+    return lookup;
+  });
+  return written;
+}
 
 export async function readExpenses(key) {
   const db = await openDatabase();
@@ -96,33 +136,63 @@ export async function mountLedger(panel, key, signal) {
   fields.date.value = day;
   month.value = day.slice(0,7);
   for (const category of categories) fields.category.add(new Option(category, category));
-  let db, revision = 0, entries = [];
+  let db, revision = 0, entries = [], records = new Map();
+  const dialog = get("settlement-dialog"), settlement = get("settlement-form");
+  const payments = get("settlement-payments"), settlementStatus = get("settlement-status");
+  let editing = null, original = null;
+  function action(label, kind, entry, style) {
+    const button = element("button", label, style);
+    button.type = "button";
+    button.dataset.id = entry.id;
+    button.dataset.action = kind;
+    button.setAttribute("aria-label", entry.date + " " + (entry.memo || entry.category) + " " + label);
+    return button;
+  }
   function draw() {
     const period = month.value;
     const visible = entries.filter(entry => entry.date.startsWith(period + "-"));
-    const sum = data => data.reduce((total, e) => total + e.amount, 0);
+    const sum = (data, field) => data.reduce((total, e) => total + field(e), 0);
+    const gross = sum(visible, e => e.amount), returned = sum(visible, received);
     const currentDay = today();
-    get("money-today").textContent = formatMoney(sum(entries.filter(e => e.date === currentDay)));
-    get("money-period").textContent = period.replace("-", "년 ") + "월 지출";
-    get("money-total").textContent = formatMoney(sum(visible));
+    get("money-today").textContent = formatMoney(sum(entries.filter(e => e.date === currentDay), e => e.amount));
+    get("money-period").textContent = period.replace("-", "년 ") + "월 내 부담액";
+    get("money-total").textContent = formatMoney(gross - returned);
+    get("money-gross").textContent = formatMoney(gross);
+    get("money-received").textContent = formatMoney(returned);
+    get("money-pending").textContent = formatMoney(sum(visible, outstanding));
+    const deposits = sum(entries, e => (e.reimbursements || []).reduce((n, r) =>
+      n + (r.date.startsWith(period + "-") ? r.amount : 0), 0));
+    get("money-deposits").textContent = formatMoney(deposits);
     get("expense-count").textContent = visible.length + "건";
     get("expense-empty").hidden = visible.length !== 0;
     get("expense-stats").hidden = visible.length === 0;
     const totals = new Map();
     const list = document.createDocumentFragment();
     for (const entry of visible) {
-      totals.set(entry.category, (totals.get(entry.category) || 0) + entry.amount);
-      const item = element("li");
+      const own = ownExpense(entry);
+      totals.set(entry.category, (totals.get(entry.category) || 0) + own);
+      const item = element("li", undefined, "ledger-entry");
       const what = element("div");
       what.append(element("strong", entry.memo || entry.category), element("small", entry.date + " · " + entry.category));
-      const remove = element("button", "삭제", "remove");
-      remove.type = "button";
-      remove.dataset.id = entry.id;
-      remove.setAttribute("aria-label", entry.date + " " + (entry.memo || entry.category) + " 지출 삭제");
-      item.append(what, element("span", formatMoney(entry.amount), "ledger-value"), remove);
+      if (entry.reimbursementExpected) {
+        what.append(element("small", "결제 " + formatMoney(entry.amount) + " · 받은 돈 " + formatMoney(received(entry)) +
+          " · " + (outstanding(entry) ? "미정산 " + formatMoney(outstanding(entry)) : "정산 완료")));
+      }
+      const controls = element("div", undefined, "ledger-controls");
+      controls.append(action("정산", "settle", entry, "settlement-action"), action("삭제", "delete", entry, "remove"));
+      item.append(what, element("span", formatMoney(own), "ledger-value"), controls);
       list.append(item);
     }
     get("expense-list").replaceChildren(list);
+    const pending = entries.filter(e => outstanding(e) > 0);
+    get("expense-pending").hidden = !pending.length;
+    get("expense-pending-label").textContent = "아직 받을 돈 · 전체 " + pending.length + "건 · " + formatMoney(sum(pending, outstanding));
+    get("expense-pending-list").replaceChildren(...pending.map(entry => {
+      const item = element("li", undefined, "ledger-entry"), what = element("div");
+      what.append(element("strong", entry.memo || entry.category), element("small", entry.date));
+      item.append(what, element("span", formatMoney(outstanding(entry)), "ledger-value"), action("정산", "settle", entry, "settlement-action"));
+      return item;
+    }));
     const totalsList = [...totals].sort((a,b) => b[1] - a[1]).map(([category,amount]) => {
       const row = element("li");
       row.append(element("span", category), element("strong", formatMoney(amount), "ledger-value"));
@@ -135,13 +205,14 @@ export async function mountLedger(panel, key, signal) {
     const stored = await readAll(db);
     const result = await Promise.all(stored.map(row => decrypt(key, row)));
     if (signal.aborted || revision !== current) return;
+    records = new Map(stored.map(row => [row.id, row]));
     entries = result.sort((a,b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt || b.id.localeCompare(a.id));
     draw();
   }
   try {
     db = await openDatabase();
     if (signal.aborted) { db.close(); return; }
-    signal.addEventListener("abort", () => { entries = []; db.close(); }, {once:true});
+    signal.addEventListener("abort", () => { entries = []; records.clear(); editing = original = null; db.close(); }, {once:true});
     await refresh();
   } catch {
     message.textContent = "저장소를 열지 못했어요. 브라우저의 사이트 데이터 설정을 확인한 뒤 다시 열어 주세요.";
@@ -162,19 +233,24 @@ export async function mountLedger(panel, key, signal) {
     return reloadView();
   }
   month.addEventListener("change", () => { if (!month.value) month.value = today().slice(0,7); draw(); });
-  fields.amount.addEventListener("input", () => fields.amount.setCustomValidity(""));
+  form.addEventListener("input", () => { fields.amount.setCustomValidity(""); fields.expected.setCustomValidity(""); }, {signal});
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const save = get("expense-save");
     if (save.disabled) return;
-    const rawAmount = fields.amount.value.trim();
-    const amount = Number(rawAmount.replaceAll(",", ""));
-    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(rawAmount) || amount < 1 || amount > 999999999999) {
+    const amount = parseMoney(fields.amount.value), expected = parseMoney(fields.expected.value);
+    if (!isMoney(amount) || amount < 1) {
       fields.amount.setCustomValidity("1원 이상의 금액을 숫자로 입력해 주세요 (최대 12자리).");
       fields.amount.reportValidity();
       return;
     }
-    const entry = {date:fields.date.value, amount, category:fields.category.value, priority:fields.priority.value, memo:fields.memo.value.trim(), createdAt:Date.now()};
+    if (!isMoney(expected) || expected > amount) {
+      fields.expected.setCustomValidity("돌려받을 금액은 0원부터 결제 금액까지 입력해 주세요.");
+      fields.expected.reportValidity();
+      return;
+    }
+    const entry = {date:fields.date.value, amount, category:fields.category.value, priority:fields.priority.value,
+      memo:fields.memo.value.trim(), createdAt:Date.now(), reimbursementExpected:expected};
     if (!validExpense(entry)) { message.textContent = "날짜와 금액을 확인해 주세요."; return; }
     save.disabled = true;
     try {
@@ -182,7 +258,7 @@ export async function mountLedger(panel, key, signal) {
       if (signal.aborted) return;
       await transaction(db, "readwrite", store => store.add(row));
       if (signal.aborted) return;
-      fields.amount.value = fields.memo.value = "";
+      fields.amount.value = fields.expected.value = fields.memo.value = "";
       fields.priority.value = "review";
       month.value = entry.date.slice(0,7);
       message.textContent = "지출을 저장했어요.";
@@ -190,15 +266,115 @@ export async function mountLedger(panel, key, signal) {
     } catch { message.textContent = "저장하지 못했어요. 기기의 저장 공간을 확인한 뒤 다시 시도해 주세요."; }
     finally { save.disabled = false; }
   });
+  function addPayment(receipt) {
+    const row = element("div", undefined, "receipt-fields");
+    const dateLabel = element("label", "입금일"), amountLabel = element("label", "받은 금액 (원)");
+    const date = element("input"), amount = element("input");
+    date.type = "date";
+    date.name = "receiptDate";
+    date.value = receipt?.date || today();
+    amount.inputMode = "numeric";
+    amount.name = "receiptAmount";
+    amount.placeholder = "예: 10,000";
+    amount.value = receipt ? won.format(receipt.amount) : "";
+    if (receipt) row.dataset.existing = "true";
+    dateLabel.append(date);
+    amountLabel.append(amount);
+    const remove = element("button", "행 제거", "remove");
+    remove.type = "button";
+    remove.addEventListener("click", () => { row.remove(); get("settlement-add").focus(); });
+    row.append(dateLabel, amountLabel, remove);
+    payments.append(row);
+    return amount;
+  }
+  function openSettlement(id) {
+    if (get("settlement-save").disabled) return;
+    editing = entries.find(e => e.id === id);
+    original = records.get(id);
+    if (!editing || !original) return;
+    get("settlement-entry").textContent = editing.date + " · " + (editing.memo || editing.category) + " · 결제 " + formatMoney(editing.amount);
+    settlement.elements.expected.value = editing.reimbursementExpected ? won.format(editing.reimbursementExpected) : "";
+    settlement.elements.expected.setCustomValidity("");
+    settlementStatus.textContent = "";
+    payments.replaceChildren();
+    for (const receipt of editing.reimbursements || []) addPayment(receipt);
+    const next = addPayment();
+    dialog.showModal();
+    if (outstanding(editing)) next.focus();
+  }
+  get("settlement-add").addEventListener("click", () => addPayment().focus(), {signal});
+  get("settlement-close").addEventListener("click", () => dialog.close(), {signal});
+  dialog.addEventListener("cancel", event => { if (get("settlement-save").disabled) event.preventDefault(); }, {signal});
+  window.addEventListener("hashchange", () => { if (dialog.open && panel.hidden) dialog.close(); }, {signal});
+  function invalid(input, reason) {
+    input.setCustomValidity(reason);
+    input.reportValidity();
+  }
+  settlement.addEventListener("submit", async event => {
+    event.preventDefault();
+    const save = get("settlement-save");
+    if (save.disabled || !editing || !original) return;
+    const expectedInput = settlement.elements.expected;
+    const expected = parseMoney(expectedInput.value);
+    expectedInput.setCustomValidity("");
+    if (!isMoney(expected) || expected > editing.amount) {
+      invalid(expectedInput, "예정액은 0원부터 결제 금액까지 입력해 주세요.");
+      return;
+    }
+    const receipts = [];
+    let totalReceived = 0;
+    for (const row of payments.children) {
+      const date = row.querySelector('[name="receiptDate"]'), input = row.querySelector('[name="receiptAmount"]');
+      date.setCustomValidity(""); input.setCustomValidity("");
+      if (!input.value.trim() && !row.dataset.existing) continue;
+      const amount = parseMoney(input.value);
+      if (!isMoney(amount) || !amount || totalReceived + amount > editing.amount) {
+        invalid(input, "받은 금액은 1원 이상이며, 입금 합계는 결제 금액을 넘을 수 없어요.");
+        return;
+      }
+      if (!validDay(date.value) || date.value > today()) {
+        invalid(date, "오늘까지 실제 입금된 날짜를 선택해 주세요.");
+        return;
+      }
+      totalReceived += amount;
+      receipts.push({date:date.value, amount});
+    }
+    const previousRecord = original;
+    const {id, ...entry} = editing;
+    entry.reimbursements = receipts.sort((a,b) => a.date.localeCompare(b.date));
+    entry.reimbursementExpected = Math.max(expected, totalReceived);
+    save.disabled = get("settlement-inputs").disabled = get("settlement-close").disabled = true;
+    try {
+      const next = await encrypt(key, entry, id);
+      if (signal.aborted) return;
+      const updated = await replaceIfCurrent(db, previousRecord, next);
+      if (signal.aborted) return;
+      if (!updated) {
+        settlementStatus.textContent = "다른 창에서 이 지출이 변경되었어요. 창을 닫고 최신 내역을 확인해 주세요.";
+        await reloadView();
+        return;
+      }
+      dialog.close();
+      message.textContent = "정산을 저장하고 " + entry.date.slice(0,7) + " 결제 내역에 반영했어요.";
+      await changed();
+    } catch { if (!signal.aborted) settlementStatus.textContent = "정산을 저장하지 못했어요. 다시 시도해 주세요."; }
+    finally { save.disabled = get("settlement-inputs").disabled = get("settlement-close").disabled = false; }
+  }, {signal});
+  get("expense-pending-list").addEventListener("click", event => {
+    const button = event.target.closest('button[data-action="settle"]');
+    if (button) openSettlement(button.dataset.id);
+  }, {signal});
   get("expense-list").addEventListener("click", async event => {
     const button = event.target.closest("button[data-id]");
-    if (!button || !window.confirm("이 지출 한 건을 삭제할까요?")) return;
+    if (!button) return;
+    if (button.dataset.action === "settle") { openSettlement(button.dataset.id); return; }
+    if (button.dataset.action !== "delete" || !window.confirm("이 지출과 연결된 정산 내역을 삭제할까요?")) return;
     try {
       await transaction(db, "readwrite", store => store.delete(button.dataset.id));
       message.textContent = "지출을 삭제했어요.";
       await changed();
     } catch { message.textContent = "삭제하지 못했어요. 다시 시도해 주세요."; }
-  });
+  }, {signal});
   get("expense-export").addEventListener("click", async () => {
     try {
       const records = await readAll(db);

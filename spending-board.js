@@ -1,6 +1,6 @@
 import { el, legendRow, palette, pct, ring, won } from "./board-chart.js?v=1";
 import { readPrivate, savePrivate, validDate } from "./private-board.js?v=1";
-import { readExpenses } from "./my-space-ledger.js?v=2";
+import { readExpenses, ownExpense } from "./my-space-ledger.js?v=3";
 
 import { spendingAdvice } from "./spending-analysis.js?v=2";
 
@@ -57,10 +57,10 @@ export async function historicalRows(history) {
   return rows;
 }
 export function ledgerRows(entries, history, combined) {
-  return entries.filter(e => !combined || !history || e.date < history.start || e.date > history.end).map(e => ({
+  return entries.filter(e => ownExpense(e) > 0 && (!combined || !history || e.date < history.start || e.date > history.end)).map(e => ({
     month:e.date.slice(0,7), id:"m"+e.category+"."+ (e.priority || "review"),
     category:categories[e.category] || e.category, detail:"일일 가계부 · "+buckets[e.priority || "review"],
-    bucket:e.priority || "review", amount:e.amount, count:1
+    bucket:e.priority || "review", amount:ownExpense(e), count:1
   }));
 }
 export const historyName = prefix + "history";
@@ -219,7 +219,7 @@ export async function mountSpending(panel, key, signal) {
     empty.hidden=hasRows || firstImport;
     get("start-ledger").hidden=hasRows;
     if (!hasRows) {
-      empty.textContent=combined() ? "이 소비 요약에 표시할 지출이 없어요." : "일일 가계부에 기록한 지출이 없어요.";
+      empty.textContent=combined() ? "누적 분석과 가계부에 표시할 내 부담 지출이 없어요." : "이 자료에 내 부담으로 남은 가계부 지출이 없어요.";
       return;
     }
     period.textContent=year.value+"년 "+(month.value?Number(month.value)+"월":"전체 기록");
@@ -229,7 +229,7 @@ export async function mountSpending(panel, key, signal) {
     const overlap=history?manual.filter(e=>e.date>=history.start && e.date<=history.end).length:0;
     get("method").textContent=history && combined()
       ? "누적 자료 "+history.start+" ~ "+history.end+". 취소·환급 반영, 수입·이체와 현금영수증 누계 제외. 같은 기간의 수기 "+overlap+"건은 ‘일일 가계부만’에서 확인할 수 있어요."
-      : "현재 기기에 기록한 일일 가계부 지출 기준이에요.";
+      : "일일 가계부에서 실제로 돌려받은 돈을 뺀 결제월 기준이에요.";
   }
   function setMonths() {
     const previous=month.value, available=[...new Set(rows.filter(r=>r.month.startsWith(year.value+"-")).map(r=>r.month.slice(5)))].sort();

@@ -410,3 +410,20 @@ figcaption, .detail, .note { font-size: 13px; }
   .certificate-document table, .certificate-document p { width: 100% !important; }
   .certificate-document td { height: auto !important; padding-top: .4rem; overflow-wrap: anywhere; }
 }
+
+.ledger .ledger-net { background: #245748; }
+.ledger .ledger-net span, .ledger .ledger-net strong { color: #fff; }
+.ledger .ledger-totals strong { overflow-wrap: anywhere; }
+.ledger .ledger-history-head input[type=month] { min-width: 0; }
+.ledger .ledger-list .settlement-action { margin: 0; padding: 4px 7px; border: 1px solid #8eaa9b; background: white; color: var(--green); }
+.ledger .ledger-entry { flex-wrap: wrap; }
+.ledger .ledger-entry > div:first-child { flex: 1 1 9rem; overflow-wrap: anywhere; }
+.ledger .ledger-entry .ledger-controls { display: flex; gap: 4px; align-items: center; }
+.ledger dialog { width: min(32rem,calc(100% - 24px)); max-height: 85vh; overflow: auto; padding: 18px; border: 1px solid #9aac9f; border-radius: 10px; color: var(--text); }
+.ledger dialog::backdrop { background: rgb(18 37 29 / 45%); }
+.ledger dialog h4 { margin: 16px 0 4px; }
+.ledger .receipt-fields { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) auto; align-items: end; gap: 6px; }
+.ledger .receipt-fields label { min-width: 0; font-size: 13px; }
+.ledger .receipt-fields input { min-width: 0; padding: 6px; }
+.ledger .receipt-fields button { margin: 0 0 6px; padding: 4px; }
+.ledger .settlement-actions { display: flex; gap: 14px; align-items: baseline; }

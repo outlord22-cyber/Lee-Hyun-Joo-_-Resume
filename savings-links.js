@@ -1,7 +1,7 @@
 import { el, won } from "./board-chart.js?v=1";
 import { readPrivate, validDate } from "./private-board.js?v=2";
-import { readExpenses } from "./my-space-ledger.js?v=2";
-import { parseHistory, historicalRows, ledgerRows, rowsForPeriod, readBucketSettings, effectiveBucket, historyName } from "./spending-board.js?v=5";
+import { readExpenses } from "./my-space-ledger.js?v=3";
+import { parseHistory, historicalRows, ledgerRows, rowsForPeriod, readBucketSettings, effectiveBucket, historyName } from "./spending-board.js?v=6";
 
 const omittedFinance = new Set(["이자/대출", "주택청약 납입", "증권/투자"]);
 export const outsideBudget = row => row.category === "금융" && omittedFinance.has(row.detail);
