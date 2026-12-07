@@ -2,7 +2,7 @@ import { el, legendRow, palette, pct, ring, won } from "./board-chart.js?v=1";
 import { readPrivate, savePrivate, validDate } from "./private-board.js?v=1";
 import { readExpenses } from "./my-space-ledger.js?v=2";
 
-import { spendingAdvice, parseOrders, orderHeader } from "./spending-analysis.js?v=1";
+import { spendingAdvice } from "./spending-analysis.js?v=2";
 
 const buckets = {need:"필수 비용", flex:"줄일 수 있는 비용", review:"확인 필요"};
 const prefix = "lee.resume.spending.v1/";
@@ -79,10 +79,13 @@ export async function mountSpending(panel, key, signal) {
   const get = id => panel.querySelector("#spending-"+id);
   const year=get("year"), month=get("month"), source=get("source"), bucketFilter=get("bucket");
   const status=get("status"), content=get("content"), empty=get("empty"), fileInput=get("import");
+  const importPanel=get("import-panel"), controls=get("controls"), period=get("period");
+  importPanel.hidden=true; controls.hidden=true; get("start-ledger").hidden=true; period.hidden=true;
   fileInput.disabled=true;
   const announce = message => {if (!signal.aborted) status.textContent = message;};
   content.hidden=true; empty.hidden=true; announce("불러오는 중…");
-  let history=null, manual=[], archived=[], rows=[], products=[], settings = new Map(), revision=0;
+  let history=null, manual=[], archived=[], rows=[], settings = new Map(), revision=0;
+  let previousFirstImport;
   let historyNotice="", ledgerNotice="", settingsNotice="";
   const notifyStatus = () => announce([historyNotice,ledgerNotice,settingsNotice].filter(Boolean).join(" "));
   const effectiveBucket = row => settings.get(row.id) || row.bucket;
@@ -154,39 +157,6 @@ export async function mountSpending(panel, key, signal) {
     const advice=spendingAdvice(annual,selected,complete,month.value?year.value+"-"+month.value:"",effectiveBucket);
     get("coach-title").textContent=advice.title;get("coach-evidence").textContent=advice.evidence;get("coach-action").textContent=advice.action;
   }
-  function drawOrders(selected) {
-    const y=year.value,period=month.value?y+"-"+month.value:y;
-    const filtered=products.filter(p=>p.date.startsWith(period));
-    const coupon=selected.filter(r=>r.id.startsWith("h") && r.detail==="쿠팡 쇼핑");
-    const bank=sum(coupon), itemTotal=sum(filtered);
-    const ranked=grouped(filtered,"group"), named=grouped(filtered,"name");
-    const rankedParts=ranked.slice(0,6).map(([label,amount],i)=>({label,amount,color:palette[i]}));
-    if (ranked.length>6) rankedParts.push({label:"나머지 품목",amount:ranked.slice(6).reduce((n,p)=>n+p[1],0),color:otherColor});
-    const graphable=itemTotal>0 && ranked.every(([,v])=>v>=0);
-    ring(get("order-ring"),rankedParts,"입력 상품 합계",won(itemTotal),graphable);
-    get("order-ranks").replaceChildren(...ranked.map(([label,amount],i)=>legendRow((i+1)+". "+label,amount,palette[i] || otherColor,graphable?itemTotal:0)));
-    get("product-ranks").replaceChildren(...named.map(([label,amount],i)=>legendRow((i+1)+". "+label,amount,otherColor)));
-    get("order-breakdown").hidden=!filtered.length;get("product-details").hidden=!filtered.length;
-    let text;
-    if (filtered.length) {
-      text="입력한 상품·환불 "+filtered.length+"줄의 순액 "+won(itemTotal)+". ";
-      const leader=ranked[0];
-      if (leader && leader[1]>0) {
-        text+=leader[0]==="품목 확인 필요"
-          ? "품목을 아직 확인해야 할 금액이 "+won(leader[1])+"으로 가장 커요. "
-          : "입력한 내역의 1위는 "+leader[0]+" "+won(leader[1])+"이에요. ";
-      }
-      if (coupon.length) {
-        const overlap=filtered.filter(p=>p.date>=history.start && p.date<=history.end);
-        text+="가계부 집계 기간의 쿠팡 금액과 입력 상품 순액의 차이 "+won(bank-sum(overlap))+
-          ". 할인·포인트·배송비·환불 시점에 따라 달라질 수 있어요.";
-      }
-    } else {
-      text=coupon.length?"이 기간 쿠팡 순지출 "+won(bank)+"의 상품명이 가계부에 없어요. ":"선택 기간에 입력한 상품이 없어요. ";
-      text+="주문 상세를 넣으면 식재료, 주방도구·부품, 세제·청소용품, 화장품·미용 등의 순위를 볼 수 있어요.";
-    }
-    get("order-caption").textContent=text;
-  }
   function drawHabits(selected) {
     const host=get("habits");host.replaceChildren();
     function metric(label,value,note) {const block=el("div");block.append(el("span",label),el("strong",value),el("small",note));host.append(block);}
@@ -216,27 +186,44 @@ export async function mountSpending(panel, key, signal) {
   }
   function draw() {
     const selected=periodRows(),total=sum(selected);
-    content.hidden=rows.length===0;empty.hidden=rows.length>0;
-    empty.textContent="가계부 지출 자료가 없어요. 소비 요약 파일을 선택하거나 일일 가계부에 지출을 입력해 주세요.";
-    get("period").textContent=year.value?year.value+"년 "+(month.value?Number(month.value)+"월":"전체 기록"):"소비 기록";
+    const hasRows=rows.length>0;
+    const hasRecords=archived.length>0 || manual.length>0;
+    const firstImport=!hasRecords && !history;
+    if (firstImport !== previousFirstImport) {
+      previousFirstImport=firstImport;
+      importPanel.open=firstImport;
+      get("import-title").textContent=firstImport ? "소비 요약 불러오기" : "소비 요약 파일 관리";
+    }
+    importPanel.hidden=false;
+    controls.hidden=!hasRecords;
+    year.parentElement.hidden=!hasRows;
+    month.parentElement.hidden=!hasRows;
+    content.hidden=!hasRows;
+    period.hidden=!hasRows;
+    empty.hidden=hasRows || firstImport;
+    get("start-ledger").hidden=hasRows;
+    if (!hasRows) {
+      empty.textContent=combined() ? "이 소비 요약에 표시할 지출이 없어요." : "일일 가계부에 기록한 지출이 없어요.";
+      return;
+    }
+    period.textContent=year.value+"년 "+(month.value?Number(month.value)+"월":"전체 기록");
     get("net").textContent=won(total);
     drawMonths();drawRanking(selected);drawBuckets(selected,total);drawHabits(selected);drawItems(selected);
-    drawAdvice(selected);drawOnline(selected);drawOrders(selected);
+    drawAdvice(selected);drawOnline(selected);
     const overlap=history?manual.filter(e=>e.date>=history.start && e.date<=history.end).length:0;
     get("method").textContent=history && combined()
       ? "누적 자료 "+history.start+" ~ "+history.end+". 취소·환급 반영, 수입·이체와 현금영수증 누계 제외. 같은 기간의 수기 "+overlap+"건은 ‘일일 가계부만’에서 확인할 수 있어요."
       : "현재 기기에 기록한 일일 가계부 지출 기준이에요.";
   }
   function setMonths() {
-    const previous=month.value, available=[...new Set(availablePeriods().filter(p=>p.startsWith(year.value+"-")).map(p=>p.slice(5)))].sort();
+    const previous=month.value, available=[...new Set(rows.filter(r=>r.month.startsWith(year.value+"-")).map(r=>r.month.slice(5)))].sort();
     month.replaceChildren(option("전체",""),...available.map(mm=>option(Number(mm)+"월",mm)));
     if (available.includes(previous)) month.value=previous;
     draw();
   }
-  function availablePeriods() {return [...rows.map(r=>r.month),...products.map(p=>p.date.slice(0,7))];}
   function updateRows() {
     rows=[...(combined()?archived:[]),...ledgerRows(manual,history,combined())];
-    const years=[...new Set(availablePeriods().map(p=>p.slice(0,4)))].sort().reverse(),before=year.value;
+    const years=[...new Set(rows.map(r=>r.month.slice(0,4)))].sort().reverse(),before=year.value;
     year.replaceChildren(...years.map(y=>option(y+"년",y)));if (years.includes(before)) year.value=before;
     setMonths();
   }
@@ -274,6 +261,9 @@ export async function mountSpending(panel, key, signal) {
       if (signal.aborted) return;
       history=next;archived=nextRows;source.value="combined";month.value="";year.value="";
       updateRows();notifyStatus();
+      importPanel.open=false;
+      get("title").focus({preventScroll:true});
+      window.scrollTo(0,0);
     } catch {announce("소비 요약 JSON 파일의 형식이나 크기를 확인해 주세요. 기존 자료는 그대로예요.");}
     finally {fileInput.value="";fileInput.disabled=false;}
   },{signal});
@@ -287,54 +277,7 @@ export async function mountSpending(panel, key, signal) {
     try {await savePrivate(key,prefix+"group/"+select.dataset.id,select.value,signal);if (signal.aborted) return;settings.set(select.dataset.id,select.value);draw();announce("비용 구분을 이 브라우저에 저장했어요.");}
     catch {if (!signal.aborted) {draw();announce("비용 구분을 저장하지 못했어요.");}}
   },{signal});
-  const orderInput=get("order-rows"),orderFile=get("order-file"),orderSave=get("order-save"),orderStatus=get("order-status");
-  let editing=false, baseText="", orderRevision=0;
-  async function loadOrders() {
-    const version=++orderRevision;
-    try {
-      const raw=await readPrivate(key,prefix+"product-lines") || "";
-      const parsed=parseOrders(raw);
-      if (signal.aborted || version!==orderRevision) return;
-      products=parsed;
-      if (!editing) {baseText=raw;orderInput.value=raw || orderHeader;}
-      updateRows();
-    } catch {if (!signal.aborted) orderStatus.textContent="저장된 상품 목록을 불러오지 못했어요.";}
-  }
-  orderInput.addEventListener("input",()=>{editing=true;},{signal});
-  orderFile.addEventListener("change",async e=>{
-    const file=e.currentTarget.files[0];if (!file) return;
-    try {
-      if (file.size>1500000) throw Error("1.5MB 이하의 표를 선택해 주세요.");
-      const raw=await file.text(), preview=parseOrders(raw);
-      if (!preview.length) throw Error("파일에 상품 행이 없어요.");
-      if (signal.aborted) return;
-      orderInput.value=raw;editing=true;orderStatus.textContent=preview.length+"줄을 읽었어요. 목록을 확인한 뒤 저장해 주세요.";
-    } catch (error) {if (!signal.aborted) orderStatus.textContent=error.message;}
-    finally {orderFile.value="";}
-  },{signal});
-  orderSave.addEventListener("click",async()=>{
-    let parsed;
-    const raw=orderInput.value.trim();
-    try {parsed=parseOrders(raw);} catch(error) {orderStatus.textContent=error.message;return;}
-    if (!parsed.length && products.length && !window.confirm("저장된 상품 목록을 비울까요?")) return;
-    orderSave.disabled=true;
-    try {
-      const write=async()=>{
-        const latest=await readPrivate(key,prefix+"product-lines") || "";
-        if (latest!==baseText) throw Error("다른 창에서 상품 목록이 바뀌었어요. 편집 내용을 복사하고 게시판을 다시 열어 주세요.");
-        await savePrivate(key,prefix+"product-lines",raw,signal);
-      };
-      if (globalThis.navigator?.locks) await navigator.locks.request(prefix+"product-lines",write);
-      else await write();
-      if (signal.aborted) return;
-      editing=false;baseText=raw;products=parsed;updateRows();orderStatus.textContent=parsed.length+"줄을 저장했어요.";
-    } catch (error) {if (!signal.aborted) orderStatus.textContent=error.message.startsWith("다른 창")?error.message:"저장하지 못했어요. 이 브라우저의 저장 공간을 확인해 주세요.";}
-    finally {orderSave.disabled=false;}
-  },{signal});
-  await loadOrders();
-  if (signal.aborted) return;
   window.addEventListener("storage",async e=>{
-    if (e.key===null || e.key===prefix+"product-lines") await loadOrders();
     if (e.key===prefix+"history" || e.key===null) {
       try {const raw=await readPrivate(key,prefix+"history");const next=raw?parseHistory(raw):null;
         const nextRows=await historicalRows(next);
@@ -347,5 +290,6 @@ export async function mountSpending(panel, key, signal) {
   const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("lee.resume.expenses.changed"):null;
   if (channel) {channel.onmessage=refreshLedger;signal.addEventListener("abort",()=>channel.close(),{once:true});}
   window.addEventListener("focus",refreshLedger,{signal});
+  if (history) updateRows();
   await refreshLedger();
 }

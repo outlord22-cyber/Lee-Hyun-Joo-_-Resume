@@ -1,12 +1,8 @@
 <section id="spending-panel" class="spend" aria-labelledby="spending-title" hidden>
   <div class="spend-top"><a href="#home">← 내 공간</a><a href="#money">가계부 ↗</a></div>
   <header><h2 id="spending-title" tabindex="-1">소비분석</h2><p id="spending-period"></p></header>
-  <label class="spend-upload">분석 자료 불러오기
-    <input type="file" id="spending-import" accept=".json,application/json" disabled>
-  </label>
-  <p class="spend-hint" id="spending-file-note">개인용 소비 요약 파일(JSON)을 선택하면 이 브라우저에 암호화해 저장해요.</p>
   <p id="spending-status" role="status"></p>
-  <div class="spend-controls">
+  <div id="spending-controls" class="spend-controls" hidden>
     <label>연도<select id="spending-year"></select></label>
     <label>기간<select id="spending-month"></select></label>
     <label>자료<select id="spending-source"><option value="combined">누적 분석 + 이후 가계부</option><option value="ledger">일일 가계부만</option></select></label>
@@ -42,21 +38,12 @@
     </details>
     <p class="spend-hint" id="spending-method"></p>
   </div>
-  <section class="spend-card" aria-labelledby="order-heading">
-    <h3 id="order-heading">쿠팡에서 무엇을 샀나?</h3>
-    <p id="spending-order-caption"></p>
-    <div class="shop-breakdown" id="spending-order-breakdown" hidden>
-      <div class="spend-ring" id="spending-order-ring" aria-hidden="true"></div>
-      <ol id="spending-order-ranks"></ol>
-    </div>
-    <details id="spending-product-details" hidden><summary>상품명별 순위</summary><ol id="spending-product-ranks"></ol></details>
-    <details id="spending-order-edit"><summary>상품 내역 입력·수정</summary>
-      <p class="spend-hint">각 상품의 주문일, 상품명, 할인 후 결제한 줄 합계를 붙여 넣으세요. 탭 또는 쉼표로 구분하고 환불은 환불일에 음수로 입력해요. 품목을 비워 두면 상품명으로 분류하며, 직접 적은 품목을 우선해요.</p>
-      <label>상품 목록<textarea id="spending-order-rows" rows="6" spellcheck="false" placeholder="주문일,상품명,실결제금액,품목"></textarea></label>
-      <label class="spend-upload">CSV·TSV로 채우기<input type="file" id="spending-order-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"></label>
-      <button id="spending-order-save" type="button">현재 목록 저장</button>
-      <p class="spend-hint">저장하면 현재 목록 전체를 이 브라우저에 반영해요. 상품 표는 선택한 연도·월 기준이에요. 가계부 지출 합계에 더하지 않아요.</p>
-      <p id="spending-order-status" role="status"></p>
-    </details>
-  </section>
+  <details id="spending-import-panel" class="spend-card" hidden>
+    <summary id="spending-import-title">소비 요약 불러오기</summary>
+    <p class="spend-hint" id="spending-file-note">소비 요약 파일(JSON)을 한 번 선택하면 이 브라우저에 암호화해 저장해요. 다음 방문부터는 비밀번호를 입력하면 바로 볼 수 있어요.</p>
+    <label class="spending-file-button">소비 요약 파일 선택
+      <input type="file" id="spending-import" accept=".json,application/json" aria-describedby="spending-file-note" disabled>
+    </label>
+  </details>
+  <p id="spending-start-ledger" hidden><a href="#money">가계부에 지출 기록하기 →</a></p>
 </section>

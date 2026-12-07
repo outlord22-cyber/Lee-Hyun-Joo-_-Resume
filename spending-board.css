@@ -32,10 +32,6 @@
 .spend .spend-coach{border-left:4px solid #a55b40;background:#fffaf6}
 .spend-coach>strong{display:block;margin:8px 0 3px;font-size:19px;color:#77452d}.spend-coach p{margin:4px 0}
 .spend .shop-breakdown{display:grid;grid-template-columns:minmax(120px,.38fr) minmax(0,1fr);align-items:center;gap:16px}
-.spend textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:9px;font:inherit;border:1px solid #93a59c;border-radius:7px;resize:vertical}
-.spend #spending-order-edit summary,.spend #spending-product-details summary{min-height:36px}
-.spend #spending-order-edit label{display:block;margin:8px 0}
-.spend #spending-order-edit label.spend-upload{display:flex}
 .spend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 .spend-habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.spend-habits>div{padding:8px 0}.spend-habits strong,.spend-habits small{display:block}.spend-habits strong{font-size:18px}
 .spend #spending-edit,.spend #spending-more{margin-top:12px}.spend-hint{line-height:1.55}.spend .edit-row{padding:8px 0;border-bottom:1px solid #e5ebe7}.spend .edit-row small{display:block;color:#53675f}.spend .edit-row select{font-size:13px}.spend #spending-status:empty{display:none}
@@ -73,3 +69,27 @@
 @media(max-width:500px) {
   .finance-recovery th,.finance-recovery td { padding:8px 3px; font-size:13px; }
 }
+
+.spend .spending-file-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: #245748;
+  color: white;
+  overflow: hidden;
+}
+.spending-file-button input[type=file] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.spending-file-button:focus-within { outline: 2px solid #925936; outline-offset: 3px; }
+#spending-import-panel > summary { padding: 4px 0; }

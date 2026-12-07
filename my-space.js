@@ -1,7 +1,7 @@
 import { mountFinance, selectFinanceTab } from "./finance-board.js?v=2";
 import { mountLedger } from "./my-space-ledger.js?v=2";
 
-import { mountSpending } from "./spending-board.js?v=3";
+import { mountSpending } from "./spending-board.js?v=4";
 
 (() => {
   const id = value => document.getElementById(value);
@@ -83,7 +83,12 @@ import { mountSpending } from "./spending-board.js?v=3";
         activeAnalysis = new AbortController();
         const mount = section === "spending" ? mountSpending : mountFinance;
         mount(id(section+"-panel"), key, activeAnalysis.signal);
-        id(section+"-title").focus();
+        if (section === "spending") {
+          id("spending-title").focus({preventScroll:true});
+          window.scrollTo(0,0);
+        } else {
+          id("finance-title").focus();
+        }
       } else if (section === "money") {
         if (!ledgerMounted) {
           ledgerMounted = true;
