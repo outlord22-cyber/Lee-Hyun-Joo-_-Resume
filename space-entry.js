@@ -1,5 +1,7 @@
 const publicPage="https://outlord22-cyber.github.io/Lee-Hyun-Joo-_-Resume/my-space.html";
-export const privateOrigin="https://hyunjoo-private-boards.outgoinglatte8.chatgpt.site";
+export const privateOrigin="https://hyunjoo-private-boards.outlord22.workers.dev";
+const previousOrigin="https://hyunjoo-private-boards.outgoinglatte8.chatgpt.site";
+const targetKey="space.transfer.destination";
 const pending="space.transfer.pending", session="space.transfer.session", done="space.transfer.done";
 const step=48000;
 const legacyKey=k=>k==="lee.resume.savings-goal.v1" || k==="lee.resume.finance.v1/positions" || k==="lee.resume.spending.v1/history" || k.startsWith("lee.resume.spending.v1/group/");
@@ -22,7 +24,7 @@ function base64(bytes){
 const publicHop=(nonce,part)=>location.replace(publicPage+"?transfer="+nonce+"&part="+part);
 export async function enterPrivate(){
  const query=new URLSearchParams(location.search);
- if(location.origin!==privateOrigin){
+ if(location.origin!==privateOrigin && location.origin!==previousOrigin){
    const nonce=query.get("transfer"), index=Number(query.get("part")||"0");
    if(nonce && /^[a-f0-9-]{36}$/.test(nonce) && Number.isSafeInteger(index) && index>=0){
      let data=sessionStorage.getItem(session+"."+nonce);
@@ -32,10 +34,21 @@ export async function enterPrivate(){
      }
      const length=Math.ceil(data.length/step), part=data.slice(index*step,(index+1)*step);
      if(index+1>=length)sessionStorage.removeItem(session+"."+nonce);
-     location.replace(privateOrigin+"/?receive="+nonce+"&part="+index+"&count="+length+"#"+part);
+     // Requests begun on the previous site predate destination markers.
+     const destination=sessionStorage.getItem(targetKey)===privateOrigin?privateOrigin:previousOrigin;
+     if(index+1>=length)sessionStorage.removeItem(targetKey);
+     location.replace(destination+"/?receive="+nonce+"&part="+index+"&count="+length+"#"+part);
    }else{
-     const hasData=Object.keys(await oldRows()).length>0;
-     location.replace(privateOrigin+"/"+(hasData?"?legacy=check":""));
+     const destination=query.get("previous")==="1"?previousOrigin:privateOrigin;
+     let hasData=false;
+     try {
+       hasData=Object.keys(await oldRows()).length>0;
+       if(hasData)sessionStorage.setItem(targetKey,destination);
+     } catch {
+       // Browsers with local storage disabled can still open the hosted board.
+       hasData=false;
+     }
+     location.replace(destination+"/"+(hasData?"?legacy=check":""));
    }
    return false;
  }

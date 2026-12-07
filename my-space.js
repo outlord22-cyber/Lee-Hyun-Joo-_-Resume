@@ -5,7 +5,7 @@ import { mountLedger, validateRecord } from "./my-space-ledger.js?v=4";
 import { mountSpending } from "./spending-board.js?v=8";
 
 import { refreshCloud, resetCloud, writeCloud, cloudGet } from "./cloud-store.js?v=1";
-import { enterPrivate, migratePrivate, privateOrigin } from "./space-entry.js?v=1";
+import { enterPrivate, migratePrivate, privateOrigin } from "./space-entry.js?v=2";
 import { mountPosts } from "./space-posts.js?v=1";
 import { readPrivate } from "./private-board.js?v=3";
 (async () => {
