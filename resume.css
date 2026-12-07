@@ -355,6 +355,8 @@ figcaption, .detail, .note { font-size: 13px; }
 .certificate-document .center { text-align: center; }
 .certificate-document .right { text-align: right; }
 .certificate-document .vert_top { vertical-align: top; }
+.footer-actions { display: inline-flex; align-items: baseline; gap: 18px; }
+@media print { .footer-actions { display: none; } }
 @media (max-width: 820px) {
   .certificate-document table, .certificate-document p { width: 100% !important; }
   .certificate-document td { height: auto !important; padding-top: .4rem; overflow-wrap: anywhere; }
