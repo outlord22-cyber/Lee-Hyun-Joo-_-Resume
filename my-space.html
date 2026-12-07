@@ -6,18 +6,12 @@ private_entry: true
 <link rel="stylesheet" href="{{ '/spending-board.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">
 <div class="personal-board">
   <section id="gate" aria-labelledby="gate-title">
-    <h2 id="gate-title">비밀번호 입력</h2>
-    <form id="unlock-form">
-      <label for="pin">게시판 비밀번호 4자리</label>
-      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="off" aria-describedby="gate-status">
-      <button id="unlock" type="submit" disabled>들어가기</button>
-      <p id="gate-status" role="status"></p>
-    </form>
-    <p><a href="https://hyunjoo-private-boards.outlord22.workers.dev/">패스키로 내 공간 열기</a></p>
+    <h2 id="gate-title">가계부 열기</h2>
+    <p id="gate-status" role="status">내 공간으로 이동하고 있어요.</p>
+    <p><a href="https://hyunjoo-private-boards.outlord22.workers.dev/">가계부 비밀번호로 내 공간 열기</a></p>
     <details><summary>이전 가계부 자료</summary>
-      <p><a href="?previous=1">기존 ChatGPT 계정으로 이전 기록 열기</a></p>
+      <p><a href="?previous=1">이전 기록 열기</a></p>
     </details>
-    <noscript><p>게시판을 사용하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
   </section>
   <div id="workspace"></div>
   <template id="board-template">
