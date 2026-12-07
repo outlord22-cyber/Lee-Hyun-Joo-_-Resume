@@ -308,6 +308,13 @@
   ],
   "training": [
     {
+      "date": "2026-12-07",
+      "title": "반도체 테스트 기술 및 고속 신호 이슈",
+      "url": "https://www.idec.or.kr/edu/apply/view/?no=2694",
+      "summary": "한양대 · 대면 & 온라인 · 교육 2027-01-04 ~ 2027-01-05 · 신청 2026-12-07 00:00 ~ 2026-12-31 23:59",
+      "source": "IDEC 반도체설계교육센터"
+    },
+    {
       "date": "2026-12-06",
       "title": "NAND Flash메모리 반도체 기초",
       "url": "https://www.idec.or.kr/edu/apply/view/?no=2699",
@@ -336,6 +343,16 @@
     }
   ],
   "tech": [
+    {
+      "date": "2026-12-07",
+      "source": "imec",
+      "iedm_year": "2026",
+      "url": "https://www.imec-int.com/en/events/iedm",
+      "title": "IEDM 2026 · 기술 발표 18건 · 튜토리얼 1건",
+      "summary": "December 12 - 16, 2026 | San Francisco · 저전력 HBM의 주변회로 분리·적층 (11-3), 3D NAND의 영역 선택 증착과 에어갭 통합 (11-5), Ru DME의 High-NA 단일 패터닝 (21-1)",
+      "program_hash": "4ae2356c40376607b1e845641bac34ba9db0c31f2ae93fce1fc318e6cc75d960",
+      "resources": []
+    },
     {
       "date": "2026-12-04",
       "title": "AMD·TSMC, 미국 A14 공정 적용 계획 공개",
