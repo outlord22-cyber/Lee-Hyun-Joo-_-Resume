@@ -1,10 +1,19 @@
-import { mountFinance, selectFinanceTab } from "./finance-board.js?v=3";
-import { mountSavings } from "./savings-board.js?v=4";
-import { mountLedger } from "./my-space-ledger.js?v=3";
+import { mountFinance, selectFinanceTab } from "./finance-board.js?v=4";
+import { mountSavings } from "./savings-board.js?v=5";
+import { mountLedger, validateRecord } from "./my-space-ledger.js?v=4";
 
-import { mountSpending } from "./spending-board.js?v=7";
+import { mountSpending } from "./spending-board.js?v=8";
 
-(() => {
+import { refreshCloud, resetCloud, writeCloud, cloudGet } from "./cloud-store.js?v=1";
+import { enterPrivate, migratePrivate, privateOrigin } from "./space-entry.js?v=1";
+import { mountPosts } from "./space-posts.js?v=1";
+import { readPrivate } from "./private-board.js?v=3";
+(async () => {
+  try{if(!await enterPrivate())return;}
+  catch{
+    const status=document.getElementById("gate-status");status.textContent="기존 기록을 옮기지 못했어요. 기존 기기의 자료는 보존돼요. ";
+    const a=document.createElement("a");a.href=privateOrigin;a.textContent="내 공간 열기";status.append(a);return;
+  }
   const id = value => document.getElementById(value);
   const workspace = id("workspace");
   const pageTitle = document.title;
@@ -45,6 +54,8 @@ import { mountSpending } from "./spending-board.js?v=7";
     generation++;
     boardSession?.abort();
     boardSession = null;
+    resetCloud();
+    document.getElementById("private-side-tabs")?.remove();
     workspace.replaceChildren();
     id("gate").hidden = false;
     id("pin").value = "";
@@ -56,6 +67,24 @@ import { mountSpending } from "./spending-board.js?v=7";
     id("gate").hidden = true;
     boardSession = new AbortController();
     const signal = boardSession.signal;
+    const tabs=id("space-tabs");
+    const side=tabs.cloneNode(true);side.id="private-side-tabs";side.className="private-subnav";side.setAttribute("aria-label","내 공간 하위 게시판");
+    const parent=document.querySelector('nav[aria-label="개인 게시판"]');
+    if(parent){parent.querySelector("a").setAttribute("href","#home");parent.append(side);}
+    mountPosts(key,signal);
+    const sync=async()=>{
+      try{await refreshCloud();if(!signal.aborted)id("space-sync").textContent="계정에 저장됨";}
+      catch{if(!signal.aborted)id("space-sync").textContent="동기화 대기 중 · 네트워크 연결을 확인해 주세요.";}
+    };
+    window.addEventListener("focus",sync,{signal});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync();},{signal});
+    const timer=setInterval(()=>{if(!document.hidden)sync();},15000);
+    signal.addEventListener("abort",()=>clearInterval(timer),{once:true});
+    window.addEventListener("private-records",event=>{
+      for(const name of event.detail)if(name.startsWith("lee.resume."))window.dispatchEvent(new StorageEvent("storage",{key:name}));
+    },{signal});
+    id("space-sync").textContent="계정에 저장됨";
+    history.replaceState(null,"",location.pathname+"#home");
     let ledgerMounted = false;
     let activeAnalysis;
     let activeSection;
@@ -66,6 +95,10 @@ import { mountSpending } from "./spending-board.js?v=7";
       const inFinance = ["finance", "finance/invest", "finance/loans"].includes(route);
       const section = inFinance ? "finance" : route.split("?", 1)[0];
       const inBoard = Object.hasOwn(panels, section);
+      const selected=inFinance?(route==="finance/loans"?"finance/loans":"finance/invest"):(inBoard?section:"home");
+      for(const link of [...tabs.children,...side.children]){
+        if(link.hash==="#"+selected)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+      }
       document.title = inBoard ? panels[section] + " | 내 공간" : pageTitle;
       id("space-home").hidden = inBoard;
       for (const name of Object.keys(panels)) id(name+"-panel").hidden = name !== section;
@@ -97,7 +130,7 @@ import { mountSpending } from "./spending-board.js?v=7";
         }
         id("money-title").focus();
       } else {
-        workspace.querySelector(".money-board-link").focus();
+        id("space-board-title").focus({preventScroll:true});
       }
     }
     window.addEventListener("hashchange", showSection, {signal});
@@ -192,6 +225,25 @@ import { mountSpending } from "./spending-board.js?v=7";
     if (visit !== generation) return;
     pin.value = "";
     id("gate-status").textContent = "";
-    await showBoard(key, visit);
+    try{
+      await refreshCloud();
+      if(visit!==generation)return;
+      await migratePrivate(writeCloud,async(name,value)=>{
+        if(name.startsWith("expense/")){await validateRecord(key,value,name.slice(8));return value;}
+        const [iv,data]=JSON.parse(value);
+        const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:from64(iv),additionalData:utf8.encode(name)},key,from64(data));
+        if(name==="lee.resume.spending.v1/history"){
+          const old=JSON.parse(new TextDecoder().decode(plain)),fresh=JSON.parse(await readPrivate(key,name)||"null");
+          if(!old.recurring && fresh?.recurring && old.start===fresh.start && old.end===fresh.end &&
+            JSON.stringify(old.months)===JSON.stringify(fresh.months) && JSON.stringify(old.groups)===JSON.stringify(fresh.groups))return cloudGet(name);
+        }
+        return value;
+      });
+      if(visit===generation)await showBoard(key, visit);
+    }catch{
+      if(visit!==generation)return;
+      id("gate-status").textContent="계정 자료를 불러오지 못했어요. 연결 상태를 확인하고 다시 열어 주세요.";
+      id("unlock").disabled=false;
+    }
   });
 })();

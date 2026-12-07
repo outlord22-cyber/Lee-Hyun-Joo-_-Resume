@@ -1,5 +1,6 @@
+import { beyond } from "./ledger-flows.js?v=1";
 import { el, won } from "./board-chart.js?v=1";
-import { ownExpense } from "./my-space-ledger.js?v=3";
+import { ownExpense } from "./my-space-ledger.js?v=4";
 
 export function validateRecurring(items, periods) {
   if (items === undefined) return;
@@ -37,7 +38,7 @@ function manualCandidates(entries, month, history) {
   const grouped = new Map();
   for (const e of entries) {
     const m = e.date.slice(0, 7), name = (e.memo || "").trim().replace(/\s+/g, " ");
-    if (!name || !months.includes(m) || (history && e.date >= history.start && e.date <= history.end)) continue;
+    if (!name || !months.includes(m) || (history && e.date >= history.start && !beyond(e.date,history.end,e,history.loadedAt))) continue;
     const key = JSON.stringify([e.category, name]);
     if (!grouped.has(key)) grouped.set(key, {name, category:e.category, byMonth:new Map()});
     const {byMonth} = grouped.get(key);

@@ -1,3 +1,6 @@
+import { kinds, kindOf, isSpending, projectPositions } from "./ledger-flows.js?v=1";
+import { readPrivate } from "./private-board.js?v=3";
+import { cloudGet, cloudKeys, putCloud, writeCloud } from "./cloud-store.js?v=1";
 const categories = ["식비", "카페·간식", "교통", "쇼핑", "주거·생활", "건강", "교육", "여가", "기타"];
 const won = new Intl.NumberFormat("ko-KR");
 const today = () => new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul"}).format(new Date());
@@ -33,6 +36,9 @@ function validExpense(e) {
   if (!e || !validDay(e.date) || !isMoney(e.amount) || !e.amount || !categories.includes(e.category)
       || typeof e.memo !== "string" || e.memo.length > 160 || !Number.isSafeInteger(e.createdAt)
       || !(e.priority === undefined || ["need", "flex", "review"].includes(e.priority))) return false;
+  if (e.kind!==undefined && !Object.hasOwn(kinds,e.kind)) return false;
+  if (["saving","invest","repay","borrow","interest"].includes(e.kind) && !(typeof e.account==="string" && e.account.trim() && e.account.length<=160)) return false;
+  if (!isSpending(e) && (e.reimbursementExpected || e.reimbursements?.length)) return false;
   const expected = e.reimbursementExpected === undefined ? 0 : e.reimbursementExpected;
   const receipts = e.reimbursements === undefined ? [] : e.reimbursements;
   return isMoney(expected) && expected <= e.amount && Array.isArray(receipts) &&
@@ -55,68 +61,26 @@ async function decrypt(key, record) {
   if (!validExpense(entry)) throw Error("Invalid expense");
   return {...entry, id:record.id};
 }
-function openDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open("lee-hyun-joo.personal.expenses", 1);
-    request.onupgradeneeded = () => request.result.createObjectStore("expenses", {keyPath:"id"});
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-function transaction(db, mode, operation) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("expenses", mode);
-    tx.oncomplete = () => resolve(request?.result);
-    tx.onabort = () => reject(tx.error || Error("Transaction aborted"));
-    const request = operation(tx.objectStore("expenses"));
-  });
-}
-const readAll = db => transaction(db, "readonly", store => store.getAll());
-
-// Compare and replace in one IndexedDB transaction so two open tabs cannot lose a settlement.
-async function replaceIfCurrent(db, original, replacement) {
-  let written = false;
-  await transaction(db, "readwrite", store => {
-    const lookup = store.get(original.id);
-    lookup.onsuccess = () => {
-      const current = lookup.result;
-      if (current?.iv === original.iv && current.data === original.data) {
-        store.put(replacement);
-        written = true;
-      }
-    };
-    return lookup;
-  });
-  return written;
-}
-
+const allRecords = () => cloudKeys().filter(k=>k.startsWith("expense/")).map(k=>JSON.parse(cloudGet(k)));
 export async function readExpenses(key) {
-  const db = await openDatabase();
-  try {
-    const rows = await readAll(db);
-    return await Promise.all(rows.map(row => decrypt(key, row)));
-  } finally { db.close(); }
+  return Promise.all(allRecords().map(r=>decrypt(key,r)));
 }
-
-async function restore(db, key, file) {
-  const backup = JSON.parse(await file.text());
-  if (backup.format !== backupFormat || !Array.isArray(backup.records)) throw Error("Unknown backup format");
-  const records = new Map();
-  for (const record of backup.records) {
-    await decrypt(key, record);
-    records.set(record.id, {id:record.id, iv:record.iv, data:record.data});
+export async function validateRecord(key, raw, id) {
+  const row=JSON.parse(raw);
+  if(row.id!==id)throw Error("id");
+  await decrypt(key,row);
+}
+async function restore(key,file){
+  const backup=JSON.parse(await file.text());
+  if(backup.format!==backupFormat || !Array.isArray(backup.records))throw Error("backup");
+  const additions=new Map();
+  for(const row of backup.records){
+    await decrypt(key,row);
+    if(!cloudGet("expense/"+row.id))additions.set(row.id,{key:"expense/"+row.id,value:JSON.stringify(row),before:null,mode:"compare"});
   }
-  // Check membership and add missing records in a single write transaction.
-  let added = 0;
-  await transaction(db, "readwrite", store => {
-    for (const row of records.values()) {
-      const exists = store.getKey(row.id);
-      exists.onsuccess = () => {
-        if (exists.result === undefined) { store.add(row); added++; }
-      };
-    }
-  });
-  return added;
+  const list=[...additions.values()];
+  for(let i=0;i<list.length;i+=8)await writeCloud(list.slice(i,i+8));
+  return list.length;
 }
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -136,10 +100,27 @@ export async function mountLedger(panel, key, signal) {
   fields.date.value = day;
   month.value = day.slice(0,7);
   for (const category of categories) fields.category.add(new Option(category, category));
-  let db, revision = 0, entries = [], records = new Map();
+  let revision = 0, entries = [], records = new Map();
   const dialog = get("settlement-dialog"), settlement = get("settlement-form");
   const payments = get("settlement-payments"), settlementStatus = get("settlement-status");
   let editing = null, original = null;
+  const setKind=async()=>{
+    const type=fields.kind.value, spend=type==="expense", named=["saving","invest","repay","interest","borrow"].includes(type);
+    for(const field of [fields.expected,fields.category,fields.priority])field.closest("label").hidden=!spend;
+    fields.account.closest("label").hidden=!named;fields.account.required=named;
+    const list=get("expense-account-options");list.replaceChildren();
+    if(!named)return;
+    try{
+      const raw=await readPrivate(key,type==="saving"?"lee.resume.savings-goal.v1":"lee.resume.finance.v1/positions");
+      const base=raw?JSON.parse(raw):null, positions=type==="saving"?null:projectPositions(base,entries);
+      const names=type==="saving"?[...(base?.assetSnapshot?.accounts||[]).map(x=>x.name),...entries.filter(e=>e.kind==="saving").map(e=>e.account)]:
+        (type==="invest"?positions?.investments:positions?.loans)?.map(x=>x.name)||[];
+      if(signal.aborted || fields.kind.value!==type)return;
+      list.replaceChildren(...[...new Set(names)].map(v=>new Option(v,v)));
+    }catch{ /* Manual account names can still be used. */ }
+  };
+  fields.kind.addEventListener("change",()=>{fields.account.value="";setKind();},{signal});
+  setKind();
   function action(label, kind, entry, style) {
     const button = element("button", label, style);
     button.type = "button";
@@ -152,9 +133,10 @@ export async function mountLedger(panel, key, signal) {
     const period = month.value;
     const visible = entries.filter(entry => entry.date.startsWith(period + "-"));
     const sum = (data, field) => data.reduce((total, e) => total + field(e), 0);
-    const gross = sum(visible, e => e.amount), returned = sum(visible, received);
+    const spending = visible.filter(isSpending);
+    const gross = sum(spending, e => e.amount), returned = sum(spending, received);
     const currentDay = today();
-    get("money-today").textContent = formatMoney(sum(entries.filter(e => e.date === currentDay), e => e.amount));
+    get("money-today").textContent = formatMoney(sum(entries.filter(e => e.date === currentDay && isSpending(e)), e => e.amount));
     get("money-period").textContent = period.replace("-", "년 ") + "월 내 부담액";
     get("money-total").textContent = formatMoney(gross - returned);
     get("money-gross").textContent = formatMoney(gross);
@@ -170,16 +152,17 @@ export async function mountLedger(panel, key, signal) {
     const list = document.createDocumentFragment();
     for (const entry of visible) {
       const own = ownExpense(entry);
-      totals.set(entry.category, (totals.get(entry.category) || 0) + own);
+      if(isSpending(entry))totals.set(entry.category, (totals.get(entry.category) || 0) + own);
       const item = element("li", undefined, "ledger-entry");
       const what = element("div");
-      what.append(element("strong", entry.memo || entry.category), element("small", entry.date + " · " + entry.category));
+      what.append(element("strong", entry.memo || entry.account || entry.category), element("small", entry.date + " · " + (entry.kind && entry.kind!=="expense"?kinds[entry.kind]:entry.category)));
       if (entry.reimbursementExpected) {
         what.append(element("small", "결제 " + formatMoney(entry.amount) + " · 받은 돈 " + formatMoney(received(entry)) +
           " · " + (outstanding(entry) ? "미정산 " + formatMoney(outstanding(entry)) : "정산 완료")));
       }
       const controls = element("div", undefined, "ledger-controls");
-      controls.append(action("정산", "settle", entry, "settlement-action"), action("삭제", "delete", entry, "remove"));
+      if(kindOf(entry)==="expense")controls.append(action("정산", "settle", entry, "settlement-action"));
+      controls.append(action("삭제", "delete", entry, "remove"));
       item.append(what, element("span", formatMoney(own), "ledger-value"), controls);
       list.append(item);
     }
@@ -202,7 +185,7 @@ export async function mountLedger(panel, key, signal) {
   }
   async function refresh() {
     const current = ++revision;
-    const stored = await readAll(db);
+    const stored = allRecords();
     const result = await Promise.all(stored.map(row => decrypt(key, row)));
     if (signal.aborted || revision !== current) return;
     records = new Map(stored.map(row => [row.id, row]));
@@ -210,9 +193,8 @@ export async function mountLedger(panel, key, signal) {
     draw();
   }
   try {
-    db = await openDatabase();
-    if (signal.aborted) { db.close(); return; }
-    signal.addEventListener("abort", () => { entries = []; records.clear(); editing = original = null; db.close(); }, {once:true});
+    if (signal.aborted) return;
+    signal.addEventListener("abort", () => { entries = []; records.clear(); editing = original = null; }, {once:true});
     await refresh();
   } catch {
     message.textContent = "저장소를 열지 못했어요. 브라우저의 사이트 데이터 설정을 확인한 뒤 다시 열어 주세요.";
@@ -227,6 +209,7 @@ export async function mountLedger(panel, key, signal) {
     signal.addEventListener("abort", () => channel.close(), {once:true});
   }
   window.addEventListener("focus", reloadView, {signal});
+  window.addEventListener("private-records",e=>{if(e.detail.some(k=>k.startsWith("expense/")))reloadView();},{signal});
   function changed() {
     if (signal.aborted) return;
     channel?.postMessage("changed");
@@ -238,7 +221,7 @@ export async function mountLedger(panel, key, signal) {
     event.preventDefault();
     const save = get("expense-save");
     if (save.disabled) return;
-    const amount = parseMoney(fields.amount.value), expected = parseMoney(fields.expected.value);
+    const amount = parseMoney(fields.amount.value), expected = fields.kind.value==="expense"?parseMoney(fields.expected.value):0;
     if (!isMoney(amount) || amount < 1) {
       fields.amount.setCustomValidity("1원 이상의 금액을 숫자로 입력해 주세요 (최대 12자리).");
       fields.amount.reportValidity();
@@ -249,21 +232,30 @@ export async function mountLedger(panel, key, signal) {
       fields.expected.reportValidity();
       return;
     }
-    const entry = {date:fields.date.value, amount, category:fields.category.value, priority:fields.priority.value,
+    const kind=fields.kind.value;
+    const entry = {kind, account:fields.account.value.trim(), date:fields.date.value, amount,
+      category:kind==="expense"?fields.category.value:"기타", priority:kind==="expense"?fields.priority.value:"need",
       memo:fields.memo.value.trim(), createdAt:Date.now(), reimbursementExpected:expected};
     if (!validExpense(entry)) { message.textContent = "날짜와 금액을 확인해 주세요."; return; }
     save.disabled = true;
     try {
+      if(kind==="repay"){
+        const raw=await readPrivate(key,"lee.resume.finance.v1/positions");
+        const base=raw?JSON.parse(raw):null;
+        const funds=projectPositions(base,entries.filter(e=>e.date<=entry.date));
+        const balance=(funds?.loans||[]).filter(l=>l.name===entry.account).reduce((n,l)=>n+l.balance,0);
+        if((!base || entry.date>=base.asOf) && entry.amount>balance){message.textContent="이 대출의 남은 원금 이내로 입력해 주세요. 목록에서 대출명을 확인해 주세요.";return;}
+      }
       const row = await encrypt(key, entry);
       if (signal.aborted) return;
-      await transaction(db, "readwrite", store => store.add(row));
+      await putCloud("expense/"+row.id,JSON.stringify(row),null);
       if (signal.aborted) return;
       fields.amount.value = fields.expected.value = fields.memo.value = "";
       fields.priority.value = "review";
       month.value = entry.date.slice(0,7);
-      message.textContent = "지출을 저장했어요.";
+      message.textContent = kinds[kind]+" 거래를 저장했어요.";
       await changed();
-    } catch { message.textContent = "저장하지 못했어요. 기기의 저장 공간을 확인한 뒤 다시 시도해 주세요."; }
+    } catch { message.textContent = "저장하지 못했어요. 연결 상태를 확인한 뒤 다시 시도해 주세요."; }
     finally { save.disabled = false; }
   });
   function addPayment(receipt) {
@@ -337,7 +329,8 @@ export async function mountLedger(panel, key, signal) {
         return;
       }
       totalReceived += amount;
-      receipts.push({date:date.value, amount});
+      const prior=(editing.reimbursements||[]).find(r=>r.date===date.value && r.amount===amount);
+      receipts.push({date:date.value, amount, recordedAt:prior?.recordedAt||Date.now()});
     }
     const previousRecord = original;
     const {id, ...entry} = editing;
@@ -347,7 +340,7 @@ export async function mountLedger(panel, key, signal) {
     try {
       const next = await encrypt(key, entry, id);
       if (signal.aborted) return;
-      const updated = await replaceIfCurrent(db, previousRecord, next);
+      const updated = await putCloud("expense/"+id,JSON.stringify(next),JSON.stringify(previousRecord)).then(()=>true, e=>{if(e.message==="conflict")return false;throw e;});
       if (signal.aborted) return;
       if (!updated) {
         settlementStatus.textContent = "다른 창에서 이 지출이 변경되었어요. 창을 닫고 최신 내역을 확인해 주세요.";
@@ -370,14 +363,14 @@ export async function mountLedger(panel, key, signal) {
     if (button.dataset.action === "settle") { openSettlement(button.dataset.id); return; }
     if (button.dataset.action !== "delete" || !window.confirm("이 지출과 연결된 정산 내역을 삭제할까요?")) return;
     try {
-      await transaction(db, "readwrite", store => store.delete(button.dataset.id));
+      await putCloud("expense/"+button.dataset.id,null,JSON.stringify(records.get(button.dataset.id)));
       message.textContent = "지출을 삭제했어요.";
       await changed();
     } catch { message.textContent = "삭제하지 못했어요. 다시 시도해 주세요."; }
   }, {signal});
   get("expense-export").addEventListener("click", async () => {
     try {
-      const records = await readAll(db);
+      const records = allRecords();
       if (signal.aborted) return;
       const file = new Blob([JSON.stringify({format:backupFormat, records})], {type:"application/json"});
       const link = document.createElement("a");
@@ -394,7 +387,7 @@ export async function mountLedger(panel, key, signal) {
     if (!file) return;
     input.disabled = true;
     try {
-      const added = await restore(db, key, file);
+      const added = await restore(key, file);
       if (signal.aborted) return;
       backupMessage.textContent = added + "건을 추가했어요.";
       await changed();

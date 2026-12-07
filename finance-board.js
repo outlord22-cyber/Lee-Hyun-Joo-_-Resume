@@ -1,5 +1,7 @@
+import { kinds, projectPositions } from "./ledger-flows.js?v=1";
+import { readExpenses } from "./my-space-ledger.js?v=4";
 import { el, legendRow, palette, pct, ring, won } from "./board-chart.js?v=1";
-import { readPrivate, savePrivate, validDate } from "./private-board.js?v=1";
+import { readPrivate, savePrivate, validDate } from "./private-board.js?v=3";
 
 const storageName = "lee.resume.finance.v1/positions";
 const amount = n => Number.isSafeInteger(n) && n >= 0;
@@ -30,9 +32,10 @@ function parsePositions(raw) {
 export const positionsName = storageName;
 export async function readInvestmentSnapshot(key) {
   const raw = await readPrivate(key, storageName);
-  if (!raw) return null;
-  const {asOf, investments} = parsePositions(raw);
-  return {asOf, cost:sum(investments, "cost"), value:sum(investments, "value")};
+  const positions=projectPositions(raw?parsePositions(raw):null,await readExpenses(key));
+  if(!positions)return null;
+  const {asOf, investments,baseAsOf} = positions;
+  return {asOf,baseAsOf, cost:sum(investments, "cost"), value:sum(investments, "value")};
 }
 
 function allocation(rows, field, total, get, section, caption) {
@@ -144,16 +147,18 @@ function drawDebt(data, get) {
   const annual = loans.reduce((n,l) => n+l.balance*l.rate/100,0);
   get("debt").textContent = won(balance);
   get("rate").textContent = balance ? rateText(100*annual/balance) : "—";
-  get("interest").textContent = won(Math.round(annual));
-  get("monthly").textContent = won(Math.round(annual/12));
+  const incomplete=loans.some(l=>l.balance && l.rateUnknown);
+  if(incomplete)get("rate").textContent="금리 미입력";
+  get("interest").textContent = incomplete?"금리 미입력":won(Math.round(annual));
+  get("monthly").textContent = incomplete?"금리 미입력":won(Math.round(annual/12));
   get("loan-count").textContent = loans.length + "건";
   allocation(loans.map(l => ({label:l.group,balance:l.balance})), "balance", balance, get, "debt", "1위 비중");
   const active = loans.filter(l => l.balance > 0);
-  const highest = active[0];
+  const highest = active.find(l=>!l.rateUnknown);
   get("high-rate").textContent = highest
     ? "잔액이 있는 대출 중 최고 금리는 연 " + rateText(highest.rate) + "예요. 해당 대출은 " +
       active.filter(l => l.rate === highest.rate).map(l => l.name + " (" + won(l.balance) + ")").join(", ") + "예요."
-    : "현재 잔액이 있는 대출이 없어요.";
+    : active.length?"대출 금리가 입력되지 않았어요.":"현재 잔액이 있는 대출이 없어요.";
   const dated = active.filter(l => l.maturity && l.maturity >= data.asOf).sort((a,b) => a.maturity.localeCompare(b.maturity));
   const nextMonth = dated[0]?.maturity.slice(0,7);
   const next = dated.filter(l => l.maturity.startsWith(nextMonth));
@@ -161,7 +166,7 @@ function drawDebt(data, get) {
     ? nextMonth.replace("-","년 ") + "월에 " + next.length + "건의 만기가 모여 있어요. 이 대출들의 기준일 잔액은 " + won(sum(next,"balance")) + "이에요."
     : "기준일 이후 만기일이 확인된 대출이 없어요.";
   get("upcoming").replaceChildren(...next.map(l => el("li",l.maturity + " · " + l.name + " · " + won(l.balance))));
-  get("loans").replaceChildren(...loans.map(l => tableRow(l.name, [won(l.balance),rateText(l.rate),l.maturity || "만기일 미제공"])));
+  get("loans").replaceChildren(...loans.map(l => tableRow(l.name, [won(l.balance),l.rateUnknown?"미입력":rateText(l.rate),l.maturity || "만기일 미제공"])));
 }
 
 export async function mountFinance(panel, key, signal) {
@@ -183,10 +188,16 @@ export async function mountFinance(panel, key, signal) {
       get(target+"-tab").click();
     },{signal});
   }
-  function show(data) {
+  function show(data,entries=[]) {
+    for(const [id,types] of [["invest-activity",["invest"]],["loan-activity",["borrow","repay","interest"]]]){
+      const group=get(id),list=group.querySelector("ul");
+      const selected=entries.filter(e=>types.includes(e.kind)).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+      group.hidden=!selected.length;
+      list.replaceChildren(...selected.map(e=>el("li",e.date+" · "+e.account+" · "+kinds[e.kind]+" "+won(e.amount))));
+    }
     positions = data;
     content.hidden = !data;
-    get("date").textContent = data ? data.asOf + " 기준 · 엑셀에 기록된 보유 종목과 대출 잔액" : "";
+    get("date").textContent = data ? (data.baseAsOf ? "자료 기준일 "+data.baseAsOf+" · " : "")+"가계부 반영 기준일 "+data.asOf+" · 신규 매수는 매수가로 평가" : "";
     if (data) {
       drawInvestments(data,get);
       refreshRecovery();
@@ -199,8 +210,10 @@ export async function mountFinance(panel, key, signal) {
     try {
       const raw = await readPrivate(key,storageName);
       if (signal.aborted || current !== revision) return;
-      show(raw ? parsePositions(raw) : null);
-      status.textContent = raw ? "" : "투자·대출 요약 파일을 한 번 불러오면 두 탭에서 확인할 수 있어요.";
+      const entries=await readExpenses(key), projected=projectPositions(raw?parsePositions(raw):null,entries);
+      if(signal.aborted || current!==revision)return;
+      show(projected,entries);
+      status.textContent = projected ? "" : "투자·대출 요약 파일을 한 번 불러오면 두 탭에서 확인할 수 있어요.";
     } catch {
       if (signal.aborted || current !== revision) return;
       show(null);
@@ -221,21 +234,22 @@ export async function mountFinance(panel, key, signal) {
     let data;
     try {
       if (file.size > 2_000_000) throw Error("size");
-      data = parsePositions(await file.text());
+      data = parsePositions(await file.text()); data.loadedAt=Date.now();
       if (signal.aborted) return;
       await savePrivate(key,storageName,JSON.stringify(data),signal);
       if (signal.aborted) return;
-      show(data);
-      status.textContent = "이 브라우저에 저장했어요.";
+      await restore();
+      status.textContent = "내 공간에 저장했어요.";
     } catch {
       if (signal.aborted) return;
-      if (data) show(data);
-      status.textContent = data ? "분석을 열었어요. 이 브라우저에 저장하지 못해 다시 열 때 파일이 필요해요." :
+      if (data) await restore();
+      status.textContent = data ? "저장하지 못했어요. 연결을 확인한 뒤 파일을 다시 선택해 주세요." :
         "파일 형식을 확인해 주세요. 투자·대출 요약 JSON 파일을 선택해야 해요.";
     } finally {
       if (!signal.aborted) { input.value = ""; input.disabled = false; }
     }
   },{signal});
+  window.addEventListener("private-records",e=>{if(e.detail.some(k=>k.startsWith("expense/")))restore();},{signal});
   window.addEventListener("storage",event => {
     if (event.key === storageName || event.key === null) restore();
   },{signal});

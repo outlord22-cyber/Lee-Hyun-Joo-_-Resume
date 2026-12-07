@@ -1,8 +1,10 @@
+import { isSpending, beyond } from "./ledger-flows.js?v=1";
+import { cloudKeys } from "./cloud-store.js?v=1";
 import { el, legendRow, palette, pct, ring, won } from "./board-chart.js?v=1";
-import { readPrivate, savePrivate, validDate } from "./private-board.js?v=1";
-import { readExpenses, ownExpense } from "./my-space-ledger.js?v=3";
+import { readPrivate, savePrivate, validDate } from "./private-board.js?v=3";
+import { readExpenses, ownExpense } from "./my-space-ledger.js?v=4";
 
-import { renderRecurring, validateRecurring } from "./recurring-spending.js?v=1";
+import { renderRecurring, validateRecurring } from "./recurring-spending.js?v=2";
 import { spendingAdvice } from "./spending-analysis.js?v=2";
 
 const buckets = {need:"필수 비용", flex:"줄일 수 있는 비용", review:"확인 필요"};
@@ -59,9 +61,9 @@ export async function historicalRows(history) {
   return rows;
 }
 export function ledgerRows(entries, history, combined) {
-  return entries.filter(e => ownExpense(e) > 0 && (!combined || !history || e.date < history.start || e.date > history.end)).map(e => ({
-    month:e.date.slice(0,7), id:"m"+e.category+"."+ (e.priority || "review"),
-    category:categories[e.category] || e.category, detail:"일일 가계부 · "+buckets[e.priority || "review"],
+  return entries.filter(e => isSpending(e) && ownExpense(e) > 0 && (!combined || !history || e.date < history.start || beyond(e.date,history.end,e,history.loadedAt))).map(e => ({
+    month:e.date.slice(0,7), id:"m"+(e.kind==="interest"?"대출이자":e.category)+"."+ (e.priority || "review"),
+    category:e.kind==="interest"?"금융":categories[e.category] || e.category, detail:e.kind==="interest"?"이자/대출":"일일 가계부 · "+buckets[e.priority || "review"],
     bucket:e.priority || "review", amount:ownExpense(e), count:1
   }));
 }
@@ -74,7 +76,7 @@ export function effectiveBucket(row, settings) {
   return settings.get(row.id) || row.bucket;
 }
 export async function readBucketSettings(key) {
-  const names = Object.keys(localStorage).filter(name => name.startsWith(bucketPrefix));
+  const names = cloudKeys().filter(name => name.startsWith(bucketPrefix));
   const pairs = await Promise.all(names.map(async name => [name.slice(bucketPrefix.length), await readPrivate(key, name)]));
   return new Map(pairs.filter(([, value]) => Object.hasOwn(buckets, value)));
 }
@@ -228,9 +230,9 @@ export async function mountSpending(panel, key, signal) {
     get("net").textContent=won(total);
     drawMonths();drawRanking(selected);drawBuckets(selected,total);drawHabits(selected);drawItems(selected);
     drawAdvice(selected);drawOnline(selected);
-    renderRecurring(get("recurring"), combined() ? history : null, manual, [...new Set(rows.map(r => r.month))],
+    renderRecurring(get("recurring"), combined() ? history : null, manual.filter(isSpending), [...new Set(rows.map(r => r.month))],
       year.value, month.value, mm => {month.value=mm; draw();}, () => fileInput.click());
-    const overlap=history?manual.filter(e=>e.date>=history.start && e.date<=history.end).length:0;
+    const overlap=history?manual.filter(e=>isSpending(e) && e.date>=history.start && !beyond(e.date,history.end,e,history.loadedAt)).length:0;
     get("method").textContent=history && combined()
       ? "누적 자료 "+history.start+" ~ "+history.end+". 취소·환급 반영, 수입·이체와 현금영수증 누계 제외. 같은 기간의 수기 "+overlap+"건은 ‘일일 가계부만’에서 확인할 수 있어요."
       : "일일 가계부에서 실제로 돌려받은 돈을 뺀 결제월 기준이에요.";
@@ -250,7 +252,7 @@ export async function mountSpending(panel, key, signal) {
   async function refreshLedger() {
     const current=++revision;
     try {const data=await readExpenses(key);if (signal.aborted || current!==revision) return;manual=data;ledgerNotice="";}
-    catch {if (signal.aborted || current!==revision) return;ledgerNotice="이 기기의 일일 가계부를 불러오지 못했어요.";}
+    catch {if (signal.aborted || current!==revision) return;ledgerNotice="저장된 일일 가계부를 불러오지 못했어요.";}
     updateRows();notifyStatus();
   }
   try {
@@ -271,12 +273,12 @@ export async function mountSpending(panel, key, signal) {
     fileInput.disabled=true;
     try {
       if (file.size>1048576) throw Error("File too large");
-      const raw=await file.text(), next=parseHistory(raw), nextRows=await historicalRows(next);
+      const next=parseHistory(await file.text()); next.loadedAt=Date.now(); const raw=JSON.stringify(next), nextRows=await historicalRows(next);
       if (signal.aborted) return;
       try {
         await savePrivate(key,prefix+"history",raw,signal);
-        historyNotice="소비 요약 파일을 이 브라우저에 저장했어요.";
-      } catch {historyNotice="자료를 열었지만 이 브라우저에 저장하지 못했어요. 다음에 파일을 다시 선택해 주세요.";}
+        historyNotice="소비 요약 파일을 내 공간에 저장했어요.";
+      } catch {announce("새 자료를 저장하지 못했어요. 연결을 확인하고 다시 선택해 주세요.");return;}
       if (signal.aborted) return;
       history=next;archived=nextRows;source.value="combined";month.value="";year.value="";
       updateRows();notifyStatus();
@@ -293,7 +295,7 @@ export async function mountSpending(panel, key, signal) {
   get("items").addEventListener("change",async e=>{
     const select=e.target.closest("select[data-id]");if (!select) return;
     select.disabled=true;
-    try {await savePrivate(key,prefix+"group/"+select.dataset.id,select.value,signal);if (signal.aborted) return;settings.set(select.dataset.id,select.value);draw();announce("비용 구분을 이 브라우저에 저장했어요.");}
+    try {await savePrivate(key,prefix+"group/"+select.dataset.id,select.value,signal);if (signal.aborted) return;settings.set(select.dataset.id,select.value);draw();announce("비용 구분을 내 공간에 저장했어요.");}
     catch {if (!signal.aborted) {draw();announce("비용 구분을 저장하지 못했어요.");}}
   },{signal});
   window.addEventListener("storage",async e=>{
@@ -309,6 +311,7 @@ export async function mountSpending(panel, key, signal) {
   const channel=typeof BroadcastChannel==="function"?new BroadcastChannel("lee.resume.expenses.changed"):null;
   if (channel) {channel.onmessage=refreshLedger;signal.addEventListener("abort",()=>channel.close(),{once:true});}
   window.addEventListener("focus",refreshLedger,{signal});
+  window.addEventListener("private-records",e=>{if(e.detail.some(k=>k.startsWith("expense/")))refreshLedger();},{signal});
   if (history) updateRows();
   await refreshLedger();
 }

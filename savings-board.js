@@ -1,8 +1,9 @@
+import { projectAssets } from "./ledger-flows.js?v=1";
 import { el, won } from "./board-chart.js?v=1";
-import { readPrivate, savePrivate } from "./private-board.js?v=2";
-import { parseHistory, historyName, bucketPrefix } from "./spending-board.js?v=7";
-import { positionsName, readInvestmentSnapshot } from "./finance-board.js?v=3";
-import { outsideBudget, readSpendingLink, renderAssets, renderFlexible, validAssets } from "./savings-links.js?v=3";
+import { readPrivate, savePrivate } from "./private-board.js?v=3";
+import { parseHistory, historyName, bucketPrefix } from "./spending-board.js?v=8";
+import { positionsName, readInvestmentSnapshot } from "./finance-board.js?v=4";
+import { outsideBudget, readSpendingLink, renderAssets, renderFlexible, validAssets } from "./savings-links.js?v=4";
 
 const target = 100_000_000;
 const storageName = "lee.resume.savings-goal.v1";
@@ -102,13 +103,18 @@ export async function mountSavings(panel, key, signal) {
   }
   function draw() {
     const p = values();
+    const updatedAssets=projectAssets(assets,linked?.records||[]);
+    const amountOf=a=>a.cash+a.accounts.reduce((n,x)=>n+x.balance,0)+a.investment.value;
+    let delta=assets?amountOf(updatedAssets)-amountOf(assets)-updatedAssets.loanPrincipal:0;
+    if(assets && finance && (finance.baseAsOf||finance.asOf)>=assets.asOf)delta+=finance.value-updatedAssets.investment.value;
+    if(validMoney(p.capital))p.capital=Math.max(0,p.capital+delta);
     const complete = [p.capital, p.income, p.spending].every(validMoney) && integer(p.months, 1, 1200);
-    get("reference").textContent = note;
+    get("reference").textContent = [note,delta?"기준 자산 변동 "+(delta>0?"+":"")+won(delta)+"을 반영한 목표 계산 금액은 "+won(p.capital)+"이에요.":""].filter(Boolean).join(" ");
     get("results").hidden = !complete;
     get("prompt").hidden = complete;
     const projection = complete ? goalBudget(p.capital, p.income, p.spending, p.months) : null;
     renderFlexible(get, linked, projection?.cut, spendingError);
-    renderAssets(get, assets, finance, p.capital, financeError);
+    renderAssets(get, updatedAssets, finance, p.capital, financeError);
     if (!complete) return;
     const {remaining, required, limit, cut, shortfall} = projection;
     get("remaining").textContent = won(remaining);
@@ -117,6 +123,9 @@ export async function mountSavings(panel, key, signal) {
     get("required").textContent = won(required);
     get("limit").textContent = remaining ? won(limit) : "목표 달성";
     get("cut").textContent = won(cut);
+    const left=limit-(linked?.currentSpent||0);
+    get("actual").textContent = linked ? linked.currentMonth.replace("-","년 ")+"월 실제 생활비 "+won(linked.currentSpent)+
+      (remaining ? " · 목표 지출 한도"+(left>=0?"까지 "+won(left)+" 남음":"보다 "+won(-left)+" 초과") : "") : "";
     let verdict;
     if (!remaining) verdict = "현재 모은 금액으로 이미 1억 원 목표를 달성했어요.";
     else if (shortfall) verdict = "지출을 0원까지 줄여도 월 " + won(shortfall) + "의 추가 소득이 필요해요. 목표 기간을 늘려 비교해 보세요.";
@@ -183,6 +192,13 @@ export async function mountSavings(panel, key, signal) {
     if (event.key === null || event.key === historyName || event.key === positionsName || event.key?.startsWith(bucketPrefix)) refreshLinks();
   }, {signal});
   window.addEventListener("focus", refreshLinks, {signal});
+  window.addEventListener("private-records",async e=>{
+    if(e.detail.some(k=>k.startsWith("expense/")))refreshLinks();
+    if(e.detail.includes(storageName) && document.activeElement?.form!==form){
+      const next=await readPrivate(key,storageName);
+      if(!signal.aborted && next && next!==stored){stored=next;savedPlan=parsePlan(next);fill(savedPlan);draw();}
+    }
+  },{signal});
   const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("lee.resume.expenses.changed") : null;
   if (channel) {
     channel.onmessage = refreshLinks;
@@ -222,7 +238,7 @@ export async function mountSavings(panel, key, signal) {
   function saveError(error) {
     return error.message === "conflict"
       ? "다른 창에서 계획을 변경했어요. 최신 계획을 확인하려면 게시판을 다시 열어 주세요."
-      : "계산은 가능하지만 이 브라우저에 저장하지 못했어요.";
+      : "계산은 가능하지만 내 공간에 저장하지 못했어요.";
   }
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -231,7 +247,7 @@ export async function mountSavings(panel, key, signal) {
     busy(true);
     try {
       await persist(plan);
-      notice("계획을 이 브라우저에 암호화해 저장했어요.");
+      notice("계획을 내 공간에 암호화해 저장했어요.");
     } catch (error) { notice(saveError(error)); }
     finally { if (!signal.aborted) busy(false); }
   }, {signal});
@@ -244,7 +260,7 @@ export async function mountSavings(panel, key, signal) {
       const plan = parsePlan(await file.text());
       if (signal.aborted) return;
       const keepPlan = Boolean(savedPlan && plan.assetSnapshot);
-      if (plan.assetSnapshot) assets = plan.assetSnapshot;
+      if (plan.assetSnapshot) {plan.assetSnapshot.loadedAt=Date.now(); assets = plan.assetSnapshot;}
       if (!keepPlan) fill(plan);
       for (const name of moneyKeys) validateMoney(fields[name]);
       draw();
@@ -258,7 +274,7 @@ export async function mountSavings(panel, key, signal) {
         await persist(next);
         if (signal.aborted) return;
         await refreshLinks();
-        notice(keepPlan ? "소비·자산 내역을 연결했어요. 기존 저축 계획의 입력값을 유지했어요." : "개인 계획을 불러와 이 브라우저에 저장했어요.");
+        notice(keepPlan ? "소비·자산 내역을 연결했어요. 기존 저축 계획의 입력값을 유지했어요." : "개인 계획을 불러와 내 공간에 저장했어요.");
       } catch (error) { notice(saveError(error)); }
     } catch { notice("1억 모으기용 개인 계획 JSON 파일을 선택해 주세요."); }
     finally {

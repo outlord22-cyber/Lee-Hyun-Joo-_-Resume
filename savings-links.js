@@ -1,7 +1,7 @@
 import { el, won } from "./board-chart.js?v=1";
-import { readPrivate, validDate } from "./private-board.js?v=2";
-import { readExpenses } from "./my-space-ledger.js?v=3";
-import { parseHistory, historicalRows, ledgerRows, rowsForPeriod, readBucketSettings, effectiveBucket, historyName } from "./spending-board.js?v=7";
+import { readPrivate, validDate } from "./private-board.js?v=3";
+import { readExpenses } from "./my-space-ledger.js?v=4";
+import { parseHistory, historicalRows, ledgerRows, rowsForPeriod, readBucketSettings, effectiveBucket, historyName } from "./spending-board.js?v=8";
 
 const omittedFinance = new Set(["이자/대출", "주택청약 납입", "증권/투자"]);
 export const outsideBudget = row => row.category === "금융" && omittedFinance.has(row.detail);
@@ -37,7 +37,10 @@ export async function readSpendingLink(key, view) {
   const period = year ? year + "년 " + (month ? Number(month) + "월" : "전체") : "";
   const result = flexibleCosts(rows, prefs.value, year, month);
   const warning = ledger.status === "rejected" ? " 일일 가계부를 읽지 못해 누적 분석 자료만 표시해요." : "";
-  return {...result, history, period, description, warning};
+  const now=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul"}).format(new Date()).slice(0,7);
+  const current=rows.filter(r=>r.month===now && !outsideBudget(r));
+  return {...result, history, records, period, description, warning, currentMonth:now, currentSpent:current.reduce((n,r)=>n+r.amount,0)};
+
 }
 
 const validAmount = n => Number.isSafeInteger(n) && n >= 0 && n < 1e12;
@@ -94,7 +97,7 @@ export function renderFlexible(get, data, cut, error) {
 }
 
 export function renderAssets(get, assets, finance, capital, financeError) {
-  const investment = finance && (!assets || finance.asOf >= assets.asOf) ? finance
+  const investment = finance && (!assets || (finance.baseAsOf || finance.asOf) >= (assets.baseAsOf || assets.asOf)) ? finance
     : assets ? {...assets.investment, asOf:assets.asOf} : null;
   const rows = [], dates = [];
   if (investment) {

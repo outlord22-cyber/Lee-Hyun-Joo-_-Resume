@@ -7,7 +7,7 @@
     <fieldset id="savings-fields" disabled>
       <legend>내 계획</legend>
       <div class="goal-input-grid">
-        <label>현재 모은 금액 (원)<input name="capital" inputmode="numeric" required placeholder="목표에 포함할 자산 합계"></label>
+        <label>기준일에 모은 금액 (원)<input name="capital" inputmode="numeric" required placeholder="목표에 포함할 자산 합계"></label>
         <label>월 실수령 소득 (원)<input name="income" inputmode="numeric" required placeholder="매달 쓸 수 있는 소득"></label>
         <label>현재 월평균 지출 (원)<input name="spending" inputmode="numeric" required placeholder="저축·투자 납입, 대출 상환 제외"></label>
         <label>목표 기간 (개월)<input name="months" type="number" min="1" max="1200" step="1" value="60" required></label>
@@ -34,6 +34,7 @@
         <div><dt>월 지출 한도</dt><dd id="savings-limit"></dd></div>
         <div><dt>현재보다 줄일 월 지출</dt><dd id="savings-cut"></dd></div>
       </dl>
+      <p id="savings-actual" class="spend-hint"></p>
       <p id="savings-verdict"></p>
     </section>
     <section class="spend-card">
