@@ -6,6 +6,7 @@ import { mountSpending } from "./spending-board.js?v=8";
 
 import { awaitingImport, refreshCloud, resetCloud, writeCloud, cloudGet } from "./cloud-store.js?v=1";
 import { enterPrivate, migratePrivate, privateOrigin } from "./space-entry.js?v=1";
+import { endpoint, enter, configure } from "./board-access.js";
 import { mountPosts } from "./space-posts.js?v=1";
 import { readPrivate } from "./private-board.js?v=3";
 (async () => {
@@ -24,16 +25,16 @@ import { readPrivate } from "./private-board.js?v=3";
   let generation = 0;
   let boardSession;
 
-  // The public page contains a wrapped random key. Only the unwrapped key can read a saved shortcut.
-  async function openKey(pin) {
+  // The owner receives the legacy envelope only during the initial password change.
+  async function legacyKey(pin,envelope) {
     const material = await crypto.subtle.importKey("raw", utf8.encode(pin), "PBKDF2", false, ["deriveKey"]);
     const wrappingKey = await crypto.subtle.deriveKey({
-      name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: from64("HuTQjqq3mAZKF2kaS216ig==")
+      name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: from64(envelope.salt)
     }, material, {name: "AES-GCM", length: 256}, false, ["unwrapKey"]);
     return crypto.subtle.unwrapKey(
-      "raw", from64("7FfSVlYxd2MukPm44xei6vBDzVxo4pk96ZT7+Ll4TVMy8TRNWANGd+DbMpN64uXz"),
-      wrappingKey, {name: "AES-GCM", iv: from64("ZDE7hX2wTYcuF9Nb")},
-      {name: "AES-GCM"}, false, ["encrypt", "decrypt"]
+      "raw", from64(envelope.wrapped),
+      wrappingKey, {name: "AES-GCM", iv: from64(envelope.iv)},
+      {name: "AES-GCM"}, true, ["encrypt", "decrypt"]
     );
   }
   function sheetAddress(raw) {
@@ -59,6 +60,8 @@ import { readPrivate } from "./private-board.js?v=3";
     workspace.replaceChildren();
     id("gate").hidden = false;
     id("pin").value = "";
+    id("legacy-pin").value = "";
+    id("confirm-password").value = "";
     id("gate-status").textContent = "";
     id("unlock").disabled = !window.crypto?.subtle;
   }
@@ -148,7 +151,13 @@ import { readPrivate } from "./private-board.js?v=3";
       if (url) id("open-sheet").href = url;
       else id("open-sheet").removeAttribute("href");
     }
-    id("lock").addEventListener("click", () => { lock(); id("pin").focus(); });
+    id("lock").addEventListener("click", async () => {
+      lock();
+      id("unlock").disabled=true;
+      try { await endpoint("logout",{}); }
+      catch { id("gate-status").textContent="화면을 잠갔어요. 연결을 복구한 뒤 로그아웃을 다시 확인해 주세요."; }
+      finally { id("unlock").disabled=false; id("pin").focus(); }
+    });
     let url = null;
     try {
       const raw = localStorage.getItem(storageName);
@@ -207,8 +216,38 @@ import { readPrivate } from "./private-board.js?v=3";
     id("gate-status").textContent = "최신 브라우저에서 HTTPS 주소로 열어 주세요.";
     return;
   }
+  let config;
+  async function loadGate() {
+    try {
+      config=await endpoint("config");
+      const setup=!config.configured && config.canSetup;
+      id("gate-title").textContent=config.configured?"가계부 로그인":"가계부 비밀번호 설정";
+      id("unlock-form").hidden=!config.configured && !setup;
+      id("setup-pair").hidden=config.configured || setup;
+      id("legacy-field").hidden=id("confirm-field").hidden=!setup;
+      id("legacy-pin").required=id("confirm-password").required=setup;
+      id("pin").minLength=setup?15:1;
+      id("pin").autocomplete=setup?"new-password":"current-password";
+      id("password-label").textContent=setup?"새 가계부 비밀번호 (15자 이상)":"가계부 비밀번호";
+      id("unlock").textContent=setup?"비밀번호 설정하고 열기":"들어가기";
+      id("unlock").disabled=false;
+      id("gate-status").textContent="";
+    } catch { id("gate-status").textContent="로그인 화면을 불러오지 못했어요. 새로고침해 주세요."; }
+  }
+  id("request-setup").addEventListener("click",async()=>{
+    try {
+      const {receipt}=await endpoint("setup-request",{});
+      id("setup-receipt").textContent="설정 요청 번호 "+receipt;
+      id("check-setup").hidden=false;
+    } catch { id("gate-status").textContent="요청을 만들지 못했어요. 잠시 후 다시 확인해 주세요."; }
+  });
+  id("check-setup").addEventListener("click",async()=>{
+    await loadGate();
+    if(config && !config.configured && !config.canSetup)id("gate-status").textContent="설정 요청 승인을 기다리고 있어요.";
+  });
+  await loadGate();
   window.addEventListener("pagehide", lock);
-  window.addEventListener("pageshow", event => { if (event.persisted) lock(); });
+  window.addEventListener("pageshow", event => { if (event.persisted) {lock();loadGate();} });
   id("unlock-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (id("unlock").disabled) return;
@@ -217,13 +256,26 @@ import { readPrivate } from "./private-board.js?v=3";
     id("unlock").disabled = true;
     id("gate-status").textContent = "확인 중…";
     let key;
-    try { key = await openKey(pin.value); }
-    catch {
+    try {
+      if(config.configured) {
+        key=await enter(pin.value,config.salt);
+      } else {
+        if(pin.value!==id("confirm-password").value)throw Error("confirmation");
+        let old;
+        if(!config.legacy)throw Error("not-ready");
+        try {old=await legacyKey(id("legacy-pin").value,config.legacy);} catch {throw Error("legacy-pin");}
+        key=await configure(pin.value,old);
+        id("legacy-pin").value=id("confirm-password").value="";
+        await loadGate();
+      }
+    } catch(error) {
       if (visit !== generation) return;
-      pin.value = "";
-      id("gate-status").textContent = "비밀번호를 다시 확인해 주세요.";
-      id("unlock").disabled = false;
-      pin.focus();
+      const messages={credentials:"가계부 비밀번호를 확인해 주세요.",confirmation:"새 비밀번호를 두 칸에 똑같이 입력해 주세요.",
+        "legacy-pin":"기존 게시판 번호 4자리를 확인해 주세요.",throttled:"로그인 시도가 많아요. 10분 뒤 다시 시도해 주세요.",
+        "not-ready":"기존 자료 연결을 준비 중이에요. 잠시 후 새로고침해 주세요.",owner:"이 브라우저의 설정 승인을 먼저 확인해 주세요.",configured:"이미 설정된 비밀번호로 로그인해 주세요."};
+      if (error.message==="configured" || error.message==="owner") await loadGate();
+      id("gate-status").textContent=messages[error.message]||"가계부에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.";
+      id("unlock").disabled=false;
       return;
     }
     if (visit !== generation) return;
@@ -243,7 +295,9 @@ import { readPrivate } from "./private-board.js?v=3";
         }
         return value;
       });
-      if(visit===generation)await showBoard(key, visit);
+      if(visit!==generation)return;
+      if(new URLSearchParams(location.search).get("next")==="transfer"){location.replace("/transfer.html");return;}
+      await showBoard(key, visit);
     }catch{
       if(visit!==generation)return;
       id("gate-status").textContent="계정 자료를 불러오지 못했어요. 연결 상태를 확인하고 다시 열어 주세요.";

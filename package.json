@@ -6,9 +6,6 @@
   "scripts": {
     "build": "node build.mjs"
   },
-  "dependencies": {
-    "@passwordless-id/webauthn": "2.5.0"
-  },
   "devDependencies": {
     "esbuild": "0.28.2"
   }

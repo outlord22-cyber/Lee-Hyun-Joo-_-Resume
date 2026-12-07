@@ -106,18 +106,32 @@
 <link rel="stylesheet" href="/Lee-Hyun-Joo-_-Resume/spending-board.css?v=synced-board-1">
 <div class="personal-board">
   <section id="gate" aria-labelledby="gate-title">
-    <h2 id="gate-title">비밀번호 입력</h2>
-    <form id="unlock-form">
-      <label for="pin">게시판 비밀번호 4자리</label>
-      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="off" aria-describedby="gate-status">
+    <h2 id="gate-title">가계부 로그인</h2>
+    <form id="unlock-form" hidden>
+      <div id="legacy-field" hidden>
+        <label for="legacy-pin">기존 게시판 번호 4자리</label>
+        <input id="legacy-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off">
+        <p>저장된 자료를 새 비밀번호로 열 수 있도록 처음 한 번만 입력해 주세요.</p>
+      </div>
+      <label id="password-label" for="pin">가계부 비밀번호</label>
+      <input id="pin" style="max-width:28rem;letter-spacing:normal" type="password" maxlength="256" required autocomplete="current-password" aria-describedby="gate-status">
+      <div id="confirm-field" hidden>
+        <label for="confirm-password">새 비밀번호 확인</label>
+        <input id="confirm-password" type="password" maxlength="256" autocomplete="new-password">
+      </div>
       <button id="unlock" type="submit" disabled>들어가기</button>
-      <p id="gate-status" role="status"></p>
     </form>
+    <div id="setup-pair" hidden>
+      <p>이미 가계부에 로그인한 기기에서 처음 한 번 비밀번호를 정해 주세요. 이 브라우저에서 설정하려면 설정 요청을 만들어 주세요.</p>
+      <button type="button" id="request-setup">이 브라우저에서 설정</button>
+      <p id="setup-receipt" role="status"></p>
+      <button type="button" id="check-setup" hidden>승인 상태 확인</button>
+    </div>
+    <p id="gate-status" role="status"></p>
     <noscript><p>게시판을 열려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
   </section>
   <div id="workspace"></div>
   <template id="board-template">
-    <a href="/approve.html">기기 승인</a>
     <button id="lock" class="secondary" type="button">다시 잠그기</button>
     <nav id="space-tabs" class="space-tabs" aria-label="내 공간 게시판">
       <a href="#home">게시판</a><a href="#money">가계부</a><a href="#spending">소비분석</a><a href="#finance/invest">내 투자</a><a href="#finance/loans">대출</a><a href="#savings">1억 모으기</a>

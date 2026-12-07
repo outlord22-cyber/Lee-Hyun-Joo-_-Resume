@@ -1,4 +1,4 @@
-import {origin, authenticated, passkeyAPI} from "./passkey.mjs";
+import {origin, authenticated, passwordAPI} from "./password.mjs";
 const publicRoot = "https://outlord22-cyber.github.io/Lee-Hyun-Joo-_-Resume/";
 const publicPath = new URL(publicRoot).pathname;
 const allowedKey = /^(?:lee\.resume\.(?:spending\.v1\/(?:history|group\/.{1,205})|finance\.v1\/positions|savings-goal\.v1)|(?:expense|post)\/[0-9a-f-]{36})$/u;
@@ -150,24 +150,19 @@ export default {
   async fetch(request, env, ctx) {
     try {
       const url = new URL(request.url);
-      if (url.origin !== origin) {
-        // Preview only the public sign-in screen. Enrollment, sessions and storage stay on the production origin.
-        if (request.method==="GET" && (url.pathname==="/" || url.pathname==="/passkey.js")) {
-          const script=url.pathname==="/passkey.js";
-          return new Response(ASSETS[script?"passkey.js":"passkey.html"],{headers:{...privateHeaders,"Content-Type":script?"text/javascript; charset=utf-8":"text/html; charset=utf-8"}});
-        }
-        return json({error:"invalid-origin"},403);
+      if (url.origin !== origin) return json({error:"invalid-origin"},403);
+      const path = url.pathname;
+      if (path.startsWith("/auth/")) return await passwordAPI(request,env.DB,path,readBody,json);
+      if (path.startsWith("/api/")) {
+        if (!await authenticated(request,env.DB)) return json({error:"login"},401);
+        if (path==="/api/import") return await restore(request,await connect(env.DB));
+        if (path==="/api/records") return await records(request,await connect(env.DB));
+        return json({error:"not-found"},404);
       }
-      if (url.pathname.startsWith("/auth/")) return await passkeyAPI(request,env.DB,url.pathname,readBody);
-      if (url.pathname === "/passkey.js" && request.method === "GET") return new Response(ASSETS["passkey.js"],{headers:{...privateHeaders,"Content-Type":"text/javascript; charset=utf-8"}});
-      if (!await authenticated(request,env.DB)) {
-        if (request.method === "GET" && ["/","/my-space.html","/transfer.html","/approve.html", publicPath+"my-space.html"].includes(url.pathname)) {
-          return new Response(ASSETS["passkey.html"],{headers:{...privateHeaders,"Content-Type":"text/html; charset=utf-8"}});
-        }
-        return json({error:"login"},401);
+      if (path==="/transfer.html" && request.method==="GET" && !await authenticated(request,env.DB)) {
+        return Response.redirect(origin+"/?next=transfer",302);
       }
-      if (url.pathname === "/api/import") return await restore(request, await connect(env.DB));
-      if (url.pathname === "/api/records") return await records(request, await connect(env.DB));
+      if (path==="/approve.html") return Response.redirect(origin+"/",302);
       if (request.method !== "GET" && request.method !== "HEAD") return json({error:"method"}, 405);
       const portfolioRoute = url.pathname.startsWith(publicPath);
       const file = portfolioRoute ? url.pathname.slice(publicPath.length) : url.pathname.slice(1) || "my-space.html";
@@ -175,7 +170,7 @@ export default {
         const type = file.endsWith(".js") ? "text/javascript" : file.endsWith(".css") ? "text/css" : "text/html";
         return new Response(request.method === "HEAD" ? null : ASSETS[file], {headers:{...privateHeaders, "Content-Type":type + "; charset=utf-8"}});
       }
-      if (portfolioRoute) return Response.redirect(publicRoot + file + url.search, 302);
+      if (portfolioRoute && file && !file.startsWith("/") && !file.includes("..")) return Response.redirect(publicRoot + file + url.search, 302);
       return json({error:"not-found"}, 404);
     } catch (error) {
       return error instanceof Response ? error : json({error:"unavailable"}, 503);
