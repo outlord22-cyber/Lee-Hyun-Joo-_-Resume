@@ -356,6 +356,21 @@ figcaption, .detail, .note { font-size: 13px; }
 .certificate-document .right { text-align: right; }
 .certificate-document .vert_top { vertical-align: top; }
 .footer-actions { display: inline-flex; align-items: baseline; gap: 18px; }
+.personal-board { max-width: 36rem; }
+.personal-board section, .personal-board details { margin-top: 20px; }
+.personal-board h2 { margin: 0 0 8px; font-size: 16px; }
+.personal-board label { display: block; margin: 12px 0 6px; }
+.personal-board input { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #789084; border-radius: 6px; font: inherit; font-size: 16px; }
+.personal-board #pin { max-width: 12rem; letter-spacing: .35em; }
+.personal-board button, .personal-board .open-sheet { display: inline-block; min-height: 44px; margin-top: 10px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--green); color: white; font: inherit; text-decoration: none; cursor: pointer; }
+.personal-board button:disabled { opacity: .65; }
+.personal-board .remove, .personal-board .secondary { background: transparent; color: var(--green); text-decoration: underline; }
+.personal-board .secondary { margin-bottom: 12px; padding-left: 0; }
+.personal-board summary { cursor: pointer; font-weight: 600; }
+.personal-board ol { padding-left: 1.5em; }
+.personal-board li + li { margin-top: 6px; }
+.personal-board [role="status"]:not(:empty) { margin-top: 8px; }
+.personal-board [hidden] { display: none !important; }
 @media print { .footer-actions { display: none; } }
 @media (max-width: 820px) {
   .certificate-document table, .certificate-document p { width: 100% !important; }
