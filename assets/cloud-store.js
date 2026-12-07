@@ -1,8 +1,9 @@
 let rows={}, etag=null, queue=Promise.resolve(), lifetime=0;
+export let awaitingImport=false;
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 export const cloudKeys=()=>Object.keys(rows).filter(k=>rows[k]!=null);
 export const cloudGet=k=>rows[k]??null;
-export const resetCloud=()=>{lifetime++;rows={};etag=null;};
+export const resetCloud=()=>{lifetime++;rows={};etag=null;awaitingImport=false;};
 function schedule(fn){
  const epoch=lifetime;
  const work=queue.then(async()=>{
@@ -11,6 +12,7 @@ function schedule(fn){
    if(epoch!==lifetime)throw Error("locked");
    if(result){
      const changed=[...new Set([...Object.keys(rows),...Object.keys(result.rows)])].filter(k=>rows[k]!==result.rows[k]);
+     awaitingImport=result.awaitingImport===true;
      rows=result.rows;etag=result.etag ?? null;
      if(changed.length)window.dispatchEvent(new CustomEvent("private-records",{detail:changed}));
    }

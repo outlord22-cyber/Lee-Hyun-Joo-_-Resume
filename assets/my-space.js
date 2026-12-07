@@ -4,7 +4,7 @@ import { mountLedger, validateRecord } from "./my-space-ledger.js?v=4";
 
 import { mountSpending } from "./spending-board.js?v=8";
 
-import { refreshCloud, resetCloud, writeCloud, cloudGet } from "./cloud-store.js?v=1";
+import { awaitingImport, refreshCloud, resetCloud, writeCloud, cloudGet } from "./cloud-store.js?v=1";
 import { enterPrivate, migratePrivate, privateOrigin } from "./space-entry.js?v=1";
 import { mountPosts } from "./space-posts.js?v=1";
 import { readPrivate } from "./private-board.js?v=3";
@@ -72,8 +72,12 @@ import { readPrivate } from "./private-board.js?v=3";
     const parent=document.querySelector('nav[aria-label="개인 게시판"]');
     if(parent){parent.querySelector("a").setAttribute("href","#home");parent.append(side);}
     mountPosts(key,signal);
+    const showSync=()=>{
+      id("space-sync").textContent="계정에 저장됨";
+      id("migration-note").hidden=!awaitingImport;
+    };
     const sync=async()=>{
-      try{await refreshCloud();if(!signal.aborted)id("space-sync").textContent="계정에 저장됨";}
+      try{await refreshCloud();if(!signal.aborted)showSync();}
       catch{if(!signal.aborted)id("space-sync").textContent="동기화 대기 중 · 네트워크 연결을 확인해 주세요.";}
     };
     window.addEventListener("focus",sync,{signal});
@@ -83,7 +87,7 @@ import { readPrivate } from "./private-board.js?v=3";
     window.addEventListener("private-records",event=>{
       for(const name of event.detail)if(name.startsWith("lee.resume."))window.dispatchEvent(new StorageEvent("storage",{key:name}));
     },{signal});
-    id("space-sync").textContent="계정에 저장됨";
+    showSync();
     history.replaceState(null,"",location.pathname+"#home");
     let ledgerMounted = false;
     let activeAnalysis;

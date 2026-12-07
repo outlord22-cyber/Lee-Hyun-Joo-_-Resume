@@ -18,13 +18,13 @@ form.addEventListener("submit", async event => {
     if (!response.ok) throw Error("network");
     const stored = await response.json();
     const entries = Object.entries(source.rows);
-    if (entries.length !== Object.keys(stored.rows).length || entries.some(([key, value]) => !Object.hasOwn(stored.rows, key) || stored.rows[key] !== value)) {
-      result.textContent = "기존 파일과 저장소의 기록이 달라요. 자동 덮어쓰기를 중단했어요.";
+    if (stored.awaitingImport || entries.some(([key, value]) => !Object.hasOwn(stored.rows, key) || stored.rows[key] !== value)) {
+      result.textContent = "같은 항목에 서로 다른 기록이 있어요. 파일과 현재 기록을 모두 보존했어요.";
       return;
     }
     const active = entries.filter(([,value]) => value !== null);
     const count = prefix => active.filter(([key]) => key.startsWith(prefix)).length;
-    result.textContent = "원본과 모든 기록이 일치해요. 가계부 " + count("expense/") + "건, 게시글 " + count("post/") + "건, 분석 자료 " + count("lee.resume.") + "건이에요.";
+    result.textContent = "이전 파일의 모든 기록을 확인했어요. 이전한 가계부 " + count("expense/") + "건, 게시글 " + count("post/") + "건, 분석 자료 " + count("lee.resume.") + "건이에요.";
   } catch (error) {
     result.textContent = error instanceof SyntaxError || error.message === "format"
       ? "전체 기록 파일인지 확인해 주세요."

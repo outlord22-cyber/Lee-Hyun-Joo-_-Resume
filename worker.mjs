@@ -93,8 +93,22 @@ async function restore(request, database) {
   if (request.method !== "PUT") return json({error:"method"}, 405);
   const snapshot = await readBody(request, 32000000);
   if (!validSnapshot(snapshot)) return json({error:"snapshot"}, 400);
-  const created = await storeState(database, snapshot, 0);
-  return created ? json({version:snapshot.version}, 201) : json({error:"already-imported"}, 409);
+  const incoming = {version:snapshot.version, rows:snapshot.rows};
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const object = await readState(database);
+    if (object && !object.state.awaitingImport) return json({error:"already-imported"}, 409);
+    const local = object?.state.rows || {};
+    const differs = Object.entries(incoming.rows).some(([key,value]) =>
+      Object.hasOwn(local,key) && local[key] !== value);
+    if (differs) return json({error:"overlap"}, 409);
+    const merged = {version:object ? Math.max(object.state.version,incoming.version)+1 : incoming.version,
+      rows:{...incoming.rows,...local}};
+    if (await storeState(database, merged, object?.revision || 0)) return json({version:merged.version}, 201);
+  }
+  return json({error:"busy"},503);
+}
+function newBoard() {
+  return {version:0, rows:{}, awaitingImport:true};
 }
 async function records(request, database) {
   if (request.method === "GET") {
@@ -104,7 +118,7 @@ async function records(request, database) {
       if (head && prior === '"' + head.rev + '"') return new Response(null, {status:304, headers:{...privateHeaders, ETag:prior}});
     }
     const object = await readState(database);
-    if (!object) return json({error:"migration-required"}, 503);
+    if (!object) return json(newBoard());
     const state = object.state;
     const tag = '"' + object.revision + '"';
     if (request.headers.get("If-None-Match") === tag) return new Response(null, {status:304, headers:{...privateHeaders, ETag:tag}});
@@ -115,8 +129,7 @@ async function records(request, database) {
   if (!Array.isArray(changes) || !changes.length || changes.length > 500 || !changes.every(validChange)) return json({error:"format"}, 400);
   for (let attempt = 0; attempt < 5; attempt++) {
     const object = await readState(database);
-    if (!object) return json({error:"migration-required"}, 503);
-    const state = object.state;
+    const state = object?.state || newBoard();
     let dirty = false;
     for (const item of changes) {
       const known = Object.hasOwn(state.rows, item.key);
@@ -129,7 +142,7 @@ async function records(request, database) {
     }
     if (!dirty) return json(state);
     state.version++;
-    if (await storeState(database, state, object.revision)) return json(state);
+    if (await storeState(database, state, object?.revision || 0)) return json(state);
   }
   return json({error:"busy"}, 503);
 }
