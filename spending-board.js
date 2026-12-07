@@ -1,5 +1,7 @@
 import { readExpenses } from "./my-space-ledger.js?v=2";
 
+import { spendingAdvice, parseOrders, orderHeader } from "./spending-analysis.js?v=1";
+
 const buckets = {need:"필수 비용", flex:"줄일 수 있는 비용", review:"확인 필요"};
 const prefix = "lee.resume.spending.v1/";
 const categories = {"카페·간식":"카페/간식","주거·생활":"주거/생활","건강":"의료/건강","여가":"문화/여가","교육":"교육/학습"};
@@ -98,6 +100,28 @@ function grouped(rows, field) {
   }
   return [...totals].sort((a,b)=>b[1]-a[1] || String(a[0]).localeCompare(String(b[0]),"ko"));
 }
+const palette=["#276756","#a95b43","#5577a3","#a97a27","#876b9e","#628884"];
+const otherColor="#8b9690";
+const bucketColors={need:"#286456",flex:"#a25839",review:"#697784"};
+const pct=(amount,total)=>(100*amount/total).toFixed(1)+"%";
+function legendRow(name,amount,color,total=0) {
+  const row=el("li"),line=el("div",undefined,"rank-top"),label=el("span"),dot=el("i",undefined,"dot");
+  dot.style.background=color;label.append(dot,document.createTextNode(name));
+  line.append(label,el("strong",won(amount)+(total?" · "+pct(amount,total):"")));row.append(line);return row;
+}
+function ring(node,parts,caption,center,enabled=true) {
+  const total=parts.reduce((n,p)=>n+p.amount,0);
+  node.hidden=!enabled || total<=0 || parts.some(p=>p.amount<0);
+  node.replaceChildren();
+  if (node.hidden) return;
+  let pos=0;
+  const stops=parts.filter(p=>p.amount>0).map(p=>{
+    const start=pos;pos+=100*p.amount/total;return p.color+" "+start+"% "+pos+"%";
+  });
+  node.style.background="conic-gradient("+stops.join(",")+")";
+  const hole=el("span",undefined,"ring-hole");
+  hole.append(el("small",caption),el("strong",center));node.append(hole);
+}
 const option = (label, value) => new Option(label,value);
 
 export async function mountSpending(panel, key, signal) {
@@ -107,7 +131,7 @@ export async function mountSpending(panel, key, signal) {
   fileInput.disabled=true;
   const announce = message => {if (!signal.aborted) status.textContent = message;};
   content.hidden=true; empty.hidden=true; announce("불러오는 중…");
-  let history=null, manual=[], archived=[], rows=[], settings = new Map(), revision=0;
+  let history=null, manual=[], archived=[], rows=[], products=[], settings = new Map(), revision=0;
   let historyNotice="", ledgerNotice="", settingsNotice="";
   const notifyStatus = () => announce([historyNotice,ledgerNotice,settingsNotice].filter(Boolean).join(" "));
   const effectiveBucket = row => settings.get(row.id) || row.bucket;
@@ -115,54 +139,102 @@ export async function mountSpending(panel, key, signal) {
   const periodRows = () => rows.filter(r => r.month.startsWith(year.value+"-") && (!month.value || r.month.endsWith("-"+month.value)));
 
   function drawMonths() {
-    const trend=get("trend"), fragment=document.createDocumentFragment();
-    const totals=new Map(grouped(rows.filter(r=>r.month.startsWith(year.value+"-")),"month"));
-    const high=Math.max(1,...Array.from(totals.values(),Math.abs));
-    const lastDay = history && new Date(history.end+"T00:00:00Z");
-    const lastIsPartial = lastDay && new Date(Date.UTC(lastDay.getUTCFullYear(),lastDay.getUTCMonth()+1,0)).getUTCDate()!==lastDay.getUTCDate();
-    const partial = combined() && lastIsPartial && history.end.slice(0,4)===year.value;
+    const fragment=document.createDocumentFragment(), chosenYear=year.value;
+    const totals=new Map(grouped(rows.filter(r=>r.month.startsWith(chosenYear+"-")),"month"));
+    const closingMonth=history?.end.slice(0,7);
+    const lastDay=closingMonth && new Date(Date.parse(closingMonth+"-01T00:00:00Z")+32*86400000);
+    if (lastDay) lastDay.setUTCDate(0);
+    const partial=combined() && closingMonth?.startsWith(chosenYear+"-") && history.end!==lastDay.toISOString().slice(0,10);
     for (let i=1;i<=12;i++) {
-      const mm=String(i).padStart(2,"0"), period=year.value+"-"+mm, amount=totals.get(period);
-      const button=el("button",undefined,"month-bar");button.type="button";button.dataset.month=mm;button.disabled=amount===undefined;
-      const partialMonth=partial && history.end.startsWith(period);
-      if (partialMonth) button.classList.add("partial");
-      button.setAttribute("aria-pressed",String(month.value===mm));
-      button.setAttribute("aria-label",i+"월 "+(amount===undefined?"기록 없음":won(amount)));button.title=button.getAttribute("aria-label");
-      const plot=el("span",undefined,"bar-plot"),fill=el("span",undefined,"bar-fill");
-      fill.style.height=(amount===undefined?0:Math.max(2,Math.abs(amount)/high*100))+"%";plot.append(fill);
-      const man=amount===undefined?"—":new Intl.NumberFormat("ko-KR",{maximumFractionDigits:1}).format(amount/10000);
-      button.append(el("span",man,"bar-amount"),plot,el("span",i+"월"+(partialMonth?"*":"")));fragment.append(button);
+      const mm=String(i).padStart(2,"0"), period=chosenYear+"-"+mm, amount=totals.get(period);
+      const btn=el("button",undefined,"month-tile");
+      btn.type="button";btn.dataset.month=mm;btn.disabled=amount===undefined;
+      btn.setAttribute("aria-pressed",String(month.value===mm));
+      btn.setAttribute("aria-label",i+"월 "+(amount===undefined?"기록 없음":won(amount)));
+      btn.append(el("span",i+"월"+(partial && closingMonth===period?"*":"")),
+        el("strong",amount===undefined?"—":new Intl.NumberFormat("ko-KR",{maximumFractionDigits:1}).format(amount/10000)));
+      fragment.append(btn);
     }
-    fragment.append(el("small","금액 단위 만 원"+(partial?" · * 누적 자료는 "+history.end+"까지 집계":"") ,"partial-note"));
-    trend.replaceChildren(fragment);
+    fragment.append(el("small","단위 만 원"+(partial?" · * 누적 자료 "+history.end+"까지":""),"partial-note"));
+    get("trend").replaceChildren(fragment);
   }
+
   function drawRanking(selected) {
-    const ranked=grouped(selected,"category");
-    const scale=Math.max(1,...ranked.map(([,v])=>Math.abs(v)));
-    const nodes=ranked.map(([label,amount],i)=>{
-      const li=el("li"),top=el("div",undefined,"rank-top");
-      top.append(el("span",(i+1)+". "+label),el("strong",won(amount)));
-      const track=el("div",undefined,"rank-track"),fill=el("div",undefined,"rank-fill");
-      fill.style.width=(Math.abs(amount)*100/scale)+"%";track.append(fill);li.append(top,track);return li;
-    });
-    get("ranking").replaceChildren(...nodes.slice(0,6));get("ranking-rest").replaceChildren(...nodes.slice(6));get("more").hidden=nodes.length<=6;
+    const ranked=grouped(selected,"category"), top=ranked.slice(0,6), rest=ranked.slice(6);
+    const slices=top.map(([label,amount],i)=>({label,amount,color:palette[i]}));
+    if (rest.length) slices.push({label:"나머지 분류",amount:rest.reduce((n,e)=>n+e[1],0),color:otherColor});
+    const total=sum(selected), shareable=total>0 && ranked.every(([,v])=>v>=0);
+    ring(get("rank-ring"),slices,"최다 지출",ranked[0]?.[0] || "",shareable);
+    const nodes=ranked.map(([name,amount],i)=>legendRow((i+1)+". "+name,amount,i<6?palette[i]:otherColor,shareable?total:0));
+    get("ranking").replaceChildren(...nodes.slice(0,6));
+    if (rest.length) get("ranking").append(legendRow("나머지 분류 합계",slices.at(-1).amount,otherColor,shareable?total:0));
+    get("ranking-rest").replaceChildren(...nodes.slice(6));get("more").hidden=!rest.length;
   }
   function drawBuckets(selected,total) {
-    const values=Object.fromEntries(Object.keys(buckets).map(k=>[k,0]));
-    for (const row of selected) values[effectiveBucket(row)]+=row.amount;
-    const chart=get("share"),legend=get("legend");chart.replaceChildren();legend.replaceChildren();
-    const canSplit=total>0 && Object.values(values).every(n=>n>=0);
-    chart.hidden=!canSplit;
-    for (const [k,name] of Object.entries(buckets)) {
-      const v=values[k], pct=total>0?v/total*100:null;
-      get(k).textContent=won(v);
-      if (canSplit) {
-        const bar=el("span",undefined,k);bar.style.width=pct+"%";chart.append(bar);
+    const values={need:0,flex:0,review:0};
+    for (const r of selected) values[effectiveBucket(r)]+=r.amount;
+    const parts=Object.entries(buckets).map(([key,label])=>({label,amount:values[key],color:bucketColors[key]}));
+    const shareable=total>0 && parts.every(p=>p.amount>=0);
+    const flexPct=shareable?pct(values.flex,total):"—";
+    ring(get("share"),parts,"조정 가능",flexPct,shareable);
+    get("legend").replaceChildren(...parts.map(p=>legendRow(p.label,p.amount,p.color,shareable?total:0)));
+    for (const k of Object.keys(values)) get(k).textContent=won(values[k]);
+  }
+  function drawOnline(selected) {
+    const shopping=selected.filter(r=>r.id.startsWith("h") && r.category==="온라인쇼핑");
+    const cp=shopping.filter(r=>r.detail==="쿠팡 쇼핑");
+    const amount=sum(cp),total=sum(shopping),others=total-amount,days=cp.reduce((n,r)=>n+(history?.habits[r.month]?.shopping||0),0);
+    const count=cp.reduce((n,r)=>n+r.count,0);
+    const parts=[{label:"쿠팡 쇼핑",amount,color:palette[0]},{label:"기타 온라인쇼핑",amount:others,color:otherColor}];
+    ring(get("shop-ring"),parts,"쿠팡 비중",total>0?pct(amount,total):"—");
+    get("shop-legend").replaceChildren(...(shopping.length?parts.map(p=>legendRow(p.label,p.amount,p.color)):[]));
+    get("shop-text").textContent=shopping.length
+      ? "쿠팡과 쿠팡(쿠페이)에서 "+count+"회, "+days+"일에 결제했어요. 쿠팡이츠와 와우 회비는 이 쇼핑 합계에서 제외해요."
+      : "선택한 자료·기간에 온라인쇼핑 결제처 정보가 없어요.";
+  }
+  function drawAdvice(selected) {
+    const annual=rows.filter(r=>r.month.startsWith(year.value+"-"));
+    // The imported statement defines coverage. Manual entries alone do not prove a month is complete.
+    const complete=history && combined()?Object.keys(history.months).sort().filter(m=>{
+      if (!m.startsWith(year.value+"-") || m+"-01"<history.start) return false;
+      const [y,mm]=m.split("-").map(Number);
+      return new Date(Date.UTC(y,mm,0)).toISOString().slice(0,10)<=history.end;
+    }):[];
+    const advice=spendingAdvice(annual,selected,complete,month.value?year.value+"-"+month.value:"",effectiveBucket);
+    get("coach-title").textContent=advice.title;get("coach-evidence").textContent=advice.evidence;get("coach-action").textContent=advice.action;
+  }
+  function drawOrders(selected) {
+    const y=year.value,period=month.value?y+"-"+month.value:y;
+    const filtered=products.filter(p=>p.date.startsWith(period));
+    const coupon=selected.filter(r=>r.id.startsWith("h") && r.detail==="쿠팡 쇼핑");
+    const bank=sum(coupon), itemTotal=sum(filtered);
+    const ranked=grouped(filtered,"group"), named=grouped(filtered,"name");
+    const rankedParts=ranked.slice(0,6).map(([label,amount],i)=>({label,amount,color:palette[i]}));
+    if (ranked.length>6) rankedParts.push({label:"나머지 품목",amount:ranked.slice(6).reduce((n,p)=>n+p[1],0),color:otherColor});
+    const graphable=itemTotal>0 && ranked.every(([,v])=>v>=0);
+    ring(get("order-ring"),rankedParts,"입력 상품 합계",won(itemTotal),graphable);
+    get("order-ranks").replaceChildren(...ranked.map(([label,amount],i)=>legendRow((i+1)+". "+label,amount,palette[i] || otherColor,graphable?itemTotal:0)));
+    get("product-ranks").replaceChildren(...named.map(([label,amount],i)=>legendRow((i+1)+". "+label,amount,otherColor)));
+    get("order-breakdown").hidden=!filtered.length;get("product-details").hidden=!filtered.length;
+    let text;
+    if (filtered.length) {
+      text="입력한 상품·환불 "+filtered.length+"줄의 순액 "+won(itemTotal)+". ";
+      const leader=ranked[0];
+      if (leader && leader[1]>0) {
+        text+=leader[0]==="품목 확인 필요"
+          ? "품목을 아직 확인해야 할 금액이 "+won(leader[1])+"으로 가장 커요. "
+          : "입력한 내역의 1위는 "+leader[0]+" "+won(leader[1])+"이에요. ";
       }
-      const line=el("li",undefined,"legend-row"),label=el("span");
-      label.append(el("i",undefined,"dot "+k),document.createTextNode(name));
-      line.append(label,el("strong",won(v)+(canSplit?" · "+pct.toFixed(1)+"%":"")));legend.append(line);
+      if (coupon.length) {
+        const overlap=filtered.filter(p=>p.date>=history.start && p.date<=history.end);
+        text+="가계부 집계 기간의 쿠팡 금액과 입력 상품 순액의 차이 "+won(bank-sum(overlap))+
+          ". 할인·포인트·배송비·환불 시점에 따라 달라질 수 있어요.";
+      }
+    } else {
+      text=coupon.length?"이 기간 쿠팡 순지출 "+won(bank)+"의 상품명이 가계부에 없어요. ":"선택 기간에 입력한 상품이 없어요. ";
+      text+="주문 상세를 넣으면 식재료, 주방도구·부품, 세제·청소용품, 화장품·미용 등의 순위를 볼 수 있어요.";
     }
+    get("order-caption").textContent=text;
   }
   function drawHabits(selected) {
     const host=get("habits");host.replaceChildren();
@@ -194,24 +266,26 @@ export async function mountSpending(panel, key, signal) {
   function draw() {
     const selected=periodRows(),total=sum(selected);
     content.hidden=rows.length===0;empty.hidden=rows.length>0;
-    empty.textContent="표시할 기록이 없어요. 개인용 소비 요약 파일을 선택하거나 일일 가계부에 지출을 입력해 주세요.";
+    empty.textContent="가계부 지출 자료가 없어요. 소비 요약 파일을 선택하거나 일일 가계부에 지출을 입력해 주세요.";
     get("period").textContent=year.value?year.value+"년 "+(month.value?Number(month.value)+"월":"전체 기록"):"소비 기록";
     get("net").textContent=won(total);
     drawMonths();drawRanking(selected);drawBuckets(selected,total);drawHabits(selected);drawItems(selected);
+    drawAdvice(selected);drawOnline(selected);drawOrders(selected);
     const overlap=history?manual.filter(e=>e.date>=history.start && e.date<=history.end).length:0;
     get("method").textContent=history && combined()
       ? "누적 자료 "+history.start+" ~ "+history.end+". 취소·환급 반영, 수입·이체와 현금영수증 누계 제외. 같은 기간의 수기 "+overlap+"건은 ‘일일 가계부만’에서 확인할 수 있어요."
       : "현재 기기에 기록한 일일 가계부 지출 기준이에요.";
   }
   function setMonths() {
-    const previous=month.value, available=[...new Set(rows.filter(r=>r.month.startsWith(year.value+"-")).map(r=>r.month.slice(5)))].sort();
+    const previous=month.value, available=[...new Set(availablePeriods().filter(p=>p.startsWith(year.value+"-")).map(p=>p.slice(5)))].sort();
     month.replaceChildren(option("전체",""),...available.map(mm=>option(Number(mm)+"월",mm)));
     if (available.includes(previous)) month.value=previous;
     draw();
   }
+  function availablePeriods() {return [...rows.map(r=>r.month),...products.map(p=>p.date.slice(0,7))];}
   function updateRows() {
     rows=[...(combined()?archived:[]),...ledgerRows(manual,history,combined())];
-    const years=[...new Set(rows.map(r=>r.month.slice(0,4)))].sort().reverse(),before=year.value;
+    const years=[...new Set(availablePeriods().map(p=>p.slice(0,4)))].sort().reverse(),before=year.value;
     year.replaceChildren(...years.map(y=>option(y+"년",y)));if (years.includes(before)) year.value=before;
     setMonths();
   }
@@ -262,7 +336,54 @@ export async function mountSpending(panel, key, signal) {
     try {await savePrivate(key,"group/"+select.dataset.id,select.value,signal);if (signal.aborted) return;settings.set(select.dataset.id,select.value);draw();announce("비용 구분을 이 브라우저에 저장했어요.");}
     catch {if (!signal.aborted) {draw();announce("비용 구분을 저장하지 못했어요.");}}
   },{signal});
+  const orderInput=get("order-rows"),orderFile=get("order-file"),orderSave=get("order-save"),orderStatus=get("order-status");
+  let editing=false, baseText="", orderRevision=0;
+  async function loadOrders() {
+    const version=++orderRevision;
+    try {
+      const raw=await readPrivate(key,"product-lines") || "";
+      const parsed=parseOrders(raw);
+      if (signal.aborted || version!==orderRevision) return;
+      products=parsed;
+      if (!editing) {baseText=raw;orderInput.value=raw || orderHeader;}
+      updateRows();
+    } catch {if (!signal.aborted) orderStatus.textContent="저장된 상품 목록을 불러오지 못했어요.";}
+  }
+  orderInput.addEventListener("input",()=>{editing=true;},{signal});
+  orderFile.addEventListener("change",async e=>{
+    const file=e.currentTarget.files[0];if (!file) return;
+    try {
+      if (file.size>1500000) throw Error("1.5MB 이하의 표를 선택해 주세요.");
+      const raw=await file.text(), preview=parseOrders(raw);
+      if (!preview.length) throw Error("파일에 상품 행이 없어요.");
+      if (signal.aborted) return;
+      orderInput.value=raw;editing=true;orderStatus.textContent=preview.length+"줄을 읽었어요. 목록을 확인한 뒤 저장해 주세요.";
+    } catch (error) {if (!signal.aborted) orderStatus.textContent=error.message;}
+    finally {orderFile.value="";}
+  },{signal});
+  orderSave.addEventListener("click",async()=>{
+    let parsed;
+    const raw=orderInput.value.trim();
+    try {parsed=parseOrders(raw);} catch(error) {orderStatus.textContent=error.message;return;}
+    if (!parsed.length && products.length && !window.confirm("저장된 상품 목록을 비울까요?")) return;
+    orderSave.disabled=true;
+    try {
+      const write=async()=>{
+        const latest=await readPrivate(key,"product-lines") || "";
+        if (latest!==baseText) throw Error("다른 창에서 상품 목록이 바뀌었어요. 편집 내용을 복사하고 게시판을 다시 열어 주세요.");
+        await savePrivate(key,"product-lines",raw,signal);
+      };
+      if (globalThis.navigator?.locks) await navigator.locks.request(prefix+"product-lines",write);
+      else await write();
+      if (signal.aborted) return;
+      editing=false;baseText=raw;products=parsed;updateRows();orderStatus.textContent=parsed.length+"줄을 저장했어요.";
+    } catch (error) {if (!signal.aborted) orderStatus.textContent=error.message.startsWith("다른 창")?error.message:"저장하지 못했어요. 이 브라우저의 저장 공간을 확인해 주세요.";}
+    finally {orderSave.disabled=false;}
+  },{signal});
+  await loadOrders();
+  if (signal.aborted) return;
   window.addEventListener("storage",async e=>{
+    if (e.key===null || e.key===prefix+"product-lines") await loadOrders();
     if (e.key===prefix+"history" || e.key===null) {
       try {const raw=await readPrivate(key,"history");const next=raw?parseHistory(raw):null;
         const nextRows=await historicalRows(next);

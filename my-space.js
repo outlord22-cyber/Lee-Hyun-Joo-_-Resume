@@ -1,10 +1,11 @@
 import { mountLedger } from "./my-space-ledger.js?v=2";
 
-import { mountSpending } from "./spending-board.js?v=1";
+import { mountSpending } from "./spending-board.js?v=2";
 
 (() => {
   const id = value => document.getElementById(value);
   const workspace = id("workspace");
+  const pageTitle = document.title;
   const storageName = "lee-hyun-joo.resume.my-space.sheet.v1";
   const from64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
   const to64 = value => btoa(String.fromCharCode(...new Uint8Array(value)));
@@ -38,6 +39,7 @@ import { mountSpending } from "./spending-board.js?v=1";
     return JSON.stringify({iv: to64(iv), data: to64(data)});
   }
   function lock() {
+    document.title = pageTitle;
     generation++;
     boardSession?.abort();
     boardSession = null;
@@ -58,6 +60,7 @@ import { mountSpending } from "./spending-board.js?v=1";
     function showSection() {
       spendingSession?.abort();
       const inSpending = location.hash === "#spending";
+      document.title = inSpending ? "소비 분석 | 내 공간" : pageTitle;
       const inLedger = location.hash === "#money";
       id("space-home").hidden = inLedger || inSpending;
       id("spending-panel").hidden = !inSpending;
