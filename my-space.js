@@ -1,6 +1,7 @@
+import { mountFinance } from "./finance-board.js?v=1";
 import { mountLedger } from "./my-space-ledger.js?v=2";
 
-import { mountSpending } from "./spending-board.js?v=2";
+import { mountSpending } from "./spending-board.js?v=3";
 
 (() => {
   const id = value => document.getElementById(value);
@@ -55,21 +56,22 @@ import { mountSpending } from "./spending-board.js?v=2";
     boardSession = new AbortController();
     const signal = boardSession.signal;
     let ledgerMounted = false;
-    let spendingSession;
-    signal.addEventListener("abort", () => spendingSession?.abort(), {once:true});
+    let activeAnalysis;
+    signal.addEventListener("abort", () => activeAnalysis?.abort(), {once:true});
     function showSection() {
-      spendingSession?.abort();
-      const inSpending = location.hash === "#spending";
-      document.title = inSpending ? "소비 분석 | 내 공간" : pageTitle;
-      const inLedger = location.hash === "#money";
-      id("space-home").hidden = inLedger || inSpending;
-      id("spending-panel").hidden = !inSpending;
-      id("money-panel").hidden = !inLedger;
-      if (inSpending) {
-        spendingSession = new AbortController();
-        mountSpending(id("spending-panel"), key, spendingSession.signal);
-        id("spending-title").focus();
-      } else if (inLedger) {
+      activeAnalysis?.abort();
+      const panels = {spending:"소비분석", money:"가계부", finance:"투자·대출 분석"};
+      const section = location.hash.slice(1);
+      const inBoard = Object.hasOwn(panels, section);
+      document.title = inBoard ? panels[section] + " | 내 공간" : pageTitle;
+      id("space-home").hidden = inBoard;
+      for (const name of Object.keys(panels)) id(name+"-panel").hidden = name !== section;
+      if (section === "spending" || section === "finance") {
+        activeAnalysis = new AbortController();
+        const mount = section === "spending" ? mountSpending : mountFinance;
+        mount(id(section+"-panel"), key, activeAnalysis.signal);
+        id(section+"-title").focus();
+      } else if (section === "money") {
         if (!ledgerMounted) {
           ledgerMounted = true;
           mountLedger(id("money-panel"), key, signal);

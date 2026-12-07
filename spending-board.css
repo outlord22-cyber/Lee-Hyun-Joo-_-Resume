@@ -47,3 +47,17 @@
 .spend .spend-upload{display:inline-flex;align-items:center;gap:.7rem;max-width:100%;flex-wrap:wrap}
 .spend-upload input[type=file]{width:auto;max-width:100%;min-height:0;padding:4px;font-size:13px;border:0}
 .spend-upload input::file-selector-button{border:1px solid #829e90;border-radius:5px;background:#edf5ef;color:#245748;padding:6px 10px;margin-right:7px;font:inherit;cursor:pointer}
+
+.personal-board:has(#finance-panel:not([hidden])) { max-width:68rem; }
+.finance .finance-heading { font-size:21px; margin:28px 0 10px; }
+.finance h4 { font-size:16px; margin:0 0 8px; }
+.finance .spend-card p { margin:8px 0 0; }
+.finance .spend-card small { font-weight:normal; }
+.finance-scroll { overflow-x:auto; max-width:100%; }
+.finance table { border-collapse:collapse; width:100%; margin-top:10px; font-size:14px; }
+.finance th,.finance td { padding:9px 7px; border-bottom:1px solid #dce5df; text-align:right; white-space:nowrap; }
+.finance th:first-child { text-align:left; white-space:normal; min-width:8rem; overflow-wrap:anywhere; }
+.finance thead th { color:#435f52; background:#f3f7f4; }
+.finance .loss { color:#8c452b; }
+.finance .gain { color:#24674d; }
+.finance #finance-upcoming { padding-left:1.1rem; list-style:disc; }

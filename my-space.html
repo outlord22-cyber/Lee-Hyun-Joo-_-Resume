@@ -19,9 +19,13 @@ private_entry: true
   <template id="board-template">
     <button id="lock" class="secondary" type="button">다시 잠그기</button>
     <div id="space-home">
-      <a class="money-board-link" href="#spending"><span><strong>소비 분석</strong><small>소비 습관 · 지출 순위 · 비용 구분</small></span><span aria-hidden="true">→</span></a>
+      <a class="money-board-link" href="#spending"><span><strong>소비분석</strong><small>소비 습관 · 지출 순위 · 비용 구분</small></span><span aria-hidden="true">→</span></a>
       <a class="money-board-link" href="#money">
-        <span><strong>자금 게시판</strong><small>일일 가계부</small></span>
+        <span><strong>가계부</strong><small>매일 쓴 금액 기록 · 월별 내역</small></span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="money-board-link" href="#finance">
+        <span><strong>투자·대출 분석</strong><small>보유 종목의 손익과 비중 · 대출 금리와 만기</small></span>
         <span aria-hidden="true">→</span>
       </a>
       <details class="legacy-sheet">
@@ -54,6 +58,7 @@ private_entry: true
     </div>
     {% include money-board.html %}
     {% include spending-board.html %}
+    {% include finance-board.html %}
   </template>
 </div>
 <script type="module" src="{{ '/my-space.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>

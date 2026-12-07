@@ -1,0 +1,56 @@
+<section id="finance-panel" class="spend finance" aria-labelledby="finance-title" hidden>
+  <div class="spend-top"><a href="#home">← 내 공간</a></div>
+  <header>
+    <h2 id="finance-title" tabindex="-1">투자·대출 분석</h2>
+    <p id="finance-date"></p>
+  </header>
+  <label class="spend-upload">투자·대출 요약 불러오기
+    <input id="finance-import" type="file" accept=".json,application/json" aria-describedby="finance-help" disabled>
+  </label>
+  <p id="finance-help" class="spend-hint">개인용 투자·대출 요약 파일(JSON)을 선택하세요. 이 브라우저에 암호화해 저장하며, 새 파일을 선택하면 분석 기준일이 바뀌어요.</p>
+  <p id="finance-status" role="status"></p>
+  <div id="finance-content" hidden>
+    <section aria-labelledby="investment-heading">
+      <h3 class="finance-heading" id="investment-heading">투자 상황</h3>
+      <div class="spend-summary">
+        <div><span>평가액</span><strong id="finance-value"></strong></div>
+        <div><span>투자원금</span><strong id="finance-cost"></strong></div>
+        <div><span>평가손익</span><strong id="finance-gain"></strong></div>
+        <div><span>원금 대비 수익률</span><strong id="finance-return"></strong></div>
+      </div>
+      <div class="spend-card">
+        <h4>어느 종목에 집중돼 있나?</h4>
+        <div class="shop-breakdown"><div id="finance-invest-ring" class="spend-ring" aria-hidden="true"></div><ul id="finance-invest-legend"></ul></div>
+        <p id="finance-concentration"></p><p id="finance-loss"></p>
+      </div>
+      <details class="spend-card">
+        <summary>종목별 원금·평가손익 <small id="finance-invest-count"></small></summary>
+        <div class="finance-scroll" tabindex="0" aria-label="종목별 투자 내역">
+          <table><thead><tr><th scope="col">종목</th><th scope="col">투자원금</th><th scope="col">평가액</th><th scope="col">평가손익</th><th scope="col">수익률</th></tr></thead><tbody id="finance-holdings"></tbody></table>
+        </div>
+      </details>
+    </section>
+    <section aria-labelledby="loan-heading">
+      <h3 class="finance-heading" id="loan-heading">대출 상황</h3>
+      <div class="spend-summary">
+        <div><span>대출 잔액</span><strong id="finance-debt"></strong></div>
+        <div><span>잔액 가중 평균금리</span><strong id="finance-rate"></strong></div>
+        <div><span>연간 추정 이자</span><strong id="finance-interest"></strong></div>
+        <div><span>월평균 추정 이자</span><strong id="finance-monthly"></strong></div>
+      </div>
+      <p class="spend-hint">기준일 잔액 × 연금리로 추정했어요. 실제 납부액은 중도상환, 금리 변동, 학자금 이자 면제·유예 등에 따라 달라져요.</p>
+      <div class="spend-card">
+        <h4>대출 종류별 잔액</h4>
+        <div class="shop-breakdown"><div id="finance-debt-ring" class="spend-ring" aria-hidden="true"></div><ul id="finance-debt-legend"></ul></div>
+        <p id="finance-high-rate"></p>
+      </div>
+      <div class="spend-card"><h4>가까운 만기</h4><p id="finance-next"></p><ul id="finance-upcoming"></ul></div>
+      <details class="spend-card">
+        <summary>대출별 잔액·금리·만기 <small id="finance-loan-count"></small></summary>
+        <div class="finance-scroll" tabindex="0" aria-label="대출별 상세 내역">
+          <table><thead><tr><th scope="col">대출</th><th scope="col">잔액</th><th scope="col">연금리</th><th scope="col">만기</th></tr></thead><tbody id="finance-loans"></tbody></table>
+        </div>
+      </details>
+    </section>
+  </div>
+</section>

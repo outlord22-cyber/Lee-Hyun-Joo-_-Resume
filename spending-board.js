@@ -1,3 +1,5 @@
+import { el, legendRow, palette, pct, ring, won } from "./board-chart.js?v=1";
+import { readPrivate, savePrivate, validDate } from "./private-board.js?v=1";
 import { readExpenses } from "./my-space-ledger.js?v=2";
 
 import { spendingAdvice, parseOrders, orderHeader } from "./spending-analysis.js?v=1";
@@ -5,39 +7,8 @@ import { spendingAdvice, parseOrders, orderHeader } from "./spending-analysis.js
 const buckets = {need:"필수 비용", flex:"줄일 수 있는 비용", review:"확인 필요"};
 const prefix = "lee.resume.spending.v1/";
 const categories = {"카페·간식":"카페/간식","주거·생활":"주거/생활","건강":"의료/건강","여가":"문화/여가","교육":"교육/학습"};
-const won = n => new Intl.NumberFormat("ko-KR").format(n) + "원";
 const encode = new TextEncoder();
-const decode = new TextDecoder();
-const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-function b64(data) {
-  const view=new Uint8Array(data), chunks=[];
-  for (let i=0;i<view.length;i+=8192) chunks.push(String.fromCharCode(...view.subarray(i,i+8192)));
-  return btoa(chunks.join(""));
-}
 const sum = items => items.reduce((total, item) => total + item.amount, 0);
-function el(tag, text, cls) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (cls) node.className = cls;
-  return node;
-}
-
-async function savePrivate(key, name, value, signal) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const data = await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:encode.encode(prefix+name)},key,encode.encode(value));
-  if (!signal.aborted) localStorage.setItem(prefix+name, JSON.stringify([b64(iv),b64(data)]));
-}
-async function readPrivate(key, name) {
-  const raw = localStorage.getItem(prefix+name);
-  if (!raw) return null;
-  const [iv,cipher] = JSON.parse(raw);
-  return decode.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(iv),additionalData:encode.encode(prefix+name)},key,bytes(cipher)));
-}
-function validDate(s) {
-  if (typeof s!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const date=new Date(s+"T00:00:00Z");
-  return Number.isFinite(+date) && date.toISOString().slice(0,10)===s;
-}
 export function parseHistory(raw) {
   const h=JSON.parse(raw);
   if (h?.format!=="personal-spending-summary-v1" || h.version!==1 || !validDate(h.start) ||
@@ -100,28 +71,8 @@ function grouped(rows, field) {
   }
   return [...totals].sort((a,b)=>b[1]-a[1] || String(a[0]).localeCompare(String(b[0]),"ko"));
 }
-const palette=["#276756","#a95b43","#5577a3","#a97a27","#876b9e","#628884"];
 const otherColor="#8b9690";
 const bucketColors={need:"#286456",flex:"#a25839",review:"#697784"};
-const pct=(amount,total)=>(100*amount/total).toFixed(1)+"%";
-function legendRow(name,amount,color,total=0) {
-  const row=el("li"),line=el("div",undefined,"rank-top"),label=el("span"),dot=el("i",undefined,"dot");
-  dot.style.background=color;label.append(dot,document.createTextNode(name));
-  line.append(label,el("strong",won(amount)+(total?" · "+pct(amount,total):"")));row.append(line);return row;
-}
-function ring(node,parts,caption,center,enabled=true) {
-  const total=parts.reduce((n,p)=>n+p.amount,0);
-  node.hidden=!enabled || total<=0 || parts.some(p=>p.amount<0);
-  node.replaceChildren();
-  if (node.hidden) return;
-  let pos=0;
-  const stops=parts.filter(p=>p.amount>0).map(p=>{
-    const start=pos;pos+=100*p.amount/total;return p.color+" "+start+"% "+pos+"%";
-  });
-  node.style.background="conic-gradient("+stops.join(",")+")";
-  const hole=el("span",undefined,"ring-hole");
-  hole.append(el("small",caption),el("strong",center));node.append(hole);
-}
 const option = (label, value) => new Option(label,value);
 
 export async function mountSpending(panel, key, signal) {
@@ -296,13 +247,13 @@ export async function mountSpending(panel, key, signal) {
     updateRows();notifyStatus();
   }
   try {
-    const saved=await readPrivate(key,"history");
+    const saved=await readPrivate(key,prefix+"history");
     if (saved) {history=parseHistory(saved);archived=await historicalRows(history);}
   } catch {if (signal.aborted) return;historyNotice="저장된 누적 자료를 열지 못했어요. 소비 요약 파일을 다시 선택해 주세요.";}
   if (signal.aborted) return;
   async function loadPrefs() {
     const names=Object.keys(localStorage).filter(n=>n.startsWith(prefix+"group/"));
-    const pairs=await Promise.all(names.map(async n=>[n.slice((prefix+"group/").length),await readPrivate(key,n.slice(prefix.length))]));
+    const pairs=await Promise.all(names.map(async n=>[n.slice((prefix+"group/").length),await readPrivate(key,n)]));
     if (!signal.aborted) settings=new Map(pairs.filter(([,v])=>Object.hasOwn(buckets,v)));
   }
   try {await loadPrefs();} catch {settingsNotice="저장된 비용 구분을 읽지 못해 기본 분류를 표시해요.";}
@@ -317,7 +268,7 @@ export async function mountSpending(panel, key, signal) {
       const raw=await file.text(), next=parseHistory(raw), nextRows=await historicalRows(next);
       if (signal.aborted) return;
       try {
-        await savePrivate(key,"history",raw,signal);
+        await savePrivate(key,prefix+"history",raw,signal);
         historyNotice="소비 요약 파일을 이 브라우저에 저장했어요.";
       } catch {historyNotice="자료를 열었지만 이 브라우저에 저장하지 못했어요. 다음에 파일을 다시 선택해 주세요.";}
       if (signal.aborted) return;
@@ -333,7 +284,7 @@ export async function mountSpending(panel, key, signal) {
   get("items").addEventListener("change",async e=>{
     const select=e.target.closest("select[data-id]");if (!select) return;
     select.disabled=true;
-    try {await savePrivate(key,"group/"+select.dataset.id,select.value,signal);if (signal.aborted) return;settings.set(select.dataset.id,select.value);draw();announce("비용 구분을 이 브라우저에 저장했어요.");}
+    try {await savePrivate(key,prefix+"group/"+select.dataset.id,select.value,signal);if (signal.aborted) return;settings.set(select.dataset.id,select.value);draw();announce("비용 구분을 이 브라우저에 저장했어요.");}
     catch {if (!signal.aborted) {draw();announce("비용 구분을 저장하지 못했어요.");}}
   },{signal});
   const orderInput=get("order-rows"),orderFile=get("order-file"),orderSave=get("order-save"),orderStatus=get("order-status");
@@ -341,7 +292,7 @@ export async function mountSpending(panel, key, signal) {
   async function loadOrders() {
     const version=++orderRevision;
     try {
-      const raw=await readPrivate(key,"product-lines") || "";
+      const raw=await readPrivate(key,prefix+"product-lines") || "";
       const parsed=parseOrders(raw);
       if (signal.aborted || version!==orderRevision) return;
       products=parsed;
@@ -369,9 +320,9 @@ export async function mountSpending(panel, key, signal) {
     orderSave.disabled=true;
     try {
       const write=async()=>{
-        const latest=await readPrivate(key,"product-lines") || "";
+        const latest=await readPrivate(key,prefix+"product-lines") || "";
         if (latest!==baseText) throw Error("다른 창에서 상품 목록이 바뀌었어요. 편집 내용을 복사하고 게시판을 다시 열어 주세요.");
-        await savePrivate(key,"product-lines",raw,signal);
+        await savePrivate(key,prefix+"product-lines",raw,signal);
       };
       if (globalThis.navigator?.locks) await navigator.locks.request(prefix+"product-lines",write);
       else await write();
@@ -385,7 +336,7 @@ export async function mountSpending(panel, key, signal) {
   window.addEventListener("storage",async e=>{
     if (e.key===null || e.key===prefix+"product-lines") await loadOrders();
     if (e.key===prefix+"history" || e.key===null) {
-      try {const raw=await readPrivate(key,"history");const next=raw?parseHistory(raw):null;
+      try {const raw=await readPrivate(key,prefix+"history");const next=raw?parseHistory(raw):null;
         const nextRows=await historicalRows(next);
         if (signal.aborted) return;history=next;archived=nextRows;updateRows();
       } catch {announce("변경된 누적 자료를 읽지 못했어요.");}
