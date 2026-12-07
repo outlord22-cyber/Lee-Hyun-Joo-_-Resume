@@ -17,31 +17,40 @@ private_entry: true
   <div id="workspace"></div>
   <template id="board-template">
     <button id="lock" class="secondary" type="button">다시 잠그기</button>
-    <p>자금관리·지원함·개인 노트를 내 Google 시트에서 열어요.</p>
-    <section id="connected" hidden>
-      <h2>연결된 시트</h2>
-      <a id="open-sheet" class="open-sheet" rel="noreferrer">내 시트 열기</a>
-      <button type="button" id="remove" class="remove">이 기기에서 연결 해제</button>
-    </section>
-    <section id="setup" hidden>
-      <h2>내 시트 연결</h2>
-      <p class="muted" id="hint">이 브라우저에 시트 주소만 저장해요. 기록은 Google 시트에 입력하세요.</p>
-      <form id="connect-form">
-        <label for="sheet-url">Google 시트 주소</label>
-        <input id="sheet-url" type="url" required aria-describedby="hint" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/…">
-        <button type="submit">이 기기에 연결</button>
-      </form>
-    </section>
-    <p id="status" role="status"></p>
-    <details id="instructions" open>
-      <summary>처음 사용하는 방법</summary>
-      <ol>
-        <li><a href="{{ '/media/personal-template.xlsx' | relative_url }}" download="내공간.xlsx">빈 양식 다운로드 (.xlsx)</a></li>
-        <li>개인 Google 계정의 <a href="https://drive.google.com/drive/my-drive" rel="noreferrer">내 드라이브</a>에 양식을 업로드하고 Google 스프레드시트로 여세요. 공유되지 않은 폴더에 저장하세요.</li>
-        <li><strong>공유</strong>에서 일반 액세스가 <strong>제한됨</strong>이고 액세스 권한이 있는 사람이 본인뿐인지 확인하세요.</li>
-        <li>열어 둔 시트의 주소를 복사해 위에 붙여 넣으세요. 휴대폰에서도 같은 시트를 연결하면 같은 기록을 볼 수 있어요.</li>
-      </ol>
-    </details>
+    <div id="space-home">
+      <a class="money-board-link" href="#money">
+        <span><strong>자금 게시판</strong><small>일일 가계부</small></span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <details class="legacy-sheet">
+        <summary>기존 Google 시트</summary>
+        <section id="connected" hidden>
+          <h2>연결된 시트</h2>
+          <a id="open-sheet" class="open-sheet" rel="noreferrer">내 시트 열기</a>
+          <button type="button" id="remove" class="remove">이 기기에서 연결 해제</button>
+        </section>
+        <section id="setup" hidden>
+          <h2>내 시트 연결</h2>
+          <p class="muted" id="hint">이 브라우저에 시트 주소만 저장해요. 기록은 Google 시트에 입력하세요.</p>
+          <form id="connect-form">
+            <label for="sheet-url">Google 시트 주소</label>
+            <input id="sheet-url" type="url" required aria-describedby="hint" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/…">
+            <button type="submit">이 기기에 연결</button>
+          </form>
+        </section>
+        <p id="status" role="status"></p>
+        <details id="instructions" open>
+          <summary>처음 사용하는 방법</summary>
+          <ol>
+            <li><a href="{{ '/media/personal-template.xlsx' | relative_url }}" download="내공간.xlsx">빈 양식 다운로드 (.xlsx)</a></li>
+            <li>개인 Google 계정의 <a href="https://drive.google.com/drive/my-drive" rel="noreferrer">내 드라이브</a>에 양식을 업로드하고 Google 스프레드시트로 여세요. 공유되지 않은 폴더에 저장하세요.</li>
+            <li><strong>공유</strong>에서 일반 액세스가 <strong>제한됨</strong>이고 액세스 권한이 있는 사람이 본인뿐인지 확인하세요.</li>
+            <li>열어 둔 시트의 주소를 복사해 위에 붙여 넣으세요. 휴대폰에서도 같은 시트를 연결하면 같은 기록을 볼 수 있어요.</li>
+          </ol>
+        </details>
+      </details>
+    </div>
+    {% include money-board.html %}
   </template>
 </div>
-<script defer src="{{ '/my-space.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>
+<script type="module" src="{{ '/my-space.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>

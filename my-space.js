@@ -1,3 +1,5 @@
+import { mountLedger } from "./my-space-ledger.js";
+
 (() => {
   const id = value => document.getElementById(value);
   const workspace = id("workspace");
@@ -6,6 +8,7 @@
   const to64 = value => btoa(String.fromCharCode(...new Uint8Array(value)));
   const utf8 = new TextEncoder();
   let generation = 0;
+  let boardSession;
 
   // The public page contains a wrapped random key. Only the unwrapped key can read a saved shortcut.
   async function openKey(pin) {
@@ -34,6 +37,8 @@
   }
   function lock() {
     generation++;
+    boardSession?.abort();
+    boardSession = null;
     workspace.replaceChildren();
     id("gate").hidden = false;
     id("pin").value = "";
@@ -43,6 +48,25 @@
   async function showBoard(key, visit) {
     workspace.replaceChildren(id("board-template").content.cloneNode(true));
     id("gate").hidden = true;
+    boardSession = new AbortController();
+    const signal = boardSession.signal;
+    let ledgerMounted = false;
+    function showSection() {
+      const inLedger = location.hash === "#money";
+      id("space-home").hidden = inLedger;
+      id("money-panel").hidden = !inLedger;
+      if (inLedger) {
+        if (!ledgerMounted) {
+          ledgerMounted = true;
+          mountLedger(id("money-panel"), key, signal);
+        }
+        id("money-title").focus();
+      } else {
+        workspace.querySelector(".money-board-link").focus();
+      }
+    }
+    window.addEventListener("hashchange", showSection, {signal});
+    showSection();
     const input = id("sheet-url");
     const feedback = id("status");
     function display(url) {
@@ -53,7 +77,6 @@
       else id("open-sheet").removeAttribute("href");
     }
     id("lock").addEventListener("click", () => { lock(); id("pin").focus(); });
-    id("lock").focus();
     let url = null;
     try {
       const raw = localStorage.getItem(storageName);

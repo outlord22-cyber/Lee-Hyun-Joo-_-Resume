@@ -1,0 +1,44 @@
+<div id="money-panel" class="ledger" hidden>
+  <a href="#home" class="ledger-back">← 내 공간</a>
+  <h2 tabindex="-1" id="money-title">일일 가계부</h2>
+  <div class="ledger-totals">
+    <div><span>오늘 쓴 금액</span><strong id="money-today">—</strong></div>
+    <div><span id="money-period">이번 달 지출</span><strong id="money-total">—</strong></div>
+  </div>
+  <section aria-labelledby="entry-heading">
+    <h3 id="entry-heading">지출 기록</h3>
+    <form id="expense-form" autocomplete="off">
+      <fieldset id="expense-inputs" disabled>
+        <div class="ledger-fields">
+          <label>날짜<input name="date" type="date" required></label>
+          <label>사용 금액 (원)<input name="amount" type="text" inputmode="numeric" placeholder="예: 8,500" required></label>
+          <label>분류<select name="category" required></select></label>
+          <label>메모 <small>(선택)</small><input name="memo" type="text" maxlength="160" placeholder="예: 점심 식사"></label>
+        </div>
+        <button type="submit" id="expense-save">지출 저장</button>
+      </fieldset>
+    </form>
+    <p id="expense-message" role="status"></p>
+  </section>
+  <section aria-labelledby="history-heading">
+    <div class="ledger-history-head">
+      <h3 id="history-heading">지출 내역 <small id="expense-count"></small></h3>
+      <label>조회 월 <input type="month" id="expense-month" required></label>
+    </div>
+    <ul id="expense-list" class="ledger-list"></ul>
+    <p id="expense-empty" hidden>이 달에 기록한 지출이 없어요.</p>
+    <details id="expense-stats" hidden>
+      <summary>분류별 합계</summary>
+      <ul class="ledger-list" id="category-totals"></ul>
+    </details>
+  </section>
+  <details class="ledger-backup">
+    <summary>기록 백업 · 복원</summary>
+    <p>기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 주세요. 복원하면 기존 내역에 빠진 기록만 추가됩니다.</p>
+    <button id="expense-export" type="button" class="secondary" disabled>백업 파일 받기</button>
+    <label for="expense-import">백업 파일 불러오기</label>
+    <input type="file" id="expense-import" accept=".json,application/json" disabled>
+    <p id="backup-message" role="status"></p>
+  </details>
+  <p class="ledger-storage">기록은 현재 기기의 이 브라우저에 암호화해 저장해요.</p>
+</div>
