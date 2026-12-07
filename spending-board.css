@@ -132,3 +132,12 @@
 @media(max-width:540px) {
   #savings-category-table { font-size: 12px; }
 }
+
+.recurring-group h4, .recurring-group li { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+.recurring-group h4 { margin:12px 0 4px; padding:8px 10px; background:#eef4f0; border-radius:6px; font-size:1rem; }
+.recurring-group ul { list-style:none; margin:0; padding:0; }
+.recurring-group li { padding:7px 3px; border-bottom:1px solid #dbe4de; }
+.recurring-group li div { min-width:0; overflow-wrap:anywhere; }
+.recurring-group small { display:block; color:#53675f; font-size:.82rem; }
+.recurring-group strong { flex-shrink:0; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.recurring-spending button { margin-top:8px; }

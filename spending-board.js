@@ -2,6 +2,7 @@ import { el, legendRow, palette, pct, ring, won } from "./board-chart.js?v=1";
 import { readPrivate, savePrivate, validDate } from "./private-board.js?v=1";
 import { readExpenses, ownExpense } from "./my-space-ledger.js?v=3";
 
+import { renderRecurring, validateRecurring } from "./recurring-spending.js?v=1";
 import { spendingAdvice } from "./spending-analysis.js?v=2";
 
 const buckets = {need:"필수 비용", flex:"줄일 수 있는 비용", review:"확인 필요"};
@@ -39,6 +40,7 @@ export function parseHistory(raw) {
     if (!Object.hasOwn(h.months,m) || !counts || typeof counts!=="object" || Array.isArray(counts) ||
         !Object.entries(counts).every(([k,n])=>["shopping","delivery"].includes(k) && Number.isInteger(n) && n>=0 && n<=31)) throw Error("Invalid habits");
   }
+  validateRecurring(h.recurring, h.months);
   return h;
 }
 export async function historicalRows(history) {
@@ -226,6 +228,8 @@ export async function mountSpending(panel, key, signal) {
     get("net").textContent=won(total);
     drawMonths();drawRanking(selected);drawBuckets(selected,total);drawHabits(selected);drawItems(selected);
     drawAdvice(selected);drawOnline(selected);
+    renderRecurring(get("recurring"), combined() ? history : null, manual, [...new Set(rows.map(r => r.month))],
+      year.value, month.value, mm => {month.value=mm; draw();}, () => fileInput.click());
     const overlap=history?manual.filter(e=>e.date>=history.start && e.date<=history.end).length:0;
     get("method").textContent=history && combined()
       ? "누적 자료 "+history.start+" ~ "+history.end+". 취소·환급 반영, 수입·이체와 현금영수증 누계 제외. 같은 기간의 수기 "+overlap+"건은 ‘일일 가계부만’에서 확인할 수 있어요."
