@@ -1,3 +1,4 @@
+import {origin, authenticated, passkeyAPI} from "./passkey.mjs";
 const publicRoot = "https://outlord22-cyber.github.io/Lee-Hyun-Joo-_-Resume/";
 const publicPath = new URL(publicRoot).pathname;
 const allowedKey = /^(?:lee\.resume\.(?:spending\.v1\/(?:history|group\/.{1,205})|finance\.v1\/positions|savings-goal\.v1)|(?:expense|post)\/[0-9a-f-]{36})$/u;
@@ -135,9 +136,16 @@ async function records(request, database) {
 export default {
   async fetch(request, env, ctx) {
     try {
-      const identity = await ctx?.access?.getIdentity();
-      if (!env.OWNER_EMAIL || !identity?.email || identity.email.toLowerCase() !== env.OWNER_EMAIL.trim().toLowerCase()) return json({error:"owner"}, 403);
       const url = new URL(request.url);
+      if (url.origin !== origin) return json({error:"invalid-origin"},403);
+      if (url.pathname.startsWith("/auth/")) return await passkeyAPI(request,env.DB,url.pathname,readBody);
+      if (url.pathname === "/passkey.js" && request.method === "GET") return new Response(ASSETS["passkey.js"],{headers:{...privateHeaders,"Content-Type":"text/javascript; charset=utf-8"}});
+      if (!await authenticated(request,env.DB)) {
+        if (request.method === "GET" && ["/","/my-space.html","/transfer.html","/approve.html", publicPath+"my-space.html"].includes(url.pathname)) {
+          return new Response(ASSETS["passkey.html"],{headers:{...privateHeaders,"Content-Type":"text/html; charset=utf-8"}});
+        }
+        return json({error:"login"},401);
+      }
       if (url.pathname === "/api/import") return await restore(request, await connect(env.DB));
       if (url.pathname === "/api/records") return await records(request, await connect(env.DB));
       if (request.method !== "GET" && request.method !== "HEAD") return json({error:"method"}, 405);

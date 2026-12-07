@@ -1,4 +1,8 @@
 import fs from "node:fs";
-const assets = Object.fromEntries(fs.readdirSync("assets").map(name => [name, fs.readFileSync("assets/" + name, "utf8")]));
-fs.mkdirSync("dist/owner", {recursive:true});
-fs.writeFileSync("dist/owner/worker.mjs", "const ASSETS = " + JSON.stringify(assets) + ";\n" + fs.readFileSync("worker.mjs", "utf8"));
+import {build} from "esbuild";
+const data=Object.fromEntries(fs.readdirSync("assets").sort().map(name=>[name,fs.readFileSync("assets/"+name,"utf8")]));
+await build({
+  entryPoints:["worker.mjs"], outfile:"dist/owner/worker.mjs", format:"esm", platform:"browser",
+  bundle:true, minify:true, legalComments:"inline", target:"es2022", charset:"utf8",
+  banner:{js:"const ASSETS = "+JSON.stringify(data)+";"}
+});

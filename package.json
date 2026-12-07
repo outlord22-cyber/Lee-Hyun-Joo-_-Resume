@@ -1,0 +1,15 @@
+{
+  "name": "hyunjoo-private-boards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
