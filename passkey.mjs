@@ -1,4 +1,4 @@
-import {generateRegistrationOptions, verifyRegistrationResponse, generateAuthenticationOptions, verifyAuthenticationResponse} from "@simplewebauthn/server";
+import {server as webauthn} from "@passwordless-id/webauthn";
 
 export const origin = "https://hyunjoo-private-boards.outlord22.workers.dev";
 const rpID = new URL(origin).hostname;
@@ -31,9 +31,12 @@ export async function authenticated(request,db) {
 }
 async function options(db,kind) {
   const registration=kind==="register";
-  const opts=registration
-    ? await generateRegistrationOptions({rpName:"내 공간",rpID,userName:"내 공간",userDisplayName:"내 공간",supportedAlgorithmIDs:[-7,-257],attestationType:"none",authenticatorSelection:{residentKey:"required",userVerification:"required"}})
-    : await generateAuthenticationOptions({rpID,userVerification:"required"});
+  const challenge=webauthn.randomChallenge();
+  const opts=registration ? {
+    rp:{id:rpID,name:"내 공간"}, user:{id:webauthn.randomChallenge(),name:"내 공간",displayName:"내 공간"},
+    challenge,timeout:180000,attestation:"none",pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+    authenticatorSelection:{residentKey:"required",userVerification:"required"}
+  } : {challenge,rpId:rpID,timeout:180000,userVerification:"required"};
   const id=nonce(), clock=now();
   await db.batch([
     db.prepare("DELETE FROM pk_challenges WHERE until<=?").bind(clock),
@@ -49,24 +52,28 @@ async function finish(request,db,kind,credential) {
   if(!/^[0-9a-f]{48}$/.test(id))return result({error:"expired"},400);
   const challenge=await db.prepare("DELETE FROM pk_challenges WHERE id=? AND purpose=? AND until>? RETURNING challenge").bind(id,kind,now()).first();
   if(!challenge)return result({error:"expired"},400);
-  const checks={response:credential,expectedChallenge:challenge.challenge,expectedOrigin:origin,expectedRPID:rpID,requireUserVerification:true};
+  const checks={challenge:challenge.challenge,origin,domain:rpID,userVerified:true};
   if(kind==="register"){
-    let verified;
-    try{verified=await verifyRegistrationResponse({...checks,supportedAlgorithmIDs:[-7,-257]});}catch{return result({error:"credential"},400)}
-    if(!verified.verified || !verified.registrationInfo)return result({error:"credential"},400);
-    const key=verified.registrationInfo.credential;
+    let registration;
+    try{
+      registration=await webauthn.verifyRegistration(credential,checks);
+      if(!registration.userVerified || !["ES256","RS256"].includes(registration.credential.algorithm))return result({error:"credential"},400);
+      await webauthn.parseCryptoKey(registration.credential.algorithm,registration.credential.publicKey);
+    }catch{return result({error:"credential"},400)}
+    const key=registration.credential;
     const receipt=crypto.randomUUID();
     await db.prepare("INSERT INTO pk_credentials(id,pubkey,counter,receipt,created) VALUES(?,?,?,?,?)")
-      .bind(key.id,btoa(String.fromCharCode(...key.publicKey)),key.counter,receipt,now()).run();
+      .bind(key.id,JSON.stringify(key),registration.authenticator.counter,receipt,now()).run();
     return result({receipt},201,{"Set-Cookie":cookie("ceremony","",0)});
   }
   const saved=await db.prepare("SELECT id,pubkey,counter,approved FROM pk_credentials WHERE id=?").bind(credential.id).first();
   if(!saved || !saved.approved)return result({error:"unapproved"},403);
-  let verified;
-  try{verified=await verifyAuthenticationResponse({...checks,credential:{id:saved.id,publicKey:Uint8Array.from(atob(saved.pubkey),c=>c.charCodeAt(0)),counter:saved.counter}});}catch{return result({error:"credential"},403)}
-  if(!verified.verified)return result({error:"credential"},403);
+  let assertion;
+  try{assertion=await webauthn.verifyAuthentication(credential,JSON.parse(saved.pubkey),{...checks,counter:saved.counter});}
+  catch{return result({error:"credential"},403)}
+  if(!assertion.userVerified)return result({error:"credential"},403);
   const advance=await db.prepare("UPDATE pk_credentials SET counter=? WHERE id=? AND approved=1 AND counter=?")
-    .bind(verified.authenticationInfo.newCounter,saved.id,saved.counter).run();
+    .bind(assertion.counter,saved.id,saved.counter).run();
   if(!advance.meta.changes)return result({error:"retry"},409);
   const token=nonce();
   await db.prepare("INSERT INTO pk_sessions(digest,credential,until) VALUES(?,?,?)").bind(await hash(token),saved.id,now()+sessionLifetime).run();

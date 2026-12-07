@@ -137,7 +137,14 @@ export default {
   async fetch(request, env, ctx) {
     try {
       const url = new URL(request.url);
-      if (url.origin !== origin) return json({error:"invalid-origin"},403);
+      if (url.origin !== origin) {
+        // Preview only the public sign-in screen. Enrollment, sessions and storage stay on the production origin.
+        if (request.method==="GET" && (url.pathname==="/" || url.pathname==="/passkey.js")) {
+          const script=url.pathname==="/passkey.js";
+          return new Response(ASSETS[script?"passkey.js":"passkey.html"],{headers:{...privateHeaders,"Content-Type":script?"text/javascript; charset=utf-8":"text/html; charset=utf-8"}});
+        }
+        return json({error:"invalid-origin"},403);
+      }
       if (url.pathname.startsWith("/auth/")) return await passkeyAPI(request,env.DB,url.pathname,readBody);
       if (url.pathname === "/passkey.js" && request.method === "GET") return new Response(ASSETS["passkey.js"],{headers:{...privateHeaders,"Content-Type":"text/javascript; charset=utf-8"}});
       if (!await authenticated(request,env.DB)) {

@@ -7,7 +7,7 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@simplewebauthn/server": "14.1.0"
+    "@passwordless-id/webauthn": "2.5.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
