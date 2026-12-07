@@ -1,4 +1,5 @@
 """Collect official public notices for the three GitHub Pages boards."""
+import hashlib
 import json
 import re
 import sys
@@ -18,6 +19,7 @@ LAM = "https://opportunities.lamresearch.com/search/?q=&locationsearch=Korea"
 KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
 NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
 TECH = "https://www.techinsights.com/resources/blogs"
+IEDM = "https://www.imec-int.com/en/events/iedm"
 IDEC = "https://www.idec.or.kr/edu/apply/"
 IDEC_NAME = "IDEC 반도체설계교육센터"
 IDEC_SUBJECT = re.compile(
@@ -329,6 +331,89 @@ def tech_notices():
         yield datetime.fromisoformat(stamp).date(), title, same_site(TECH, a.get("href")), teaser
 
 
+def iedm_highlights(talks):
+    highlights = []
+    for pattern, topic in [
+        (r"peripheral disaggregation.*low.power HBM", "저전력 HBM의 주변회로 분리·적층"),
+        (r"area.selective.deposition.*airgap.*3D.NAND", "3D NAND의 영역 선택 증착과 에어갭 통합"),
+        (r"high.NA single patterning.*Ru DME", "Ru DME의 High-NA 단일 패터닝"),
+        (r"IGZO.*eDRAM", "IGZO 기반 eDRAM"),
+    ]:
+        for talk in talks:
+            if re.search(pattern, talk, re.I):
+                number = re.match(r"\d+[-.]\d+", talk)
+                highlights.append(f"{topic} ({number[0]})" if number else topic)
+                break
+    if not highlights:
+        highlights = topics(" ".join(talks), TECH_TOPICS)
+    return ", ".join(highlights[:3])
+
+
+def update_iedm(articles, today):
+    # imec reuses one URL for every year and lists the talks on the event page.
+    doc = fetch(IEDM)
+    year_match = re.search(r"\bIEDM\s+(20\d{2})\b", text(doc, "//h1"), re.I)
+    if not year_match:
+        raise ValueError("Unrecognized IEDM event page")
+    year = year_match[1]
+    previous = next((a for a in articles if a.get("iedm_year") == year), None)
+    schedule = text(doc, '//*[contains(@class,"hero_info")]//p')
+    content = rows(doc, '//div[@class="blocks"]')[0]
+    talks = set()
+    tutorials = set()
+    for item in content.xpath('.//li[strong or b or a]'):
+        title = text(item, "(strong | b | a)[1]")
+        section = text(item, "../preceding-sibling::*[1]").lower()
+        session = text(item, "em").lower()
+        if not title or "committee" in section or "chairs" in section:
+            continue
+        if "tutorial" in section or session.startswith("tutorial"):
+            tutorials.add(title)
+        elif "technical session" in section or session.startswith("session ") or re.match(r"\d+[-.]\d+\s", title):
+            talks.add(title)
+
+    resources = {}
+    for anchor in content.xpath(".//a[@href]"):
+        url = urljoin(IEDM, anchor.get("href"))
+        parts = urlsplit(url)
+        if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+            continue
+        label = clean(anchor.text_content())
+        if not re.search(r"\.pdf\b|doi\.org/|ieeexplore|publications?|press.release|slides|paper|abstract|presentation|download", url + " " + label, re.I):
+            continue
+        if canonical(url) != canonical(IEDM):
+            resources[canonical(url)] = {"title": label or parts.hostname, "url": url}
+
+    # A future edition may have only a date. Never overwrite a published program.
+    program_hash = ""
+    if talks or tutorials:
+        program = json.dumps([sorted(talks), sorted(tutorials)], ensure_ascii=False)
+        program_hash = hashlib.sha256(program.encode()).hexdigest()
+    elif previous and previous.get("program_hash"):
+        raise ValueError("Missing IEDM program")
+    elif not schedule and not resources:
+        raise ValueError("Missing IEDM schedule")
+    title = [f"IEDM {year}"]
+    if talks:
+        title.append(f"기술 발표 {len(talks)}건")
+    if tutorials:
+        title.append(f"튜토리얼 {len(tutorials)}건")
+    if resources:
+        title.append(f"자료 링크 {len(resources)}건")
+    highlights = iedm_highlights(sorted(talks))
+    summary = " · ".join(part for part in (schedule, highlights) if part)
+    article = dict(source="imec", iedm_year=year, url=IEDM, title=" · ".join(title),
+                   summary=summary or "imec의 IEDM 발표 목록과 관련 자료입니다.",
+                   program_hash=program_hash,
+                   resources=[resources[k] for k in sorted(resources)])
+    if previous and all(previous.get(k) == v for k, v in article.items()):
+        return 0
+    if previous:
+        articles.remove(previous)
+    articles.insert(0, dict(date=today.isoformat(), **article))
+    return 1
+
+
 def summarize(board, name, title, url, info):
     if name == IDEC_NAME:
         summary, period = info
@@ -406,6 +491,11 @@ def main():
         except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
             errors.append(f"{name}: {type(exc).__name__} reading list")
         print(f"{name}: +{count}")
+    try:
+        changes = update_iedm(data["tech"], today)
+        print(f"imec IEDM: {changes} program updates")
+    except (OSError, ValueError, IndexError) as exc:
+        errors.append(f"imec IEDM: {type(exc).__name__} reading event")
     for articles in data.values():
         articles.sort(key=lambda item: item["date"], reverse=True)
     result = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

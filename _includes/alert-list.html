@@ -3,9 +3,17 @@
   {% assign articles = site.data.board_alerts[page.alert_board] %}
   {% for article in articles %}
   <article class="board-post">
-    <time datetime="{{ article.date | escape }}">{{ article.date | escape }}</time>{% if article.source %} · {{ article.source | escape }}{% endif %}
+    {% if article.iedm_year %}확인일 {% endif %}<time datetime="{{ article.date | escape }}">{{ article.date | escape }}</time>{% if article.source %} · {{ article.source | escape }}{% endif %}
     <h2>{{ article.title | escape }}</h2>
     <p>{{ article.summary | escape }}</p>
+    {% if article.resources and article.resources != empty %}
+    <details>
+      <summary>발표 자료 링크</summary>
+      <ul>{% for resource in article.resources %}
+        <li><a href="{{ resource.url | escape }}">{{ resource.title | escape }}</a></li>
+      {% endfor %}</ul>
+    </details>
+    {% endif %}
     <a href="{{ article.url | escape }}">원문 보기 · {{ article.url | split: '/' | slice: 2 | first | escape }}</a>
   </article>
   {% else %}
