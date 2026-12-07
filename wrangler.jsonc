@@ -1,0 +1,9 @@
+{
+  "name": "hyunjoo-private-boards",
+  "main": "dist/owner/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {"command": "node build.mjs"},
+  "d1_databases": [{"binding": "DB", "database_name": "hyunjoo-private-boards", "database_id": "781434cd-da40-4a45-868e-216064d6f51f"}]
+}

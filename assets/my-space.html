@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+  <title>내 공간 | 이현주 · Semiconductor Process Engineer</title>
+  <link rel="stylesheet" href="/Lee-Hyun-Joo-_-Resume/resume.css?v=dbe1da85">
+</head>
+<body>
+<div class="layout">
+  <aside aria-label="포트폴리오 메뉴" class="sidebar">
+<div class="nav-bar">
+<a class="identity" href="/Lee-Hyun-Joo-_-Resume/#overview"><strong>이현주</strong><span>Semiconductor Process Engineer</span></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="portfolio-menu" hidden>목차<span aria-hidden="true"></span></button>
+</div>
+<div id="portfolio-menu" class="nav-panel">
+<div class="side-label" lang="en">CONTENTS</div>
+<nav aria-label="섹션 이동" class="nav">
+<a href="/Lee-Hyun-Joo-_-Resume/#overview">소개</a>
+<a href="/Lee-Hyun-Joo-_-Resume/#skills">핵심 보유 스킬</a>
+<div class="career-menu"><a href="/Lee-Hyun-Joo-_-Resume/#career">주요 경력</a>
+<div class="project-menu" role="group" aria-label="주요 경력 프로젝트">
+
+
+<a class="process-dry-cleaning" href="/Lee-Hyun-Joo-_-Resume/projects/dry-cleaning.html">Dry Cleaning</a>
+
+<a class="process-etching" href="/Lee-Hyun-Joo-_-Resume/projects/etching.html">Etching</a>
+
+<a class="process-deposition" href="/Lee-Hyun-Joo-_-Resume/projects/deposition.html">Deposition</a>
+
+</div></div>
+<a href="/Lee-Hyun-Joo-_-Resume/#subprojects">서브프로젝트</a>
+<a href="/Lee-Hyun-Joo-_-Resume/#research">연구</a>
+<a href="/Lee-Hyun-Joo-_-Resume/#study">기술 학습 자료</a>
+<a href="/Lee-Hyun-Joo-_-Resume/boards/papers.html">연구 참고문헌</a>
+<a href="/Lee-Hyun-Joo-_-Resume/boards/certificates.html">수료증 및 활동 증빙</a>
+<a href="/Lee-Hyun-Joo-_-Resume/#education">학력 및 연락처</a>
+</nav>
+<div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="/Lee-Hyun-Joo-_-Resume/boards/jobs.html">반도체 공정기술 채용</a><a href="/Lee-Hyun-Joo-_-Resume/boards/training.html">공정·장비 교육</a><a href="/Lee-Hyun-Joo-_-Resume/boards/tech.html">TechInsights 기술 알림</a></nav>
+<div class="side-label">개인 게시판</div>
+<nav class="nav boards" aria-label="개인 게시판"><a href="/Lee-Hyun-Joo-_-Resume/my-space.html" aria-current="page">내 공간</a></nav>
+<div class="side-end"><a href="mailto:outlord@naver.com">outlord@naver.com</a><small>Engineering portfolio · 2026</small></div>
+</div>
+</aside>
+<script>
+(() => {
+  const sidebar = document.querySelector('.sidebar');
+  const button = sidebar.querySelector('.nav-toggle');
+  const mobile = window.matchMedia('(max-width: 820px)');
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    sidebar.classList.toggle('menu-open', open);
+  }
+  sidebar.classList.add('interactive-nav');
+  button.hidden = false;
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') === 'false'));
+  document.addEventListener('click', (event) => {
+    if (!sidebar.contains(event.target) || event.target.closest('a')) setOpen(false);
+  });
+  sidebar.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !sidebar.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobile.matches && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  mobile.addEventListener('change', () => setOpen(false));
+  window.addEventListener('pageshow', () => setOpen(false));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = Array.from(sidebar.querySelectorAll('.nav a[href*="#"]'), link => ({
+      link,
+      section: document.getElementById(link.hash.slice(1))
+    })).filter(item => item.section);
+    if (!sections.length) return;
+
+    let current;
+    function highlightSection() {
+      const offset = mobile.matches ? sidebar.offsetHeight + 30 : 42;
+      let active = sections[0];
+      for (const item of sections) {
+        if (item.section.getBoundingClientRect().top > offset) break;
+        active = item;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        active = sections[sections.length - 1];
+      }
+      if (active.link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      current = active.link;
+      current.setAttribute('aria-current', 'location');
+    }
+    highlightSection();
+    window.addEventListener('scroll', highlightSection, {passive: true});
+    window.addEventListener('resize', highlightSection);
+    window.addEventListener('pageshow', highlightSection);
+  });
+})();
+</script>
+
+  <main class="main board-page">
+    <header class="intro"><h1>내 공간</h1></header>
+<link rel="stylesheet" href="/Lee-Hyun-Joo-_-Resume/spending-board.css?v=synced-board-1">
+<div class="personal-board">
+  <section id="gate" aria-labelledby="gate-title">
+    <h2 id="gate-title">비밀번호 입력</h2>
+    <form id="unlock-form">
+      <label for="pin">게시판 비밀번호 4자리</label>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="off" aria-describedby="gate-status">
+      <button id="unlock" type="submit" disabled>들어가기</button>
+      <p id="gate-status" role="status"></p>
+    </form>
+    <noscript><p>게시판을 열려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  </section>
+  <div id="workspace"></div>
+  <template id="board-template">
+    <button id="lock" class="secondary" type="button">다시 잠그기</button>
+    <nav id="space-tabs" class="space-tabs" aria-label="내 공간 게시판">
+      <a href="#home">게시판</a><a href="#money">가계부</a><a href="#spending">소비분석</a><a href="#finance/invest">내 투자</a><a href="#finance/loans">대출</a><a href="#savings">1억 모으기</a>
+    </nav>
+    <p id="space-sync" class="ledger-storage" role="status"></p>
+    <div id="space-home">
+      <h2 id="space-board-title" tabindex="-1">게시판</h2>
+      <details id="post-editor"><summary>글쓰기</summary>
+        <form id="post-form"><label>제목<input name="title" maxlength="120" required></label><label>내용<textarea name="body" rows="4" maxlength="10000" required></textarea></label>
+        <button type="submit">글 저장</button></form>
+      </details>
+      <p id="post-feedback" role="status"></p><div id="post-list"></div>
+      <details class="legacy-sheet">
+        <summary>기존 Google 시트</summary>
+        <section id="connected" hidden>
+          <h2>연결된 시트</h2>
+          <a id="open-sheet" class="open-sheet" rel="noreferrer">내 시트 열기</a>
+          <button type="button" id="remove" class="remove">이 기기에서 연결 해제</button>
+        </section>
+        <section id="setup" hidden>
+          <h2>내 시트 연결</h2>
+          <p class="muted" id="hint">이 브라우저에 시트 주소만 저장해요. 기록은 Google 시트에 입력하세요.</p>
+          <form id="connect-form">
+            <label for="sheet-url">Google 시트 주소</label>
+            <input id="sheet-url" type="url" required aria-describedby="hint" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/…">
+            <button type="submit">이 기기에 연결</button>
+          </form>
+        </section>
+        <p id="status" role="status"></p>
+        <details id="instructions" open>
+          <summary>처음 사용하는 방법</summary>
+          <ol>
+            <li><a href="/Lee-Hyun-Joo-_-Resume/media/personal-template.xlsx" download="내공간.xlsx">빈 양식 다운로드 (.xlsx)</a></li>
+            <li>개인 Google 계정의 <a href="https://drive.google.com/drive/my-drive" rel="noreferrer">내 드라이브</a>에 양식을 업로드하고 Google 스프레드시트로 여세요. 공유되지 않은 폴더에 저장하세요.</li>
+            <li><strong>공유</strong>에서 일반 액세스가 <strong>제한됨</strong>이고 액세스 권한이 있는 사람이 본인뿐인지 확인하세요.</li>
+            <li>열어 둔 시트의 주소를 복사해 위에 붙여 넣으세요. 휴대폰에서도 같은 시트를 연결하면 같은 기록을 볼 수 있어요.</li>
+          </ol>
+        </details>
+      </details>
+    </div>
+    <div id="money-panel" class="ledger" hidden>
+  <a href="#home" class="ledger-back">← 내 공간</a> · <a href="#spending" class="ledger-back">소비분석 →</a>
+  <h2 tabindex="-1" id="money-title">가계부</h2>
+  <div class="ledger-history-head">
+    <h3>월별 정산</h3>
+    <label>조회 월 <input type="month" id="expense-month" required></label>
+  </div>
+  <div class="ledger-totals">
+    <div class="ledger-net"><span id="money-period">이달 내 부담액</span><strong id="money-total">—</strong></div>
+    <div><span>결제 총액</span><strong id="money-gross">—</strong></div>
+    <div><span>이달 결제 건에서 돌려받은 돈</span><strong id="money-received">—</strong></div>
+    <div><span>이달 결제 건에서 아직 받을 돈</span><strong id="money-pending">—</strong></div>
+    <div><span>입금일 기준 이달에 받은 돈</span><strong id="money-deposits">—</strong></div>
+    <div><span>오늘 결제액</span><strong id="money-today">—</strong></div>
+  </div>
+  <p class="ledger-storage">내 부담액은 결제 총액에서 실제로 돌려받은 돈을 뺀 금액이에요. 나중에 입금돼도 결제한 달의 부담액에 반영돼요.</p>
+  <details id="expense-pending" hidden>
+    <summary id="expense-pending-label">아직 받을 돈 · 전체 기간</summary>
+    <ul id="expense-pending-list" class="ledger-list"></ul>
+  </details>
+  <section aria-labelledby="entry-heading">
+    <h3 id="entry-heading">거래 기록</h3>
+    <form id="expense-form" autocomplete="off">
+      <fieldset id="expense-inputs" disabled>
+        <div class="ledger-fields">
+          <label>날짜<input name="date" type="date" required></label>
+          <label>거래 종류<select name="kind"><option value="expense">생활비 지출</option><option value="income">수입</option><option value="saving">저축 납입</option><option value="invest">투자 매수</option><option value="repay">대출 원금 상환</option><option value="interest">대출 이자</option><option value="borrow">대출 실행</option></select></label>
+          <label hidden>계좌·종목·대출명<input name="account" maxlength="160" list="expense-account-options"><datalist id="expense-account-options"></datalist></label>
+          <label>금액 (원)<input name="amount" type="text" inputmode="numeric" placeholder="예: 8,500" required></label>
+          <label>돌려받을 금액 (원, 선택)<input name="expected" type="text" inputmode="numeric" placeholder="가족 대납·회사 지원금 등"></label>
+          <label>분류<select name="category" required></select></label>
+          <label>비용 성격<select name="priority"><option value="review">확인 필요</option><option value="need">필수 비용</option><option value="flex">줄일 수 있는 비용</option></select></label>
+          <label>메모 <small>(선택)</small><input name="memo" type="text" maxlength="160" placeholder="예: 점심 식사"></label>
+        </div>
+        <button type="submit" id="expense-save">거래 저장</button>
+      </fieldset>
+    </form>
+    <p id="expense-message" role="status"></p>
+  </section>
+  <section aria-labelledby="history-heading">
+    <div class="ledger-history-head">
+      <h3 id="history-heading">거래 내역 <small id="expense-count"></small></h3>
+    </div>
+    <ul id="expense-list" class="ledger-list"></ul>
+    <p id="expense-empty" hidden>이 달에 기록한 거래이 없어요.</p>
+    <details id="expense-stats" hidden>
+      <summary>분류별 내 부담액</summary>
+      <ul class="ledger-list" id="category-totals"></ul>
+    </details>
+  </section>
+  <dialog id="settlement-dialog" aria-labelledby="settlement-title">
+    <form id="settlement-form" autocomplete="off" novalidate>
+      <h3 id="settlement-title">돌려받는 돈 정산</h3>
+      <p id="settlement-entry"></p>
+      <fieldset id="settlement-inputs">
+        <label>돌려받기로 한 총액 (원)<input name="expected" inputmode="numeric" placeholder="0"></label>
+        <h4>실제로 돌려받은 돈</h4>
+        <p class="ledger-storage">입금일과 금액을 입력해 주세요. 받은 돈이 예정액보다 많으면 받은 금액까지 예정액을 올려요.</p>
+        <div id="settlement-payments"></div>
+        <button id="settlement-add" type="button" class="secondary">+ 입금 한 건 추가</button>
+      </fieldset>
+      <p id="settlement-status" role="status"></p>
+      <div class="settlement-actions">
+        <button id="settlement-save" type="submit">정산 저장</button>
+        <button id="settlement-close" type="button" class="secondary">닫기</button>
+      </div>
+    </form>
+  </dialog>
+  <details class="ledger-backup">
+    <summary>기록 백업 · 복원</summary>
+    <p>기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 주세요. 결제와 정산 내역을 함께 백업해요. 복원하면 이 기기에 없는 지출만 추가돼요.</p>
+    <button id="expense-export" type="button" class="secondary" disabled>백업 파일 받기</button>
+    <label for="expense-import">백업 파일 불러오기</label>
+    <input type="file" id="expense-import" accept=".json,application/json" disabled>
+    <p id="backup-message" role="status"></p>
+  </details>
+  <p class="ledger-storage">저장한 거래는 다른 기기에서도 같은 계정으로 볼 수 있어요. 투자·저축·대출 원금은 생활비 합계에서 제외해요.</p>
+</div>
+
+    <section id="spending-panel" class="spend" aria-labelledby="spending-title" hidden>
+  <div class="spend-top"><a href="#home">← 내 공간</a><a href="#money">가계부 ↗</a><a id="spending-goal-link" href="#savings">1억 모으기 ↗</a></div>
+  <header><h2 id="spending-title" tabindex="-1">소비분석</h2><p id="spending-period"></p></header>
+  <p id="spending-status" role="status"></p>
+  <div id="spending-controls" class="spend-controls" hidden>
+    <label>연도<select id="spending-year"></select></label>
+    <label>기간<select id="spending-month"></select></label>
+    <label>자료<select id="spending-source"><option value="combined">누적 분석 + 이후 가계부</option><option value="ledger">일일 가계부만</option></select></label>
+  </div>
+  <div id="spending-empty" hidden></div>
+  <div id="spending-content" hidden>
+    <div class="spend-summary">
+      <div><span>순지출</span><strong id="spending-net"></strong></div>
+      <div><span>필수 비용</span><strong id="spending-need"></strong></div>
+      <div><span>줄일 수 있는 비용</span><strong id="spending-flex"></strong></div>
+      <div><span>확인 필요</span><strong id="spending-review"></strong></div>
+    </div>
+    <section class="spend-card recurring-spending" aria-labelledby="spending-recurring-title">
+      <h3 id="spending-recurring-title">매달 나가는 돈</h3>
+      <div id="spending-recurring"></div>
+    </section>
+    <section class="spend-card spend-coach" aria-labelledby="spending-coach-heading">
+      <h3 id="spending-coach-heading">가장 먼저 고칠 소비 습관</h3>
+      <strong id="spending-coach-title"></strong><p id="spending-coach-evidence"></p><p class="spend-hint" id="spending-coach-action"></p>
+    </section>
+    <div class="spend-card">
+      <div class="spend-heading"><h3>월별 순지출</h3><span>월을 선택하면 아래 분석에 반영돼요</span></div>
+      <div id="spending-trend" class="spend-trend"></div>
+    </div>
+    <div class="spend-columns">
+      <div class="spend-card"><h3>지출 순위</h3><div id="spending-rank-ring" class="spend-ring" aria-hidden="true"></div><ol id="spending-ranking"></ol><details id="spending-more"><summary>나머지 순위</summary><ol id="spending-ranking-rest" start="7"></ol></details></div>
+      <div class="spend-card"><h3>비용 성격별 비중</h3><div id="spending-share" class="spend-ring" aria-hidden="true"></div><ul id="spending-legend"></ul><p class="spend-hint">필수는 생활 유지·계약에 드는 비용, 줄일 수 있는 비용은 빈도나 금액을 조정할 여지가 있는 지출이에요.</p></div>
+    </div>
+    <div class="spend-card"><h3>온라인쇼핑에서 쿠팡이 차지하는 비중</h3>
+      <div class="shop-breakdown"><div class="spend-ring" id="spending-shop-ring" aria-hidden="true"></div><div><p id="spending-shop-text"></p><ul id="spending-shop-legend"></ul></div></div>
+    </div>
+    <div class="spend-card"><h3>반복 소비 습관</h3><div id="spending-habits" class="spend-habits"></div></div>
+    <details class="spend-card" id="spending-edit"><summary>필수·줄일 수 있는 비용 분류 조정</summary>
+      <p class="spend-hint">사용 목적을 아는 항목은 직접 바꿀 수 있어요. 같은 항목의 모든 달에 적용하고 내 공간에 저장해요.</p>
+      <label>표시할 항목<select id="spending-bucket"><option value="review">확인 필요</option><option value="need">필수 비용</option><option value="flex">줄일 수 있는 비용</option><option value="all">전체</option></select></label>
+      <div id="spending-items"></div>
+    </details>
+    <p class="spend-hint" id="spending-method"></p>
+  </div>
+  <details id="spending-import-panel" class="spend-card" hidden>
+    <summary id="spending-import-title">소비 요약 불러오기</summary>
+    <p class="spend-hint" id="spending-file-note">소비 요약 파일(JSON)을 한 번 선택하면 내 공간에 암호화해 저장해요. 다음 방문부터는 비밀번호를 입력하면 바로 볼 수 있어요.</p>
+    <label class="spending-file-button">소비 요약 파일 선택
+      <input type="file" id="spending-import" accept=".json,application/json" aria-describedby="spending-file-note" disabled>
+    </label>
+  </details>
+  <p id="spending-start-ledger" hidden><a href="#money">가계부에 지출 기록하기 →</a></p>
+</section>
+
+    <section id="finance-panel" class="spend finance" aria-labelledby="finance-title" hidden>
+  <div class="spend-top"><a href="#home">← 내 공간</a></div>
+  <header>
+    <h2 id="finance-title" tabindex="-1">투자·대출 분석</h2>
+    <p id="finance-date"></p>
+  </header>
+  <div class="finance-tabs" role="tablist" aria-label="분석 선택">
+    <a id="finance-invest-tab" role="tab" href="#finance/invest" aria-controls="finance-invest-view" aria-selected="true">투자</a>
+    <a id="finance-loans-tab" role="tab" href="#finance/loans" aria-controls="finance-loans-view" aria-selected="false" tabindex="-1">대출</a>
+  </div>
+  <label class="spend-upload">투자·대출 요약 불러오기
+    <input id="finance-import" type="file" accept=".json,application/json" aria-describedby="finance-help" disabled>
+  </label>
+  <p id="finance-help" class="spend-hint">개인용 투자·대출 요약 파일(JSON)을 선택하세요. 내 공간에 암호화해 저장하며, 새 파일을 선택하면 분석 기준일이 바뀌어요.</p>
+  <p id="finance-status" role="status"></p>
+  <div id="finance-content" hidden>
+    <section id="finance-invest-view" role="tabpanel" aria-labelledby="finance-invest-tab" tabindex="0">
+      <h3 class="finance-heading" id="investment-heading">투자 상황</h3>
+      <div class="spend-summary">
+        <div><span>평가액</span><strong id="finance-value"></strong></div>
+        <div><span>투자원금</span><strong id="finance-cost"></strong></div>
+        <div><span>평가손익</span><strong id="finance-gain"></strong></div>
+        <div><span>원금 대비 수익률</span><strong id="finance-return"></strong></div>
+      </div>
+      <details class="spend-card" id="finance-invest-activity" hidden><summary>가계부에 기록한 투자 매수 내역</summary><ul></ul></details>
+      <div class="spend-card finance-recovery">
+        <div class="recovery-heading">
+          <h4>종목별 손익분기 D-day</h4>
+          <label>가정 연간 상승률
+            <select id="finance-growth">
+              <option value="-5">−5%</option><option value="0">0%</option>
+              <option value="5">+5%</option><option value="10" selected>+10%</option>
+              <option value="20">+20%</option>
+            </select>
+          </label>
+        </div>
+        <p class="spend-hint" id="finance-recovery-note"></p>
+        <div class="finance-scroll">
+          <table aria-label="종목별 손익분기 시나리오" aria-describedby="finance-recovery-note"><thead><tr><th scope="col">종목</th><th scope="col">본전까지 상승률</th><th scope="col">가정상 D-day</th></tr></thead><tbody id="finance-recovery-rows"></tbody></table>
+        </div>
+        <p id="finance-recovery-empty" hidden>요약 파일에 보유 종목이 없어요.</p>
+        <p class="spend-hint">수량을 고정하고 원화 평가액이 매년 같은 비율로 복리 성장한다고 가정해요. 거래 비용·배당·추가 매매는 제외했어요. 실제로는 원금을 회복하지 못할 수도 있어요.</p>
+      </div>
+      <div class="spend-card">
+        <h4>어느 종목에 집중돼 있나?</h4>
+        <div class="shop-breakdown"><div id="finance-invest-ring" class="spend-ring" aria-hidden="true"></div><ul id="finance-invest-legend"></ul></div>
+        <p id="finance-concentration"></p><p id="finance-loss"></p>
+      </div>
+      <details class="spend-card">
+        <summary>종목별 원금·평가손익 <small id="finance-invest-count"></small></summary>
+        <div class="finance-scroll" tabindex="0" aria-label="종목별 투자 내역">
+          <table><thead><tr><th scope="col">종목</th><th scope="col">투자원금</th><th scope="col">평가액</th><th scope="col">평가손익</th><th scope="col">수익률</th></tr></thead><tbody id="finance-holdings"></tbody></table>
+        </div>
+      </details>
+    </section>
+    <section id="finance-loans-view" role="tabpanel" aria-labelledby="finance-loans-tab" tabindex="0" hidden>
+      <h3 class="finance-heading" id="loan-heading">대출 상황</h3>
+      <div class="spend-summary">
+        <div><span>대출 잔액</span><strong id="finance-debt"></strong></div>
+        <div><span>잔액 가중 평균금리</span><strong id="finance-rate"></strong></div>
+        <div><span>연간 추정 이자</span><strong id="finance-interest"></strong></div>
+        <div><span>월평균 추정 이자</span><strong id="finance-monthly"></strong></div>
+      </div>
+      <details class="spend-card" id="finance-loan-activity" hidden><summary>가계부에 기록한 대출 내역</summary><ul></ul></details>
+      <p class="spend-hint">기준일 잔액 × 연금리로 추정했어요. 실제 납부액은 중도상환, 금리 변동, 학자금 이자 면제·유예 등에 따라 달라져요.</p>
+      <div class="spend-card">
+        <h4>대출 종류별 잔액</h4>
+        <div class="shop-breakdown"><div id="finance-debt-ring" class="spend-ring" aria-hidden="true"></div><ul id="finance-debt-legend"></ul></div>
+        <p id="finance-high-rate"></p>
+      </div>
+      <div class="spend-card"><h4>가까운 만기</h4><p id="finance-next"></p><ul id="finance-upcoming"></ul></div>
+      <details class="spend-card">
+        <summary>대출별 잔액·금리·만기 <small id="finance-loan-count"></small></summary>
+        <div class="finance-scroll" tabindex="0" aria-label="대출별 상세 내역">
+          <table><thead><tr><th scope="col">대출</th><th scope="col">잔액</th><th scope="col">연금리</th><th scope="col">만기</th></tr></thead><tbody id="finance-loans"></tbody></table>
+        </div>
+      </details>
+    </section>
+  </div>
+</section>
+
+    <section id="savings-panel" class="spend savings" aria-labelledby="savings-title" hidden>
+  <div class="spend-top"><a href="#home">← 내 공간</a><a href="#spending">소비분석 ↗</a></div>
+  <header><h2 id="savings-title" tabindex="-1">1억 모으기</h2>
+    <p>대출 잔액·상환액과 이자 수익을 제외하고, 매달 같은 금액을 모으는 계획이에요.</p>
+  </header>
+  <form id="savings-form" autocomplete="off">
+    <fieldset id="savings-fields" disabled>
+      <legend>내 계획</legend>
+      <div class="goal-input-grid">
+        <label>기준일에 모은 금액 (원)<input name="capital" inputmode="numeric" required placeholder="목표에 포함할 자산 합계"></label>
+        <label>월 실수령 소득 (원)<input name="income" inputmode="numeric" required placeholder="매달 쓸 수 있는 소득"></label>
+        <label>현재 월평균 지출 (원)<input name="spending" inputmode="numeric" required placeholder="저축·투자 납입, 대출 상환 제외"></label>
+        <label>목표 기간 (개월)<input name="months" type="number" min="1" max="1200" step="1" value="60" required></label>
+      </div>
+      <div class="goal-actions">
+        <button type="submit">계획 저장</button>
+        <label class="spending-file-button">내 자료 불러오기<input name="file" type="file" accept=".json,application/json"></label>
+      </div>
+      <p class="spend-hint">소비·자산 내역이 담긴 계획 파일을 연결해요. 이미 저장한 계획이 있으면 내역만 갱신해요.</p>
+      <p id="savings-reference" class="spend-hint"></p>
+    </fieldset>
+  </form>
+  <p id="savings-status" role="status"></p>
+  <p id="savings-prompt">현재 모은 금액, 월 소득, 월평균 지출을 입력하거나 개인 계획 파일을 선택해 주세요.</p>
+  <div id="savings-results" hidden>
+    <div class="goal-progress">
+      <label for="savings-progress">1억까지 남은 금액 <strong id="savings-remaining"></strong></label>
+      <progress id="savings-progress" max="100000000" value="0"></progress>
+    </div>
+    <section class="spend-card">
+      <h3 id="savings-heading">목표 기간에 맞춘 예산</h3>
+      <dl class="goal-metrics">
+        <div><dt>매달 필요한 저축</dt><dd id="savings-required"></dd></div>
+        <div><dt>월 지출 한도</dt><dd id="savings-limit"></dd></div>
+        <div><dt>현재보다 줄일 월 지출</dt><dd id="savings-cut"></dd></div>
+      </dl>
+      <p id="savings-actual" class="spend-hint"></p>
+      <p id="savings-verdict"></p>
+    </section>
+    <section class="spend-card">
+      <h3>한 달에 얼마를 쓰면 언제 모일까?</h3>
+      <label class="goal-budget">비교할 월 지출 (원)<input id="savings-budget" form="savings-form" name="budget" inputmode="numeric" value="1,500,000" required></label>
+      <table><thead><tr><th>월 지출</th><th>월 저축 가능액</th><th>1억까지</th></tr></thead><tbody id="savings-scenarios"></tbody></table>
+      <p class="spend-hint">월 소득에서 지출을 뺀 금액을 매달 전액 저축한다고 가정해요. 마지막 달은 남은 금액만 채우면 돼요.</p>
+    </section>
+  </div>
+  <section class="spend-card" aria-labelledby="savings-assets-title">
+    <div class="spend-heading"><h3 id="savings-assets-title">현재 투자·저축 현황</h3><a href="#finance/invest">보유 종목 ↗</a></div>
+    <p id="savings-asset-source" class="spend-hint"></p>
+    <table id="savings-asset-table" hidden><thead><tr><th>구분</th><th>금액</th></tr></thead><tbody id="savings-asset-rows"></tbody></table>
+    <p id="savings-asset-total"></p>
+    <details id="savings-deposits" hidden><summary>월별 저축 납입 내역</summary>
+      <table><thead><tr><th>월</th><th>적금</th><th>청약</th><th>합계</th></tr></thead><tbody id="savings-deposit-rows"></tbody></table>
+      <p class="spend-hint">각 저축계좌에 실제로 입금된 금액이에요. 주식의 월 정기 투자액은 자료에서 확인되지 않아요.</p>
+    </details>
+  </section>
+  <section id="savings-categories" class="spend-card">
+    <div class="spend-heading"><h3>어떤 지출에서 줄일까?</h3>
+      <label>항목별 감축률<select id="savings-rate"><option value="10">10%</option><option value="25" selected>25%</option><option value="50">50%</option></select></label>
+    </div>
+    <p id="savings-category-source" class="spend-hint"></p>
+    <table id="savings-category-table" hidden><thead><tr><th>항목</th><th>기간 순지출</th><th>월평균</th><th>월 절감액</th></tr></thead><tbody id="savings-category-rows"></tbody></table>
+    <p id="savings-category-note"></p>
+  </section>
+</section>
+
+  </template>
+</div>
+<script type="module" src="/Lee-Hyun-Joo-_-Resume/my-space.js?v=synced-board-1"></script>
+
+</main>
+</div>
+</body>
+</html>
