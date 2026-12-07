@@ -1,0 +1,53 @@
+<section id="savings-panel" class="spend savings" aria-labelledby="savings-title" hidden>
+  <div class="spend-top"><a href="#home">← 내 공간</a><a href="#spending">소비분석 ↗</a></div>
+  <header><h2 id="savings-title" tabindex="-1">1억 모으기</h2>
+    <p>대출 잔액·상환액과 이자 수익을 제외하고, 매달 같은 금액을 모으는 계획이에요.</p>
+  </header>
+  <form id="savings-form" autocomplete="off">
+    <fieldset id="savings-fields" disabled>
+      <legend>내 계획</legend>
+      <div class="goal-input-grid">
+        <label>현재 모은 금액 (원)<input name="capital" inputmode="numeric" required placeholder="목표에 포함할 자산 합계"></label>
+        <label>월 실수령 소득 (원)<input name="income" inputmode="numeric" required placeholder="매달 쓸 수 있는 소득"></label>
+        <label>현재 월평균 지출 (원)<input name="spending" inputmode="numeric" required placeholder="저축·투자 납입, 대출 상환 제외"></label>
+        <label>목표 기간 (개월)<input name="months" type="number" min="1" max="1200" step="1" value="60" required></label>
+      </div>
+      <div class="goal-actions">
+        <button type="submit">계획 저장</button>
+        <label class="spending-file-button">개인 계획 불러오기<input name="file" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="savings-reference" class="spend-hint"></p>
+    </fieldset>
+  </form>
+  <p id="savings-status" role="status"></p>
+  <p id="savings-prompt">현재 모은 금액, 월 소득, 월평균 지출을 입력하거나 개인 계획 파일을 선택해 주세요.</p>
+  <div id="savings-results" hidden>
+    <div class="goal-progress">
+      <label for="savings-progress">1억까지 남은 금액 <strong id="savings-remaining"></strong></label>
+      <progress id="savings-progress" max="100000000" value="0"></progress>
+    </div>
+    <section class="spend-card">
+      <h3 id="savings-heading">목표 기간에 맞춘 예산</h3>
+      <dl class="goal-metrics">
+        <div><dt>매달 필요한 저축</dt><dd id="savings-required"></dd></div>
+        <div><dt>월 지출 한도</dt><dd id="savings-limit"></dd></div>
+        <div><dt>현재보다 줄일 월 지출</dt><dd id="savings-cut"></dd></div>
+      </dl>
+      <p id="savings-verdict"></p>
+    </section>
+    <section class="spend-card">
+      <h3>한 달에 얼마를 쓰면 언제 모일까?</h3>
+      <label class="goal-budget">비교할 월 지출 (원)<input id="savings-budget" form="savings-form" name="budget" inputmode="numeric" value="1,500,000" required></label>
+      <table><thead><tr><th>월 지출</th><th>월 저축 가능액</th><th>1억까지</th></tr></thead><tbody id="savings-scenarios"></tbody></table>
+      <p class="spend-hint">월 소득에서 지출을 뺀 금액을 매달 전액 저축한다고 가정해요. 마지막 달은 남은 금액만 채우면 돼요.</p>
+    </section>
+    <section id="savings-categories" class="spend-card" hidden>
+      <div class="spend-heading"><h3>어떤 지출에서 줄일까?</h3>
+        <label>항목별 감축률<select id="savings-rate"><option value="10">10%</option><option value="25" selected>25%</option><option value="50">50%</option></select></label>
+      </div>
+      <p class="spend-hint">가져온 소비 요약에서 조정 가능으로 분류된 항목 중 월평균 지출이 큰 순서예요.</p>
+      <table><thead><tr><th>항목</th><th>기존 월평균</th><th>월 절감액</th></tr></thead><tbody id="savings-category-rows"></tbody></table>
+      <p id="savings-category-note"></p>
+    </section>
+  </div>
+</section>

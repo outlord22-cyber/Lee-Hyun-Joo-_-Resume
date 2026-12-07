@@ -1,4 +1,5 @@
 import { mountFinance, selectFinanceTab } from "./finance-board.js?v=2";
+import { mountSavings } from "./savings-board.js?v=1";
 import { mountLedger } from "./my-space-ledger.js?v=2";
 
 import { mountSpending } from "./spending-board.js?v=4";
@@ -60,7 +61,7 @@ import { mountSpending } from "./spending-board.js?v=4";
     let activeSection;
     signal.addEventListener("abort", () => activeAnalysis?.abort(), {once:true});
     function showSection() {
-      const panels = {spending:"소비분석", money:"가계부", finance:"투자·대출 분석"};
+      const panels = {spending:"소비분석", money:"가계부", finance:"투자·대출 분석", savings:"1억 모으기"};
       const route = location.hash.slice(1);
       const inFinance = ["finance", "finance/invest", "finance/loans"].includes(route);
       const section = inFinance ? "finance" : route;
@@ -79,12 +80,12 @@ import { mountSpending } from "./spending-board.js?v=4";
       }
       activeAnalysis?.abort();
       activeSection = section;
-      if (section === "spending" || section === "finance") {
+      const analysisBoards = {spending:mountSpending, finance:mountFinance, savings:mountSavings};
+      if (Object.hasOwn(analysisBoards, section)) {
         activeAnalysis = new AbortController();
-        const mount = section === "spending" ? mountSpending : mountFinance;
-        mount(id(section+"-panel"), key, activeAnalysis.signal);
-        if (section === "spending") {
-          id("spending-title").focus({preventScroll:true});
+        analysisBoards[section](id(section+"-panel"), key, activeAnalysis.signal);
+        if (!inFinance) {
+          id(section+"-title").focus({preventScroll:true});
           window.scrollTo(0,0);
         } else {
           id("finance-title").focus();

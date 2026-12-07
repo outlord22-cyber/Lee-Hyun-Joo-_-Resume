@@ -28,6 +28,7 @@ private_entry: true
         <span><strong>투자·대출 분석</strong><small>보유 종목의 손익과 비중 · 대출 금리와 만기</small></span>
         <span aria-hidden="true">→</span>
       </a>
+      <a class="money-board-link" href="#savings"><span><strong>1억 모으기</strong><small>월 저축 목표 · 지출 한도 · 예상 기간</small></span><span aria-hidden="true">→</span></a>
       <details class="legacy-sheet">
         <summary>기존 Google 시트</summary>
         <section id="connected" hidden>
@@ -59,6 +60,7 @@ private_entry: true
     {% include money-board.html %}
     {% include spending-board.html %}
     {% include finance-board.html %}
+    {% include savings-board.html %}
   </template>
 </div>
 <script type="module" src="{{ '/my-space.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>

@@ -93,3 +93,37 @@
 }
 .spending-file-button:focus-within { outline: 2px solid #925936; outline-offset: 3px; }
 #spending-import-panel > summary { padding: 4px 0; }
+
+.personal-board:has(#savings-panel:not([hidden])) { max-width: 54rem; }
+.savings fieldset { margin: 18px 0 0; padding: 14px; border: 1px solid #cfdbd3; border-radius: 10px; min-width: 0; }
+.savings legend { padding: 0 5px; font-weight: 700; }
+.goal-input-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.savings input:not([type=file]) { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.goal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.savings .goal-actions button { margin: 0; }
+.savings .goal-actions label { border: 1px solid #789084; color: #245748; background: #fff; }
+.savings .spend-hint { margin: 9px 0 0; }
+.savings .spend-hint:empty,.savings [role=status]:empty { display: none; }
+.goal-progress { padding: 12px 0 0; }
+.goal-progress label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.goal-progress strong { font-size: 20px; }
+.goal-progress progress { display: block; width: 100%; height: 10px; margin-top: 6px; accent-color: #245748; }
+.goal-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+.goal-metrics div { padding: 12px; background: #eff5f1; border-radius: 7px; }
+.goal-metrics div:first-child { color: white; background: #245748; }
+.goal-metrics dt { font-size: 13px; }
+.goal-metrics dd { margin: 4px 0 0; font-size: clamp(17px,2vw,23px); letter-spacing: -.04em; font-weight: 700; overflow-wrap: anywhere; }
+.savings .goal-budget { display: block; max-width: 16rem; margin: 12px 0; }
+.savings table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.savings th,.savings td { text-align: right; padding: 8px 5px; border-bottom: 1px solid #d7e1db; }
+.savings th:first-child { text-align: left; }
+.savings tbody th { font-weight: 600; }
+.savings tbody th small { display: block; color: #53675f; font-weight: 400; }
+.savings tr.goal-custom { background: #eff5f1; }
+@media(max-width:540px) {
+  .goal-input-grid { grid-template-columns: 1fr; gap: 9px; }
+  .goal-metrics { grid-template-columns: 1fr; }
+  .goal-metrics div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+  .goal-metrics dd { margin: 0; }
+  .savings th,.savings td { padding: 7px 3px; }
+}
