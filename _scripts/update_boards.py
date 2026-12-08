@@ -19,6 +19,7 @@ LAM = "https://opportunities.lamresearch.com/search/?q=&locationsearch=Korea"
 KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
 NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
 TECH = "https://www.techinsights.com/resources/blogs"
+PR_NEWSWIRE = "https://www.prnewswire.com/news-releases/business-technology-latest-news/semiconductors-list/"
 IEDM = "https://www.imec-int.com/en/events/iedm"
 IDEC = "https://www.idec.or.kr/edu/apply/"
 IDEC_NAME = "IDEC 반도체설계교육센터"
@@ -43,6 +44,10 @@ SKIP_JOB = re.compile(r"technician|field service|software|sales|intern(?:ship)?\
 TRAINING = re.compile(r"반도체|장비|공정|오픈팹|패키징|나노|Etch|CVD|CMP|리소그래피", re.I)
 SKIP_TRAINING = re.compile(r"\[마감\]|모집\s*종료|취업준비생\s*전용|미취업자\s*(?:전용|대상)|선발\s*결과")
 TECH_TOPIC = re.compile(r"semiconductor|advanced packaging|manufacturing|lithograph|teardown|\b(?:wafer|DRAM|NAND|HBM|fab|chiplet|CMOS)\b", re.I)
+PR_PROCESS = re.compile(
+    r"\b(?:wafers?|foundr(?:y|ies)|fabs?|chiplets?|lithograph\w*|metrology|etching|deposition|"
+    r"advanced packaging|hybrid bonding|semiconductor (?:process\w*|manufactur\w*|equipment)|"
+    r"quantum (?:processors?|chips?|foundry)|DRAM|NAND|HBM\w*|EUV)\b", re.I)
 
 # Labels are shown only if the corresponding expression occurs in the source.
 JD_TOPICS = [
@@ -331,6 +336,27 @@ def tech_notices():
         yield datetime.fromisoformat(stamp).date(), title, same_site(TECH, a.get("href")), teaser
 
 
+def pr_newswire_notices():
+    doc = fetch(PR_NEWSWIRE + "?page=1&pagesize=100")
+    eastern_today = datetime.now(ZoneInfo("America/New_York")).date()
+    for card in rows(doc, '//div[contains(@class,"newsCards") and starts-with(@lang,"en")]//a[.//h3/small]'):
+        heading = card.xpath(".//h3")[0]
+        stamp = text(heading, "small")
+        title = clean(" ".join(heading.xpath(".//text()[not(ancestor::small)]")))
+        teaser = text(card, ".//p")
+        if not PR_PROCESS.search(title + " " + teaser):
+            continue
+        if re.search(r"market (?:size|forecast|report|research)|news commentary|financial results|"
+                     r"equipment billings", title + " " + teaser, re.I):
+            continue
+        # PR Newswire shows only the Eastern time for releases published today.
+        if re.fullmatch(r"\d{1,2}:\d{2} ET", stamp):
+            date = eastern_today
+        else:
+            date = datetime.strptime(stamp, "%b %d, %Y, %H:%M ET").date()
+        yield date, title, same_site(PR_NEWSWIRE, card.get("href")), teaser
+
+
 def iedm_highlights(talks):
     highlights = []
     for pattern, topic in [
@@ -467,6 +493,7 @@ def main():
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "list/", today)),
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "lst2/?type=lst2", today)),
         ("tech", "TechInsights", tech_notices),
+        ("tech", "PR Newswire", pr_newswire_notices),
     ]
     data = json.loads(DATA.read_text())
     errors = []

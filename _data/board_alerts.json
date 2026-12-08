@@ -352,6 +352,13 @@
   "tech": [
     {
       "date": "2026-12-07",
+      "title": "Anderon·Rigetti, 초전도 양자 프로세서 제조 계약 체결",
+      "url": "https://www.prnewswire.com/news-releases/anderon-and-rigetti-computing-sign-manufacturing-agreement-to-accelerate-commercial-production-of-quantum-processors-302958246.html",
+      "summary": "Rigetti는 Anderon의 초전도 양자 공정 설계 키트(PDK)를 사용해 첫 설계를 테이프아웃했다. 이번 계약으로 Rigetti는 칩렛 기반 양자 프로세서 제조에 Anderon의 300 mm 웨이퍼 라인을 활용할 수 있다.",
+      "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-07",
       "source": "imec",
       "iedm_year": "2026",
       "url": "https://www.imec-int.com/en/events/iedm",
