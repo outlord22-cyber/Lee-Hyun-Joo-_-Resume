@@ -1,6 +1,13 @@
 {
   "jobs": [
     {
+      "date": "2026-12-07",
+      "title": "Advanced Packaging Process Support Engineer",
+      "url": "https://jobs.appliedmaterials.com/job/hwaseong-si/advanced-packaging-process-support-engineer/95/104292866496",
+      "summary": "Applied Materials의 Hwaseong-si, Gyeonggi-do 근무 공고입니다. 공고에서 다루는 업무·기술은 수율입니다.",
+      "source": "Applied Materials"
+    },
+    {
       "date": "2026-12-05",
       "title": "Micron 대만 ADT 박막 공정개발 엔지니어",
       "summary": "대만 타이중에서 첨단 박막 공정 개발·최적화 및 신규 기술 양산 적용을 담당할 엔지니어 모집. 관련 학사 이상 또는 동등 경험과 박막 공정 경험을 요구하며 마감일은 미표기.",
@@ -146,6 +153,13 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50467420",
       "summary": "한국나노분석랩 · 경기 용인시 · 신입·경력 · 대졸 이상 · 2026.12.13 마감",
       "source": "잡코리아"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "PDC(XVision) Process Support Engineer",
+      "url": "https://jobs.appliedmaterials.com/job/cheongju-si/pdc-xvision-process-support-engineer/95/104027056688",
+      "summary": "Applied Materials의 Cheongju-si, North Chungcheong 근무 공고입니다. 공고에서 다루는 업무·기술은 데이터 분석, 계측, 수율입니다.",
+      "source": "Applied Materials"
     },
     {
       "date": "2026-11-30",
@@ -380,6 +394,13 @@
       "url": "https://www.taiyo-hd.co.jp/en/news/news20261204000001/main/0/link/en20261204_01.pdf"
     },
     {
+      "date": "2026-12-04",
+      "title": "Using Next-generation Semiconductor-packaging Material \"FPIM Series,\" Taiyo Holdings Successfully Forms RDLs with 500-nm CD on 12-inch Wafer for First Time",
+      "url": "https://www.prnewswire.com/news-releases/using-next-generation-semiconductor-packaging-material-fpim-series-taiyo-holdings-successfully-forms-rdls-with-500-nm-cd-on-12-inch-wafer-for-first-time-302957707.html",
+      "summary": "Taiyo Holdings Co., Ltd. (Securities code: 4626; hereinafter \"Taiyo Holdings\"), headquartered in Toshima-ku, Tokyo, presented a paper on Friday,...",
+      "source": "PR Newswire"
+    },
+    {
       "date": "2026-12-03",
       "title": "후지필름, 감광성 폴리이미드 필름 샘플 생산 개시",
       "summary": "후지필름은 첨단 패키징용 감광성 폴리이미드 필름의 샘플 생산을 시작했다. 회사 발표에 따르면 10 µm 두께에서 직경 7 µm 비아 형성이 가능하고 1/1 µm line/space 배선에서 절연 신뢰성을 확인했다.",
@@ -410,11 +431,39 @@
       "url": "https://www.nature.com/articles/s41586-026-11355-0"
     },
     {
+      "date": "2026-12-02",
+      "title": "Micross Launches U.S.-Based 300mm Wafer Bumping Capability",
+      "url": "https://www.prnewswire.com/news-releases/micross-launches-us-based-300mm-wafer-bumping-capability-302955885.html",
+      "summary": "Micross Components, a global provider of Hi-Rel microelectronic products and services for aerospace, defense, space, medical, and industrial...",
+      "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "PCB Technologies Secures EUR 7.3 Million in New Orders from Leading European Semiconductor Equipment Customer",
+      "url": "https://www.prnewswire.com/news-releases/pcb-technologies-secures-eur-7-3-million-in-new-orders-from-leading-european-semiconductor-equipment-customer-302955273.html",
+      "summary": "반도체 제조 — PCB Technologies (TASE: PCBT), a global leader in advanced electronic and PCB manufacturing solutions, is pleased to announce that during…",
+      "source": "PR Newswire"
+    },
+    {
       "date": "2026-12-01",
       "title": "Smart Rings: The Fastest-Growing Screenless Wearable Category",
       "url": "https://www.techinsights.com/blog/smart-ring-sensor-technology-2026",
       "summary": "제품 분해 분석 — Four TechInsights teardowns completed between 2025 and 2026 provide a closer look at the components behind leading designs.",
       "source": "TechInsights"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "QuickLogic Expands FPGA Chiplet Program to ~$2.65 Million",
+      "url": "https://www.prnewswire.com/news-releases/quicklogic-expands-fpga-chiplet-program-to-2-65-million-302953624.html",
+      "summary": "칩렛 — QuickLogic Corporation (NASDAQ: QUIK) today announced that it has secured a follow-on order for the second phase of an advanced…",
+      "source": "PR Newswire"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "ITRI Wins Three R&D 100 Awards for Innovation in Emissions Reduction, Wireless Sensing, and Semiconductor Processing",
+      "url": "https://www.prnewswire.com/news-releases/itri-wins-three-rd-100-awards-for-innovation-in-emissions-reduction-wireless-sensing-and-semiconductor-processing-302950223.html",
+      "summary": "탄소 배출 — The Industrial Technology Research Institute (ITRI) received three 2026 R&D 100 Awards in Scottsdale, Arizona, on November 19.",
+      "source": "PR Newswire"
     },
     {
       "date": "2026-11-24",
@@ -429,6 +478,13 @@
       "url": "https://www.techinsights.com/blog/screenless-smart-glasses-teardown-analysis",
       "summary": "제품 분해 분석 · 반도체 제조 — We teardown six devices to explore how current manufacturers are integrating camera and audio functions into everyday eyewear.",
       "source": "TechInsights"
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Large XY Stage with 360x360mm Aperture Brings Nanometer Precision to Semiconductor Metrology and Wafer Inspection",
+      "url": "https://www.prnewswire.com/news-releases/large-xy-stage-with-360x360mm-aperture-brings-nanometer-precision-to-semiconductor-metrology-and-wafer-inspection-302947151.html",
+      "summary": "Smaller features, tighter tolerances and higher throughput are raising the bar for the motion systems inside wafer inspection and metrology…",
+      "source": "PR Newswire"
     }
   ]
 }
