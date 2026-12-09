@@ -8,6 +8,13 @@
       "source": "잡코리아"
     },
     {
+      "date": "2026-12-08",
+      "title": "[공정팀] 공정엔지니어 채용공고",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50504059",
+      "summary": "㈜펀솔루션테크놀러지 · 경기 오산시 · 신입·경력 · 학력무관 · 2026.12.22 마감",
+      "source": "잡코리아"
+    },
+    {
       "date": "2026-12-07",
       "title": "Advanced Packaging Process Support Engineer",
       "url": "https://jobs.appliedmaterials.com/job/hwaseong-si/advanced-packaging-process-support-engineer/95/104292866496",
@@ -379,6 +386,55 @@
       "source": "Semiconductor Engineering"
     },
     {
+      "date": "2026-12-08",
+      "title": "Global Semiconductor Equipment Sales Projected to Reach a Record of $279 Billion in 2028, SEMI Reports",
+      "url": "https://www.prnewswire.com/news-releases/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-in-2028-semi-reports-302959902.html",
+      "summary": "반도체 제조 — Global sales of total semiconductor manufacturing equipment by original equipment manufacturers (OEMs) are forecast to reach a record high of…",
+      "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Extending Advanced Inspection and Metrology Into Front-End Process Control",
+      "url": "https://semiengineering.com/extending-advanced-inspection-and-metrology-into-front-end-process-control/",
+      "summary": "반도체 제조 — Connecting information from the wafer surface, edge, and backside to support better manufacturing decisions.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Keeping Pace With Advanced Packaging: The Case For Adaptable X-Ray Metrology",
+      "url": "https://semiengineering.com/keeping-pace-with-advanced-packaging-the-case-for-adaptable-x-ray-metrology/",
+      "summary": "첨단 패키징 — The post Keeping Pace With Advanced Packaging: The Case For Adaptable X-Ray Metrology appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Photonics Qualification Faces High-Volume Test",
+      "url": "https://semiengineering.com/photonics-qualification-faces-high-volume-test/",
+      "summary": "반도체 제조 — The post Photonics Qualification Faces High-Volume Test appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Re-Architecting Analytics Around Workflows, Semiconductor-Specific Compute Engine",
+      "url": "https://semiengineering.com/re-architecting-analytics-around-workflows-semiconductor-specific-compute-engine/",
+      "summary": "The post Re-Architecting Analytics Around Workflows, Semiconductor-Specific Compute Engine appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Beyond The Silicon Age: Part 1",
+      "url": "https://semiengineering.com/beyond-the-silicon-age-part-1/",
+      "summary": "반도체 제조 — How advanced manufacturing technologies are challenging traditional semiconductor production.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Agentic AI Accelerates Test And Data Analytics",
+      "url": "https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics/",
+      "summary": "Natural language processing captures engineering intent, AI does the work, engineers own the decisions The post Agentic AI Accelerates Test…",
+      "source": "Semiconductor Engineering"
+    },
+    {
       "date": "2026-12-07",
       "title": "Anderon·Rigetti, 초전도 양자 프로세서 제조 계약 체결",
       "url": "https://www.prnewswire.com/news-releases/anderon-and-rigetti-computing-sign-manufacturing-agreement-to-accelerate-commercial-production-of-quantum-processors-302958246.html",
@@ -394,6 +450,20 @@
       "summary": "December 12 - 16, 2026 | San Francisco · 저전력 HBM의 주변회로 분리·적층 (11-3), 3D NAND의 영역 선택 증착과 에어갭 통합 (11-5), Ru DME의 High-NA 단일 패터닝 (21-1)",
       "program_hash": "4ae2356c40376607b1e845641bac34ba9db0c31f2ae93fce1fc318e6cc75d960",
       "resources": []
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Speculative Decoding In AI Chips",
+      "url": "https://semiengineering.com/speculative-decoding-in-ai-chips/",
+      "summary": "The post Speculative Decoding In AI Chips appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "What Happened To High-Level Synthesis?",
+      "url": "https://semiengineering.com/what-happened-to-high-level-synthesis/",
+      "summary": "The post What Happened To High-Level Synthesis? appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-04",
@@ -413,6 +483,13 @@
       "url": "https://www.prnewswire.com/news-releases/using-next-generation-semiconductor-packaging-material-fpim-series-taiyo-holdings-successfully-forms-rdls-with-500-nm-cd-on-12-inch-wafer-for-first-time-302957707.html",
       "summary": "Taiyo Holdings Co., Ltd. (Securities code: 4626; hereinafter \"Taiyo Holdings\"), headquartered in Toshima-ku, Tokyo, presented a paper on Friday,...",
       "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems",
+      "url": "https://semiengineering.com/verifying-ucie-mem-a-scalable-framework-for-chiplet-based-compute-and-memory-systems/",
+      "summary": "칩렛 — The post Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-03",
