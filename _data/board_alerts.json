@@ -379,6 +379,62 @@
   ],
   "tech": [
     {
+      "date": "2026-12-09",
+      "title": "Signal And Power Integrity In The Era Of AI And Chiplets",
+      "url": "https://semiengineering.com/signal-and-power-integrity-in-the-era-of-ai-and-chiplets/",
+      "summary": "칩렛 — Addressing SI/PI challenges in chiplet-based AI systems, including crosstalk, capacitive loading, impedance discontinuities, signal loss, timing, and power delivery.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Rethinking Humanoid Control",
+      "url": "https://semiengineering.com/rethinking-humanoid-control/",
+      "summary": "Learn how Menlo Research runs humanoid robot control and AI inference on one Arm Linux system, coordinating 25 motors within…",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Data Center Evolution: DDR5 Dual In-Line Memory Modules Advance Server Performance",
+      "url": "https://semiengineering.com/data-center-evolution-ddr5-dual-in-line-memory-modules-advance-server-performance/",
+      "summary": "The post Data Center Evolution: DDR5 Dual In-Line Memory Modules Advance Server Performance appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Efficient Computer: A Data Flow Approach To Edge AI’s Energy Problem",
+      "url": "https://semiengineering.com/efficient-computer-a-data-flow-approach-to-edge-ais-energy-problem/",
+      "summary": "The post Efficient Computer: A Data Flow Approach To Edge AI’s Energy Problem appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Chimera GPNPU Versus SIMT For Edge Inference",
+      "url": "https://semiengineering.com/chimera-gpnpu-versus-simt-for-edge-inference/",
+      "summary": "The post Chimera GPNPU Versus SIMT For Edge Inference appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Optimize AI Data Center Compute From Chip to Rack",
+      "url": "https://semiengineering.com/optimize-ai-data-center-compute-from-chip-to-rack/",
+      "summary": "The post Optimize AI Data Center Compute From Chip to Rack appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Accelerate Semiconductor IP Verification with Agentic AI",
+      "url": "https://semiengineering.com/accelerate-semiconductor-ip-verification-with-agentic-ai/",
+      "summary": "The post Accelerate Semiconductor IP Verification with Agentic AI appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Blog Review: Dec. 9",
+      "url": "https://semiengineering.com/blog-review-dec-9-3/",
+      "summary": "The post Blog Review: Dec. 9 appeared first on Semiconductor Engineering.",
+      "source": "Semiconductor Engineering"
+    },
+    {
       "date": "2026-12-08",
       "title": "여러 공정·검사 신호로 반도체 이상 징후 찾기",
       "url": "https://semiengineering.com/new-frontiers-in-multimodal-analytics/",
