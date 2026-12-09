@@ -1,5 +1,6 @@
 """Collect official public notices for the three GitHub Pages boards."""
 import hashlib
+from email.utils import parsedate_to_datetime
 import json
 import re
 import sys
@@ -11,7 +12,7 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from lxml import html
+from lxml import etree, html
 
 DATA = Path(__file__).resolve().parents[1] / "_data" / "board_alerts.json"
 AMAT = "https://jobs.appliedmaterials.com/location/south-korea-jobs/95/1835841/2"
@@ -20,6 +21,7 @@ KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
 NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
 TECH = "https://www.techinsights.com/resources/blogs"
 PR_NEWSWIRE = "https://www.prnewswire.com/news-releases/business-technology-latest-news/semiconductors-list/"
+SE_FEED = "https://semiengineering.com/feed/"
 IEDM = "https://www.imec-int.com/en/events/iedm"
 IDEC = "https://www.idec.or.kr/edu/apply/"
 IDEC_NAME = "IDEC 반도체설계교육센터"
@@ -336,6 +338,32 @@ def tech_notices():
         yield datetime.fromisoformat(stamp).date(), title, same_site(TECH, a.get("href")), teaser
 
 
+def semiconductor_engineering_notices():
+    request = Request(SE_FEED, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/rss+xml, application/xml"})
+    with urlopen(request, timeout=20) as response:
+        root = etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
+    items = root.findall("./channel/item")
+    if not items:
+        raise ValueError("Semiconductor Engineering feed has no items")
+    for item in items:
+        title = clean(item.findtext("title") or "")
+        href = (item.findtext("link") or "").strip()
+        stamp = item.findtext("pubDate")
+        if not (title and href and stamp):
+            continue
+        teaser = clean(html.fragment_fromstring(item.findtext("description") or "", create_parent="div").text_content())
+        tags = " ".join(item.xpath("category/text()"))
+        evidence = " ".join((title, teaser, tags))
+        if not (TECH_TOPIC.search(evidence) or PR_PROCESS.search(evidence) or re.search(
+                r"test(?:ing)?|analytics|reliability|defect|inspection|transistor|interconnect|"
+                r"\b(?:EDA|GAA|CFET|SiC|GaN|RF|SoC|CMP|ALD|CVD|GPU|CPU)\b", evidence, re.I)):
+            continue
+        url = same_site(SE_FEED, href)
+        if re.search(r"\b(?:earnings|financial results|sponsored webinar)\b", title, re.I):
+            continue
+        yield parsedate_to_datetime(stamp).date(), title, urlunsplit((*urlsplit(url)[:3], "", "")), teaser
+
+
 def pr_newswire_notices():
     doc = fetch(PR_NEWSWIRE + "?page=1&pagesize=100")
     eastern_today = datetime.now(ZoneInfo("America/New_York")).date()
@@ -494,6 +522,7 @@ def main():
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "lst2/?type=lst2", today)),
         ("tech", "TechInsights", tech_notices),
         ("tech", "PR Newswire", pr_newswire_notices),
+        ("tech", "Semiconductor Engineering", semiconductor_engineering_notices),
     ]
     data = json.loads(DATA.read_text())
     errors = []

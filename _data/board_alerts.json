@@ -372,6 +372,13 @@
   ],
   "tech": [
     {
+      "date": "2026-12-08",
+      "title": "여러 공정·검사 신호로 반도체 이상 징후 찾기",
+      "url": "https://semiengineering.com/new-frontiers-in-multimodal-analytics/",
+      "summary": "Semiconductor Engineering은 공정과 테스트에서 각각 정상 범위에 있는 측정값도 함께 분석하면 놓치기 쉬운 불량 징후를 찾을 수 있다고 설명한다. 양산에 적용하려면 팹부터 후공정까지 로트와 검사 조건을 일관되게 기록하고 모델을 계속 검증해야 한다.",
+      "source": "Semiconductor Engineering"
+    },
+    {
       "date": "2026-12-07",
       "title": "Anderon·Rigetti, 초전도 양자 프로세서 제조 계약 체결",
       "url": "https://www.prnewswire.com/news-releases/anderon-and-rigetti-computing-sign-manufacturing-agreement-to-accelerate-commercial-production-of-quantum-processors-302958246.html",
