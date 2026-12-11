@@ -424,182 +424,182 @@
       "date": "2026-12-10",
       "title": "The Future Of Memory: Where HBM Goes Next",
       "url": "https://semiengineering.com/the-future-of-memory-where-hbm-goes-next/",
-      "summary": "HBM — The post The Future Of Memory: Where HBM Goes Next appeared first on Semiconductor Engineering.",
+      "summary": "맞춤형 HBM과 새로운 적층 구조를 예로 들어, AI 프로세서와 메모리를 함께 설계할 때 데이터 이동과 전력 소모가 어떻게 달라지는지 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Closing The Silicon Photonics Verification Gap",
       "url": "https://semiengineering.com/closing-the-silicon-photonics-verification-gap/",
-      "summary": "The post Closing The Silicon Photonics Verification Gap appeared first on Semiconductor Engineering.",
+      "summary": "실리콘 포토닉스 회로의 최종 레이아웃에서 도파관 형상을 식별해 경로 길이, 굽힘 반경, 폭을 검증하는 방법을 설명합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "A Little AI Goes A Long Way",
       "url": "https://semiengineering.com/a-little-ai-goes-a-long-way/",
-      "summary": "The post A Little AI Goes A Long Way appeared first on Semiconductor Engineering.",
+      "summary": "고성능 AI 가속기 외에도 차량의 센싱·오디오·배터리 관리처럼 작은 연산 자원으로 AI를 적용할 수 있는 설계 기회를 소개합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Scaling Data Centers Exposes An Interconnect Gap",
       "url": "https://semiengineering.com/scaling-data-centers-exposes-an-interconnect-gap/",
-      "summary": "The post Scaling Data Centers Exposes An Interconnect Gap appeared first on Semiconductor Engineering.",
+      "summary": "데이터센터의 연결 규모가 커질 때 구리 배선과 광연결의 선택이 전력, 전송 거리, 대역폭, 비용, 신뢰성에 미치는 영향을 비교합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Introduction To FP8 Formats: Part 2",
       "url": "https://semiengineering.com/introduction-to-fp8-formats-part-2/",
-      "summary": "The post Introduction To FP8 Formats: Part 2 appeared first on Semiconductor Engineering.",
+      "summary": "8비트 부동소수점(FP8)의 형식 변환과 스케일 조정부터 내적, 행렬 곱셈, 외적 연산까지 설명합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Moving Compute To The Data",
       "url": "https://semiengineering.com/moving-compute-to-the-data/",
-      "summary": "센서 — The post Moving Compute To The Data appeared first on Semiconductor Engineering.",
+      "summary": "센서·메모리·저장장치 가까이에서 데이터를 처리해 이동에 드는 전력을 줄이는 방법과 이를 구현할 때의 제약을 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Demystifying Downstream Port Containment (DPC) In PCIe",
       "url": "https://semiengineering.com/demystifying-downstream-port-containment-dpc-in-pcie/",
-      "summary": "The post Demystifying Downstream Port Containment (DPC) In PCIe appeared first on Semiconductor Engineering.",
+      "summary": "PCIe의 다운스트림 포트 격리 기능(DPC)이 오류가 난 연결을 차단해 손상된 데이터가 시스템 전체로 퍼지는 것을 막는 원리를 설명합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Designing For Less Memory",
       "url": "https://semiengineering.com/designing-for-less-memory/",
-      "summary": "The post Designing For Less Memory appeared first on Semiconductor Engineering.",
+      "summary": "메모리 가격이 높고 공급이 부족할 때 시스템 설계자가 용량, 메모리 종류, 인터페이스 사이에서 어떤 선택을 할 수 있는지 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-10",
       "title": "Lam Research, UC Berkeley Engineering Expand Partnership to Support Semiconductor Innovation and Develop Future Workforce",
       "url": "https://www.prnewswire.com/news-releases/lam-research-uc-berkeley-engineering-expand-partnership-to-support-semiconductor-innovation-and-develop-future-workforce-302963907.html",
-      "summary": "반도체 제조 — Building on decades of joint research and collaboration, Lam Research Corp. (NASDAQ: LRCX), a global provider of semiconductor manufacturing...",
+      "summary": "램리서치와 UC 버클리 공과대학이 반도체 기술 연구와 차세대 인력 양성을 위한 협력을 확대합니다.",
       "source": "PR Newswire"
     },
     {
       "date": "2026-12-09",
       "title": "Signal And Power Integrity In The Era Of AI And Chiplets",
       "url": "https://semiengineering.com/signal-and-power-integrity-in-the-era-of-ai-and-chiplets/",
-      "summary": "칩렛 — Addressing SI/PI challenges in chiplet-based AI systems, including crosstalk, capacitive loading, impedance discontinuities, signal loss, timing, and power delivery.",
+      "summary": "칩렛 기반 AI 시스템에서 누화, 임피던스 불연속, 신호 손실이 타이밍과 전력 공급에 미치는 영향을 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Rethinking Humanoid Control",
       "url": "https://semiengineering.com/rethinking-humanoid-control/",
-      "summary": "Learn how Menlo Research runs humanoid robot control and AI inference on one Arm Linux system, coordinating 25 motors within…",
+      "summary": "멘로 리서치가 Arm 기반 리눅스 시스템 한 대에서 AI 추론과 휴머노이드 제어를 함께 수행하며 25개 모터를 5 ms 이내에 조율하는 사례입니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Data Center Evolution: DDR5 Dual In-Line Memory Modules Advance Server Performance",
       "url": "https://semiengineering.com/data-center-evolution-ddr5-dual-in-line-memory-modules-advance-server-performance/",
-      "summary": "The post Data Center Evolution: DDR5 Dual In-Line Memory Modules Advance Server Performance appeared first on Semiconductor Engineering.",
+      "summary": "에이전트형 AI 서버가 요구하는 메모리 대역폭과 용량을 DDR5 DIMM으로 확보하면서 지연과 전력 소모를 관리하는 방법을 설명합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Efficient Computer: A Data Flow Approach To Edge AI’s Energy Problem",
       "url": "https://semiengineering.com/efficient-computer-a-data-flow-approach-to-edge-ais-energy-problem/",
-      "summary": "The post Efficient Computer: A Data Flow Approach To Edge AI’s Energy Problem appeared first on Semiconductor Engineering.",
+      "summary": "카네기멜런대에서 출발한 이피션트 컴퓨터가 로봇·드론용 엣지 AI의 전력 소모를 줄이기 위해 데이터 흐름 중심 연산에 접근하는 사례입니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Chimera GPNPU Versus SIMT For Edge Inference",
       "url": "https://semiengineering.com/chimera-gpnpu-versus-simt-for-edge-inference/",
-      "summary": "The post Chimera GPNPU Versus SIMT For Edge Inference appeared first on Semiconductor Engineering.",
+      "summary": "엣지 AI 추론에서 Chimera GPNPU와 SIMT 방식의 성능 차이가 어떤 조건에서 측정되는지 비교합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Optimize AI Data Center Compute From Chip to Rack",
       "url": "https://semiengineering.com/optimize-ai-data-center-compute-from-chip-to-rack/",
-      "summary": "The post Optimize AI Data Center Compute From Chip to Rack appeared first on Semiconductor Engineering.",
+      "summary": "AI 데이터센터에서 칩부터 랙까지 전력·냉각·메모리·연결 제약을 함께 고려해 전력당 연산 성능을 높이는 방법을 다룹니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Accelerate Semiconductor IP Verification with Agentic AI",
       "url": "https://semiengineering.com/accelerate-semiconductor-ip-verification-with-agentic-ai/",
-      "summary": "The post Accelerate Semiconductor IP Verification with Agentic AI appeared first on Semiconductor Engineering.",
+      "summary": "반도체 IP 검증에 에이전트형 AI를 적용해 개별 작업 보조에서 여러 검증 단계의 자동 실행으로 확대하는 방법을 소개합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Blog Review: Dec. 9",
       "url": "https://semiengineering.com/blog-review-dec-9-3/",
-      "summary": "The post Blog Review: Dec. 9 appeared first on Semiconductor Engineering.",
+      "summary": "12월 9일 업계 기술 글 모음입니다. 기밀 컴퓨팅, 양산 부품 승인, 양자내성암호, 와이파이 8 시험 등을 다룹니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-09",
       "title": "Korea's INEX MAT Extends Wafer Inspection Chuck Technology to Glass Substrates and Hybrid Bonding",
       "url": "https://www.prnewswire.com/news-releases/koreas-inex-mat-extends-wafer-inspection-chuck-technology-to-glass-substrates-and-hybrid-bonding-302961735.html",
-      "summary": "유리 기판 · 반도체 제조 — INEX MAT Co., Ltd., a South Korean manufacturer of ceramic chucks for semiconductor equipment, is expanding the warpage control and…",
+      "summary": "국내 아이넥스엠에이티가 웨이퍼 검사 척의 휨 제어 기술을 유리 기판 검사와 하이브리드 본딩 분야로 확장합니다.",
       "source": "PR Newswire"
     },
     {
       "date": "2026-12-08",
-      "title": "여러 공정·검사 신호로 반도체 이상 징후 찾기",
+      "title": "New Frontiers In Multimodal Analytics · 여러 공정·검사 신호로 반도체 이상 징후 찾기",
       "url": "https://semiengineering.com/new-frontiers-in-multimodal-analytics/",
-      "summary": "Semiconductor Engineering은 공정과 테스트에서 각각 정상 범위에 있는 측정값도 함께 분석하면 놓치기 쉬운 불량 징후를 찾을 수 있다고 설명한다. 양산에 적용하려면 팹부터 후공정까지 로트와 검사 조건을 일관되게 기록하고 모델을 계속 검증해야 한다.",
+      "summary": "공정·검사·전기 테스트 데이터를 함께 분석하면 각각의 측정값은 정상 범위에 있어도 조합에서 드러나는 이상 징후를 포착할 수 있습니다. 패키징 전에 이런 소자를 찾아내는 데 머신러닝을 어떻게 활용하는지 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-08",
       "title": "Global Semiconductor Equipment Sales Projected to Reach a Record of $279 Billion in 2028, SEMI Reports",
       "url": "https://www.prnewswire.com/news-releases/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-in-2028-semi-reports-302959902.html",
-      "summary": "반도체 제조 — Global sales of total semiconductor manufacturing equipment by original equipment manufacturers (OEMs) are forecast to reach a record high of…",
+      "summary": "국제반도체장비재료협회(SEMI)는 세계 반도체 제조장비 매출이 2028년 2,790억 달러에 이를 것으로 전망했습니다.",
       "source": "PR Newswire"
     },
     {
       "date": "2026-12-08",
       "title": "Extending Advanced Inspection and Metrology Into Front-End Process Control",
       "url": "https://semiengineering.com/extending-advanced-inspection-and-metrology-into-front-end-process-control/",
-      "summary": "반도체 제조 — Connecting information from the wafer surface, edge, and backside to support better manufacturing decisions.",
+      "summary": "웨이퍼 표면·가장자리·뒷면의 검사와 계측 데이터를 연결해 전공정에서 문제를 판단하는 방법을 소개합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-08",
       "title": "Keeping Pace With Advanced Packaging: The Case For Adaptable X-Ray Metrology",
       "url": "https://semiengineering.com/keeping-pace-with-advanced-packaging-the-case-for-adaptable-x-ray-metrology/",
-      "summary": "첨단 패키징 — The post Keeping Pace With Advanced Packaging: The Case For Adaptable X-Ray Metrology appeared first on Semiconductor Engineering.",
+      "summary": "첨단 패키징의 재료와 구조 변화에 맞춰 정밀 시료 이송, 영상 장비, 분석 소프트웨어, 방사선량 제어를 결합하는 X선 계측 방식을 설명합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-08",
       "title": "Photonics Qualification Faces High-Volume Test",
       "url": "https://semiengineering.com/photonics-qualification-faces-high-volume-test/",
-      "summary": "반도체 제조 — The post Photonics Qualification Faces High-Volume Test appeared first on Semiconductor Engineering.",
+      "summary": "조립 후 광학 성능이 달라지는 문제를 짚고, 대량생산에서 광엔진의 성능을 어느 단계에서 어떤 방식으로 검증할지 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-08",
       "title": "Re-Architecting Analytics Around Workflows, Semiconductor-Specific Compute Engine",
       "url": "https://semiengineering.com/re-architecting-analytics-around-workflows-semiconductor-specific-compute-engine/",
-      "summary": "The post Re-Architecting Analytics Around Workflows, Semiconductor-Specific Compute Engine appeared first on Semiconductor Engineering.",
+      "summary": "반도체 분석 작업에 맞춰 데이터 플랫폼과 확장 가능한 연산 자원, 에이전트형 AI, 현장 배포를 결합한 구조를 소개합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-08",
       "title": "Beyond The Silicon Age: Part 1",
       "url": "https://semiengineering.com/beyond-the-silicon-age-part-1/",
-      "summary": "반도체 제조 — How advanced manufacturing technologies are challenging traditional semiconductor production.",
+      "summary": "첨단 제조 기술의 등장으로 기존 실리콘 반도체 생산 방식이 어떻게 달라지고 있는지 살펴보는 연재의 첫 글입니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-08",
       "title": "Agentic AI Accelerates Test And Data Analytics",
       "url": "https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics/",
-      "summary": "Natural language processing captures engineering intent, AI does the work, engineers own the decisions The post Agentic AI Accelerates Test…",
+      "summary": "엔지니어가 자연어로 분석 목적을 제시하면 AI가 테스트 데이터 분석을 수행하고 엔지니어가 결과를 검토하는 작업 방식을 소개합니다.",
       "source": "Semiconductor Engineering"
     },
     {
@@ -615,22 +615,24 @@
       "iedm_year": "2026",
       "url": "https://www.imec-int.com/en/events/iedm",
       "title": "IEDM 2026 · 기술 발표 18건 · 튜토리얼 1건",
-      "summary": "December 12 - 16, 2026 | San Francisco · 저전력 HBM의 주변회로 분리·적층 (11-3), 3D NAND의 영역 선택 증착과 에어갭 통합 (11-5), Ru DME의 High-NA 단일 패터닝 (21-1)",
+      "summary": "2026년 12월 12~16일 미국 샌프란시스코 · 저전력 HBM의 주변회로 분리·적층 (11-3), 3D NAND의 영역 선택 증착과 에어갭 통합 (11-5), Ru DME의 High-NA 단일 패터닝 (21-1)",
       "program_hash": "4ae2356c40376607b1e845641bac34ba9db0c31f2ae93fce1fc318e6cc75d960",
-      "resources": []
+      "resources": [],
+      "source_schedule": "December 12 - 16, 2026 | San Francisco",
+      "schedule_ko": "2026년 12월 12~16일 미국 샌프란시스코"
     },
     {
       "date": "2026-12-07",
       "title": "Speculative Decoding In AI Chips",
       "url": "https://semiengineering.com/speculative-decoding-in-ai-chips/",
-      "summary": "The post Speculative Decoding In AI Chips appeared first on Semiconductor Engineering.",
+      "summary": "AI 칩에서 여러 후보를 미리 생성하고 검증하는 추측 디코딩으로 처리량과 효율을 높이는 방법을 설명합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-07",
       "title": "What Happened To High-Level Synthesis?",
       "url": "https://semiengineering.com/what-happened-to-high-level-synthesis/",
-      "summary": "The post What Happened To High-Level Synthesis? appeared first on Semiconductor Engineering.",
+      "summary": "고수준 합성(HLS)의 초기 기대와 실제 도입 경험을 돌아보고 AI가 생성하는 설계가 합성 작업에 어떤 변화를 줄지 살펴봅니다.",
       "source": "Semiconductor Engineering"
     },
     {
@@ -649,15 +651,22 @@
       "date": "2026-12-04",
       "title": "Using Next-generation Semiconductor-packaging Material \"FPIM Series,\" Taiyo Holdings Successfully Forms RDLs with 500-nm CD on 12-inch Wafer for First Time",
       "url": "https://www.prnewswire.com/news-releases/using-next-generation-semiconductor-packaging-material-fpim-series-taiyo-holdings-successfully-forms-rdls-with-500-nm-cd-on-12-inch-wafer-for-first-time-302957707.html",
-      "summary": "Taiyo Holdings Co., Ltd. (Securities code: 4626; hereinafter \"Taiyo Holdings\"), headquartered in Toshima-ku, Tokyo, presented a paper on Friday,...",
+      "summary": "타이요홀딩스가 감광성 절연재 FPIM을 사용해 12인치 웨이퍼에 최소 선폭 500 nm의 재배선층(RDL)을 형성했다고 발표했습니다.",
       "source": "PR Newswire"
     },
     {
       "date": "2026-12-04",
       "title": "Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems",
       "url": "https://semiengineering.com/verifying-ucie-mem-a-scalable-framework-for-chiplet-based-compute-and-memory-systems/",
-      "summary": "칩렛 — The post Verifying UCIe.mem: A Scalable Framework For Chiplet-Based Compute And Memory Systems appeared first on Semiconductor Engineering.",
+      "summary": "칩렛 연산·메모리 시스템의 UCIe.mem 통합 수준에 맞춰 적용할 수 있는 검증 방식을 소개합니다.",
       "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Chip Industry Week In Review",
+      "url": "https://semiengineering.com/chip-industry-week-in-review-166/",
+      "source": "Semiconductor Engineering",
+      "summary": "반도체 산업의 한 주를 정리하며 High-NA EUV 진행 상황, 인텔의 HBM 검증, 팹·소재 생산능력 확장, 광인터커넥트 등 주요 동향을 살펴봅니다."
     },
     {
       "date": "2026-12-03",
@@ -678,6 +687,27 @@
       "url": "https://www.hitachi-hightech.com/global/en/news/nr20261203.html"
     },
     {
+      "date": "2026-12-03",
+      "title": "Building A Stronger Foundation For Chiplet Innovation With UCIe 4.0",
+      "url": "https://semiengineering.com/building-a-stronger-foundation-for-chiplet-innovation-with-ucie-4-0/",
+      "source": "Semiconductor Engineering",
+      "summary": "고성능 컴퓨팅과 AI용 특화 칩렛을 연결할 때 UCIe 4.0이 제공하는 구성 요소와 설계 선택지를 소개합니다."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Accelerating High-Reliability PoL Converter Design",
+      "url": "https://semiengineering.com/accelerating-high-reliability-pol-converter-design/",
+      "source": "Semiconductor Engineering",
+      "summary": "방사선 내성 부하점(PoL) 전력 변환기의 설계를 신속하게 평가하고 예상 성능을 검토하는 도구를 소개합니다."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Medical Chips Move Beyond Monitoring Into AI, Automation, Brain Interfaces",
+      "url": "https://semiengineering.com/medical-chips-move-beyond-monitoring-into-ai-automation-brain-interfaces/",
+      "source": "Semiconductor Engineering",
+      "summary": "반도체·센서·AI의 발전으로 의료 칩의 적용 범위가 생체 신호 모니터링에서 자동화와 뇌 인터페이스까지 넓어지는 사례를 살펴봅니다."
+    },
+    {
       "date": "2026-12-02",
       "title": "IBM·ASML, Albany High-NA EUV 첫 웨이퍼 노광",
       "summary": "IBM Research는 NY Creates Albany 연구센터의 ASML High-NA EUV 장비가 첫 광 발생과 웨이퍼 노광을 달성했다고 발표했다. NA 0.55 시스템의 패턴 정밀도 검증 및 레지스트·마스크·계측 통합 연구가 이어진다.",
@@ -693,56 +723,133 @@
       "date": "2026-12-02",
       "title": "Micross Launches U.S.-Based 300mm Wafer Bumping Capability",
       "url": "https://www.prnewswire.com/news-releases/micross-launches-us-based-300mm-wafer-bumping-capability-302955885.html",
-      "summary": "Micross Components, a global provider of Hi-Rel microelectronic products and services for aerospace, defense, space, medical, and industrial...",
+      "summary": "마이크로스가 미국 내에서 300 mm 웨이퍼 범핑 서비스를 시작했다고 발표했습니다.",
       "source": "PR Newswire"
     },
     {
       "date": "2026-12-02",
       "title": "PCB Technologies Secures EUR 7.3 Million in New Orders from Leading European Semiconductor Equipment Customer",
       "url": "https://www.prnewswire.com/news-releases/pcb-technologies-secures-eur-7-3-million-in-new-orders-from-leading-european-semiconductor-equipment-customer-302955273.html",
-      "summary": "반도체 제조 — PCB Technologies (TASE: PCBT), a global leader in advanced electronic and PCB manufacturing solutions, is pleased to announce that during…",
+      "summary": "PCB 테크놀로지스가 유럽 반도체 장비 고객사로부터 총 730만 유로 규모의 신규 주문을 확보했다고 발표했습니다.",
       "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Prepared For The Quantum Age",
+      "url": "https://semiengineering.com/prepared-for-the-quantum-age/",
+      "source": "Semiconductor Engineering",
+      "summary": "양자 컴퓨팅·양자 센싱·양자내성암호의 상용화에서 반도체가 맡는 역할과 산업 응용 기회를 살펴봅니다."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "What It Will Take To Trust AI In Chip Design",
+      "url": "https://semiengineering.com/what-it-will-take-to-trust-ai-in-chip-design/",
+      "source": "Semiconductor Engineering",
+      "summary": "AI 에이전트가 칩 설계의 더 많은 단계를 맡을 때 EDA 업체가 설계 결과를 어떻게 검증하고 신뢰성을 확보할지 다룹니다."
     },
     {
       "date": "2026-12-01",
       "title": "Smart Rings: The Fastest-Growing Screenless Wearable Category",
       "url": "https://www.techinsights.com/blog/smart-ring-sensor-technology-2026",
-      "summary": "제품 분해 분석 — Four TechInsights teardowns completed between 2025 and 2026 provide a closer look at the components behind leading designs.",
+      "summary": "2025~2026년에 분해한 스마트링 4종을 바탕으로, 화면이 없는 웨어러블 기기 안에 쓰이는 부품을 살펴봅니다.",
       "source": "TechInsights"
     },
     {
       "date": "2026-12-01",
       "title": "QuickLogic Expands FPGA Chiplet Program to ~$2.65 Million",
       "url": "https://www.prnewswire.com/news-releases/quicklogic-expands-fpga-chiplet-program-to-2-65-million-302953624.html",
-      "summary": "칩렛 — QuickLogic Corporation (NASDAQ: QUIK) today announced that it has secured a follow-on order for the second phase of an advanced…",
+      "summary": "퀵로직이 FPGA 칩렛 개발의 후속 주문을 받아 전체 프로그램 규모가 약 265만 달러로 늘었다고 발표했습니다.",
       "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Chip Industry Technical Paper Roundup: Dec. 1",
+      "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-1/",
+      "source": "Semiconductor Engineering",
+      "summary": "미세 피치 TSV를 이용한 GPU·HBM 적층, EUV 이후의 광학계, 아날로그 회로 설계용 언어 모델, DDR5 메모리 특성 분석 등 최신 논문을 정리합니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Coarse-Grained Data Access In 3D-Stacked HBM-On-GPU With Fine-Pitch TSVs (imec, SK hynix)",
+      "url": "https://semiengineering.com/coarse-grained-data-access-in-3d-stacked-hbm-on-gpu-with-fine-pitch-tsvs-imec-sk-hynix/",
+      "source": "Semiconductor Engineering",
+      "summary": "imec과 SK하이닉스 아메리카 연구진이 GPU 위에 HBM을 적층하는 구조에서 미세 피치 TSV와 데이터 접근 단위가 메모리 대역폭에 미치는 영향을 분석했습니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Optical Analysis Of Masks And Mirrors For Beyond-EUV Lithography",
+      "url": "https://semiengineering.com/optical-analysis-of-masks-and-mirrors-for-beyond-euv-lithography/",
+      "source": "Semiconductor Engineering",
+      "summary": "연구진이 차세대 극자외선 노광용 질화물 기반 마스크와 거울의 광학 특성을 분석하고, 증착 중 표면 거칠기 제어가 성능에 미치는 영향을 살펴봤습니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Tuning Opto-Memristive Dynamics For Reservoir Computing Through Wafer-Scale WS2 Atomic-Layer Control",
+      "url": "https://semiengineering.com/tuning-opto-memristive-dynamics-for-reservoir-computing-through-wafer-scale-ws2-atomic-layer-control/",
+      "source": "Semiconductor Engineering",
+      "summary": "한국기계연구원·한양대·성균관대 등이 6인치 웨이퍼에서 이황화텅스텐(WS₂) 층 두께를 조절해 광 멤리스터의 응답을 리저버 컴퓨팅에 활용하는 방법을 연구했습니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Optimizing Analog Circuits With Reinforcement-Tuned Small Language Models (MIT, ADI, IBM)",
+      "url": "https://semiengineering.com/optimizing-analog-circuits-with-reinforcement-tuned-small-language-models-mit-adi-ibm/",
+      "source": "Semiconductor Engineering",
+      "summary": "MIT·ADI·IBM 연구진이 회로 시뮬레이션 결과를 바탕으로 소형 언어 모델을 강화학습시켜 아날로그 회로의 성능과 설계 제약을 함께 최적화하는 방법을 제안했습니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Multi-Agent RTL Generation, Repair And Optimization With Verifier-Gated Memory (imec)",
+      "url": "https://semiengineering.com/verifier-controlled-multi-agent-ai-for-rtl-generation-repair-and-optimization-imec/",
+      "source": "Semiconductor Engineering",
+      "summary": "imec 연구진이 검증 결과를 반영해 여러 AI 에이전트가 반도체 회로의 RTL 코드를 생성·수정·최적화하는 방법을 소개했습니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Bypassing On-Die ECC To Characterize DDR5 Rowhammer (ETH Zurich, Google)",
+      "url": "https://semiengineering.com/bypassing-on-die-ecc-to-characterize-ddr5-rowhammer-eth-zurich-google/",
+      "source": "Semiconductor Engineering",
+      "summary": "취리히 연방공대와 구글 연구진이 DDR5의 칩 내부 오류 정정이 측정 결과에 미치는 영향을 분리해 로우해머 현상을 분석했습니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Strategic Challenges And Options For Nvidia",
+      "url": "https://semiengineering.com/strategic-challenges-and-options-for-nvidia/",
+      "source": "Semiconductor Engineering",
+      "summary": "엔비디아가 당면한 반도체 시장의 전략적 과제와 대응 선택지를 살펴봅니다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Balancing Customization And Standardization In RISC-V Designs",
+      "url": "https://semiengineering.com/balancing-customization-and-standardization-in-risc-v-designs/",
+      "source": "Semiconductor Engineering",
+      "summary": "RISC-V에서 맞춤형 명령어로 성능을 차별화하는 이점과, 소프트웨어 커널·도구 호환성을 유지하는 데 드는 비용을 비교합니다."
     },
     {
       "date": "2026-11-25",
       "title": "ITRI Wins Three R&D 100 Awards for Innovation in Emissions Reduction, Wireless Sensing, and Semiconductor Processing",
       "url": "https://www.prnewswire.com/news-releases/itri-wins-three-rd-100-awards-for-innovation-in-emissions-reduction-wireless-sensing-and-semiconductor-processing-302950223.html",
-      "summary": "탄소 배출 — The Industrial Technology Research Institute (ITRI) received three 2026 R&D 100 Awards in Scottsdale, Arizona, on November 19.",
+      "summary": "대만 공업기술연구원(ITRI)이 배출 저감, 무선 센싱, 반도체 공정 기술로 2026년 R&D 100 어워드에서 3건을 수상했습니다.",
       "source": "PR Newswire"
     },
     {
       "date": "2026-11-24",
       "title": "The Glass Substrate Paradox: Can Advanced Packaging Scale AI Without Scaling Carbon?",
       "url": "https://www.techinsights.com/blog/glass-substrate-paradox-can-advanced-packaging-scale-ai-without-scaling-carbon",
-      "summary": "유리 기판 · 첨단 패키징 · 수율 — Glass-core substrates may improve AI package yield and carbon intensity, but larger accelerators could still increase total semiconductor emissions.",
+      "summary": "유리 코어 기판이 AI 패키지 수율과 단위 제품당 탄소 배출을 개선할 가능성과, 가속기 대형화가 전체 배출량에 미치는 영향을 함께 살펴봅니다.",
       "source": "TechInsights"
     },
     {
       "date": "2026-11-24",
       "title": "What’s Inside Today’s Screenless Smart Glasses?",
       "url": "https://www.techinsights.com/blog/screenless-smart-glasses-teardown-analysis",
-      "summary": "제품 분해 분석 · 반도체 제조 — We teardown six devices to explore how current manufacturers are integrating camera and audio functions into everyday eyewear.",
+      "summary": "화면이 없는 스마트 안경 6종을 분해해 카메라와 오디오 부품을 안경에 통합한 방법을 비교합니다.",
       "source": "TechInsights"
     },
     {
       "date": "2026-11-24",
       "title": "Large XY Stage with 360x360mm Aperture Brings Nanometer Precision to Semiconductor Metrology and Wafer Inspection",
       "url": "https://www.prnewswire.com/news-releases/large-xy-stage-with-360x360mm-aperture-brings-nanometer-precision-to-semiconductor-metrology-and-wafer-inspection-302947151.html",
-      "summary": "Smaller features, tighter tolerances and higher throughput are raising the bar for the motion systems inside wafer inspection and metrology…",
+      "summary": "360 × 360 mm 개구를 갖춘 대형 XY 스테이지를 소개하고, 웨이퍼 검사·계측에 필요한 나노미터급 위치 정밀도를 다룹니다.",
       "source": "PR Newswire"
     }
   ]

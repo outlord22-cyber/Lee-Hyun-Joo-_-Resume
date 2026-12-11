@@ -1,6 +1,7 @@
 """Collect official public notices for the three GitHub Pages boards."""
 import hashlib
 from email.utils import parsedate_to_datetime
+from html import unescape
 import json
 import re
 import sys
@@ -377,20 +378,65 @@ def tech_notices():
         yield datetime.fromisoformat(stamp).date(), title, same_site(TECH, a.get("href")), teaser
 
 
-def semiconductor_engineering_notices():
-    request = Request(SE_FEED, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/rss+xml, application/xml"})
-    with urlopen(request, timeout=20) as response:
-        root = etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
-    items = root.findall("./channel/item")
-    if not items:
-        raise ValueError("Semiconductor Engineering feed has no items")
-    for item in items:
+def se_items_since(earliest):
+    # WordPress serves just ten posts per page. A busy day can fill several pages.
+    page = 1
+    seen = set()
+    while True:
+        url = SE_FEED if page == 1 else SE_FEED + "?" + urlencode({"paged": page})
+        request = Request(url, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/rss+xml, application/xml"})
+        try:
+            with urlopen(request, timeout=20) as response:
+                root = etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
+        except HTTPError as exc:
+            if page > 1 and exc.code == 404:
+                return
+            raise
+        items = root.findall("./channel/item")
+        if not items:
+            if page == 1 or root.find("channel") is None:
+                raise ValueError("Invalid Semiconductor Engineering feed")
+            return
+        before = len(seen)
+        past_window = False
+        for item in items:
+            href = (item.findtext("link") or "").strip()
+            stamp = item.findtext("pubDate")
+            if not href or not stamp:
+                continue
+            date = parsedate_to_datetime(stamp).date()
+            if date < earliest:
+                past_window = True
+                continue
+            key = identity(href)
+            if key not in seen:
+                seen.add(key)
+                yield date, href, item
+        if past_window:
+            return
+        if len(seen) == before:
+            raise ValueError("Semiconductor Engineering pagination did not advance")
+        page += 1
+
+
+def se_excerpt(item):
+    # The RSS attribution repeats the headline and matches the word "semiconductor".
+    for field in ("description", "{http://purl.org/rss/1.0/modules/content/}encoded"):
+        fragment = html.fragment_fromstring(item.findtext(field) or "", create_parent="div")
+        for node in fragment.xpath(".//p") or [fragment]:
+            line = clean(node.text_content())
+            line = re.sub(r"(?:^|\s)The post .+? appeared first on Semiconductor Engineering\.?$", "", line, flags=re.I).strip()
+            if line and not line.lower().startswith(("key takeaways:", "read more", "the post ")):
+                return line
+    return ""
+
+
+def semiconductor_engineering_notices(today):
+    for date, href, item in se_items_since(today - timedelta(days=14)):
         title = clean(item.findtext("title") or "")
-        href = (item.findtext("link") or "").strip()
-        stamp = item.findtext("pubDate")
-        if not (title and href and stamp):
+        if not title or re.search(r"\b(?:earnings|financial results|sponsored webinar)\b", title, re.I):
             continue
-        teaser = clean(html.fragment_fromstring(item.findtext("description") or "", create_parent="div").text_content())
+        teaser = se_excerpt(item)
         tags = " ".join(item.xpath("category/text()"))
         evidence = " ".join((title, teaser, tags))
         if not (TECH_TOPIC.search(evidence) or PR_PROCESS.search(evidence) or re.search(
@@ -398,9 +444,7 @@ def semiconductor_engineering_notices():
                 r"\b(?:EDA|GAA|CFET|SiC|GaN|RF|SoC|CMP|ALD|CVD|GPU|CPU)\b", evidence, re.I)):
             continue
         url = same_site(SE_FEED, href)
-        if re.search(r"\b(?:earnings|financial results|sponsored webinar)\b", title, re.I):
-            continue
-        yield parsedate_to_datetime(stamp).date(), title, urlunsplit((*urlsplit(url)[:3], "", "")), teaser
+        yield date, title, urlunsplit((*urlsplit(url)[:3], "", "")), teaser
 
 
 def pr_newswire_notices():
@@ -494,10 +538,20 @@ def update_iedm(articles, today):
     if resources:
         title.append(f"자료 링크 {len(resources)}건")
     highlights = iedm_highlights(sorted(talks))
-    summary = " · ".join(part for part in (schedule, highlights) if part)
+    if schedule:
+        if previous and previous.get("source_schedule") == schedule:
+            schedule_ko = previous["schedule_ko"]
+        else:
+            try:
+                schedule_ko = translate_excerpt(schedule)
+            except (OSError, ValueError) as exc:
+                raise ValueError("Korean IEDM schedule unavailable") from exc
+    else:
+        schedule_ko = ""
+    summary = " · ".join(part for part in (schedule_ko, highlights) if part)
     article = dict(source="imec", iedm_year=year, url=IEDM, title=" · ".join(title),
                    summary=summary or "imec의 IEDM 발표 목록과 관련 자료입니다.",
-                   program_hash=program_hash,
+                   source_schedule=schedule, schedule_ko=schedule_ko, program_hash=program_hash,
                    resources=[resources[k] for k in sorted(resources)])
     if previous and all(previous.get(k) == v for k, v in article.items()):
         return 0
@@ -505,6 +559,48 @@ def update_iedm(articles, today):
         articles.remove(previous)
     articles.insert(0, dict(date=today.isoformat(), **article))
     return 1
+
+
+def translation_input(title, description):
+    # MyMemory accepts 500 UTF-8 bytes. Prefer a complete source sentence;
+    # for a clipped press release or abstract the headline is more informative.
+    line = clean(description)
+    if not line or line.endswith(("...", "…")) or "»" in line:
+        line = title
+    if len(line.encode()) > 500:
+        first = re.split(r"(?<=[.!?])\s+(?=[A-Z])", line, maxsplit=1)[0]
+        line = first if len(first.encode()) <= 500 else title
+    return line.encode()[:500].decode(errors="ignore").strip()
+
+
+def translate_excerpt(excerpt):
+    query = urlencode({"langpair": "en|ko", "q": excerpt})
+    request = Request("https://api.mymemory.translated.net/get?" + query,
+                      headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/json"})
+    with urlopen(request, timeout=10) as response:
+        payload = json.load(response)
+    if payload.get("quotaFinished") or str(payload.get("responseStatus")) == "429":
+        raise OSError("Translation quota reached")
+    if str(payload.get("responseStatus")) != "200":
+        raise ValueError("Translation service rejected the excerpt")
+    translated = clean(unescape((payload.get("responseData") or {}).get("translatedText") or ""))
+    if not re.search(r"[가-힣]", translated):
+        raise ValueError("No Korean translation produced")
+    return translated
+
+
+def translate_pending(articles):
+    pending = [article for article in articles if "translation_input" in article]
+    for article in pending:
+        try:
+            article["summary"] = translate_excerpt(article["translation_input"])
+        except OSError:
+            # Preserve all inputs for the next daily run if the public service is down or at quota.
+            break
+        except ValueError:
+            continue
+        del article["translation_input"]
+    return sum("translation_input" in article for article in pending)
 
 
 def summarize(board, name, title, url, info):
@@ -523,13 +619,7 @@ def summarize(board, name, title, url, info):
             return f"{summary} · 전체 모집 기간 {period} (대상별 일정은 원문 참고)"
         return f"{summary} · 신청 {period}"
     if board == "tech":
-        labels = topics(title + " " + info, TECH_TOPICS)
-        sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", info.strip())
-        sentence = next((line for line in sentences if TECH_TOPIC.search(line)), sentences[0])
-        words = sentence.split()
-        excerpt = sentence if len(words) <= 20 else " ".join(words[:20]).rstrip(",;:") + "…"
-        prefix = " · ".join(labels)
-        return " — ".join(part for part in (prefix, excerpt) if part) or title
+        return translation_input(title, info)
     doc = fetch(url)
     if name == "잡코리아":
         return jobkorea_summary(doc)
@@ -564,7 +654,7 @@ def main():
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "lst2/?type=lst2", today)),
         ("tech", "TechInsights", tech_notices),
         ("tech", "PR Newswire", pr_newswire_notices),
-        ("tech", "Semiconductor Engineering", semiconductor_engineering_notices),
+        ("tech", "Semiconductor Engineering", lambda: semiconductor_engineering_notices(today)),
     ]
     data = json.loads(DATA.read_text())
     errors = []
@@ -582,11 +672,14 @@ def main():
                     errors.append(f"{name}: {type(exc).__name__} reading article")
                     continue
                 if summary:
-                    data[board].append(dict(date=date.isoformat(), title=title, url=url,
-                                            summary=summary, source=name))
+                    article = dict(date=date.isoformat(), title=title, url=url, summary=summary, source=name)
+                    if board == "tech":
+                        article["translation_input"] = summary
+                        article["summary"] = "한국어 설명을 준비하고 있습니다."
+                    data[board].append(article)
                     seen.add(key)
                     count += 1
-        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        except (OSError, ValueError, KeyError, IndexError, TypeError, etree.XMLSyntaxError) as exc:
             errors.append(f"{name}: {type(exc).__name__} reading list")
         print(f"{name}: +{count}")
     try:
@@ -594,6 +687,9 @@ def main():
         print(f"imec IEDM: {changes} program updates")
     except (OSError, ValueError, IndexError) as exc:
         errors.append(f"imec IEDM: {type(exc).__name__} reading event")
+    pending = translate_pending(data["tech"])
+    if pending:
+        errors.append(f"Tech board: {pending} Korean descriptions pending retry")
     for articles in data.values():
         articles.sort(key=lambda item: item["date"], reverse=True)
     result = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

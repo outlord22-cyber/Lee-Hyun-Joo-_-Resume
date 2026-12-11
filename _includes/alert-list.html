@@ -2,7 +2,7 @@
 <div id="board-posts" data-board="{{ page.alert_board | escape }}">
   {% assign articles = site.data.board_alerts[page.alert_board] %}
   {% for article in articles %}
-  <article class="board-post">
+  <article class="board-post"{% if page.alert_board == "tech" %} id="{{ article.url | split: '?' | first | split: '/' | last | slugify | escape }}"{% endif %}>
     {% if article.iedm_year %}확인일 {% endif %}<time datetime="{{ article.date | escape }}">{{ article.date | escape }}</time>{% if article.source %} · {{ article.source | escape }}{% endif %}
     <h2>{{ article.title | escape }}</h2>
     <p>{{ article.summary | escape }}</p>
