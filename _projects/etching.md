@@ -4,52 +4,43 @@ gas: NF₃ / N₂ / O₂ Plasma
 period: 2026.07.20 ~ 2026.08.31
 order: 1
 summary:
-- 외부 Ion Bias 없이 F Radical을 이용한 Glass Laser Micro-crack 영역의 선택적 TGV 식각
-- Etch Stop이 발생하지 않는 NF₃ 유량을 선정하고, Top 개구부 약 50 μm를 목표로 Recipe 최적화
-- Hole 내부 Particle에 의한 Etch Stop을 방지하도록 N₂ Blow 도입; Blow 효과의 포화 시간과 과식각·Etch Stop을 고려한 Etch 시간을 각각 평가
-- ARDE 및 Tapering 완화를 목표로 NF₃ 유량을 1.5 → 3 slm으로 단계적 증량해 500 μm Glass 관통 구현
+- Glass TGV 식각이 멈춘 시편에서 SEM으로 홀 내부를 막은 입자를 확인하고, 척 온도와 N₂ Blow 조건을 조정
+- 고종횡비 홀의 식각 둔화(ARDE)와 테이퍼에 대응해 NF₃ 유량을 1.5에서 3 slm까지 단계적으로 증량
+- 외부 기판 바이어스 없이 500 μm 유리를 양면 관통하고 상부 개구 약 50 μm, 정상 유리 대비 식각률 선택비 약 5.5:1 확인
 steps:
-- heading: Glass 양면 식각과 N₂ Blow
+- heading: Glass TGV 선택 식각
+  text: 원격 플라즈마에서 생성한 F 라디칼로 유리의 레이저 미세균열 영역을 선택 식각했습니다. 상부 개구 약 50 μm와 두께 500 μm 기판의 관통을 목표로, 식각이 멈추는 원인과 깊이에 따라 식각이 느려지는 현상을 각각 평가했습니다.
   points:
-  - 시편 배치 · 300 mm Chuck 중앙에 4인치 Wafer를 놓고, Wafer 위의 절연체로 정사각형 Glass를 받쳐 하부에도 가스가 접근할 수 있는 간격을 확보했습니다.
-  - Etch 5 s · 외부 Ion Bias 없이 Remote Plasma에서 공급한 F 라디칼이 Glass 양면의 레이저 미세균열을 따라 반응합니다. Glass의 SiO₂ 성분이 불소화되면 휘발성 SiF₄로 빠져나갈 수 있습니다.
-  - N₂ Blow 10 s · N₂ 흐름으로 Hole 내부의 잔류 Particle 배출을 유도했습니다. 방전을 유지한 채 Etch–Blow를 40회 반복하고 NF₃ 유량을 1.5에서 3 slm까지 단계적으로 높여 500 μm Glass를 양면 관통했습니다.
+  - 300 mm 척 중앙에 4인치 웨이퍼를 놓고, 그 위에 절연체로 유리 시편을 지지해 양면으로 가스가 접근하도록 했습니다. 소스와 기판 사이 거리는 15 cm였습니다.
+  - 400 kHz 원격 플라즈마 방전을 연속으로 유지하고 외부 기판 바이어스 없이 NF₃ 식각과 N₂ Blow를 교대로 적용했습니다.
   image: /media/tgv-etch-blow.gif
   still: /media/tgv-etch-blow-still.png
-  caption: 절연체로 띄운 Glass의 양면 식각과 N₂ Blow. 단면은 1·20·40번째 Cycle을 골라 식각 진행을 개념적으로 보여줍니다.
-- heading: 공정 목표
-  text: Glass의 Laser Micro-crack 영역을 외부 Ion Bias 없이 Remote Plasma에서 생성한 F Radical의 화학 반응으로 선택 식각하는 TGV Recipe 개발
-- heading: ① NF₃ 유량 선정
-  text: NF₃ 공급량에 따른 식각 진행 여부와 Etch Stop 발생 조건을 평가해, 식각이 중단되지 않는 초기 유량 범위 선정
-- heading: ② 목표 Hole 형상 및 ARDE 고려
-  text: Top 개구부 약 50 μm를 목표로 Recipe를 조정하고, Hole 깊이 증가에 따른 반응종 전달 제한과 Etch Rate 저하(ARDE / RIE Lag)를 공정 최적화 인자로 고려
-- heading: ③ Particle에 의한 Etch Stop 대응
-  text: 식각 중 Particle이 좁은 Hole 내부로 유입·잔류해 Etch Stop을 유발하는 문제를 방지하기 위해 NF₃ Etch와 N₂ Blow를 교대로 반복하는 Gas-pulsed Sequence 구성. N₂ Blow는 Hole 내부 Particle 배출을 목적으로 적용
-- heading: ④ Etch / Blow 시간 최적화
-  text: N₂ Blow 시간별 제거 효과를 평가해 효과가 포화되는 시점을 확인한 뒤 Blow Time을 10 s로 설정. Radical 중심 식각에서는 Etch Time이 과도하면 과식각 또는 Etch Stop이 발생할 수 있어, 시간 조건별 결과를 검토해 Etch Time을 5 s로 선정
-- heading: ⑤ Tapering 완화를 위한 NF₃ Flow-Ramping
-  text: 식각 깊이 증가로 Hole 하부에 도달하는 유효 F Radical 공급이 제한되는 점을 고려해 NF₃ 유량을 1.5 → 3 slm으로 단계적으로 증가. 깊이에 따른 식각 진행 둔화를 보상하도록 Recipe 변경
-- heading: 공정 조건 및 결과
+  image_region: setup
+  caption: 원격 플라즈마 소스와 양면 식각을 위한 유리 시편 배치
+- heading: SEM으로 확인한 Etch Stop 원인과 공정 변경
+  text: 식각이 멈춘 시편을 SEM으로 관찰해 입자가 홀 내부를 막은 것을 확인했습니다. 이 막힘을 해당 시편의 Etch Stop 원인으로 판단하고, 잔류물의 휘발을 유도하기 위해 척 온도를 200 °C로 설정했습니다. 홀에 남은 입자는 가스 흐름으로 배출하도록 식각 단계 사이에 N₂ Blow를 넣었습니다.
+  points:
+  - N₂ Blow 시간을 늘려가며 입자 제거 효과를 비교하고, 효과가 포화되는 구간에서 10초를 선정했습니다.
+  - NF₃ 식각 시간을 바꿔 과식각과 Etch Stop 발생 여부를 비교하고, 한 주기의 식각 시간을 5초로 정했습니다.
+- heading: ARDE와 Tapering에 대응한 NF₃ 유량 조정
+  text: 먼저 NF₃ 유량별로 식각 진행 여부를 비교해 초기 유량을 선정했습니다. 이후 고종횡비 홀에서 깊이가 증가할수록 식각이 둔화되는 ARDE와 깊이에 따른 홀 폭 변화를 분석했습니다. 홀 안쪽으로 전달되는 F 라디칼의 양이 제한된다고 보고, 식각 둔화와 테이퍼를 완화하기 위해 NF₃ 유량을 1.5에서 3 slm까지 단계적으로 높였습니다.
+- heading: Glass TGV 관통 결과
   anchor: tgv-etch-result
-  text: 400 kHz Plasma 방전을 연속 유지하면서 Etch 5 s → N₂ Blow 10 s를 1 Cycle로 하여 총 40 Cycle 적용. Source–Substrate 거리 15 cm, 200℃ 조건에서 500 μm 두께 Glass 양면 관통, Top 개구부 약 50 μm의 모래시계형 Profile 구현. 정상 영역 대비 식각 선택비 약 5.5:1 (식각률 비)
-  image: /media/etching.png
-  caption: Glass TGV 양면 식각 후의 모래시계형 단면 도식
-- heading: 홀 형상을 깊이별로 보는 이유
+  text: NF₃ 식각 5초와 N₂ Blow 10초를 한 주기로 총 40회 반복해 두께 500 μm의 유리를 양면 관통했습니다. 최종 상부 개구는 약 50 μm였으며, 레이저 미세균열 영역의 식각률은 정상 유리 영역의 약 5.5배였습니다.
+- heading: 3D NAND 채널 홀 식각과의 연계
   anchor: nand-profile-study
-  text: Glass TGV 양면 식각에서는 홀 중앙부로 갈수록 폭이 좁아지는 테이퍼를 완화하기 위해 NF₃ 유량을 단계적으로 높였습니다. 입구 폭만으로는 중앙부가 얼마나 좁아졌는지 알기 어렵습니다.
+  text: Glass TGV에서는 깊이에 따른 식각 둔화와 홀 내부 막힘에 대응해 유량·온도·시간 조건을 조정했습니다. 이 경험을 바탕으로, 한쪽에서 산화막·질화막 적층을 식각하는 3D NAND 채널 홀에서는 목표 깊이에 도달하면서도 홀 바닥까지 폭을 유지하려면 무엇을 제어해야 하는지 학습했습니다.
   study:
     deck: memory
     page: 52
-    label: 3D NAND 채널 홀 해설 보기
-    text: 이 경험을 바탕으로 3D NAND 채널 홀의 상부·중간·하부에서 선폭(CD)을 비교하는 법을 공부했습니다. 중간이 불룩해지는 보잉과 하부로 갈수록 좁아지는 테이퍼를 구분하고, 이런 측벽 형상이 후속 증착막의 피복성에 미치는 영향을 정리했습니다.
-- heading: 제품·Recipe별 식각 재현성 검증 및 평가 표준화
+    label: 3D NAND 채널 홀 단면 해설 보기
+    text: 채널 홀의 수직도를 평가하기 위해 상부·중간·하부의 선폭(CD)을 비교하는 방법을 정리했습니다. 하부로 갈수록 좁아지는 테이퍼와 중간이 넓어지는 보잉을 구분하고, 이온의 방향성과 바닥까지 도달하는 반응종의 양이 식각 깊이와 측벽 형상에 미치는 영향을 공부했습니다. 후속 증착막의 피복성과 연결한 내용은 학습자료 52쪽에 정리했습니다.
+- heading: SiO₂ 웨이퍼 식각 균일도·재현성 평가
   anchor: etch-evaluation
-  text: 2024.02.01–2024.03.02 · Plasma Source 제품과 Etch Recipe를 바꿔가며 4인치 SiO₂ Wafer를 식각했습니다. 조건 변경 후에는 Chamber Seasoning 상태를 확인한 뒤 같은 Recipe로 식각을 반복해 공정 재현성을 검증했습니다.
+  text: 플라즈마 소스 3종과 레시피별 조건을 대상으로 4인치 SiO₂ 웨이퍼 식각을 총 100회 이상 평가했습니다. 웨이퍼 12개 지점에서 식각률의 면내 균일도를 평가하고, 동일 레시피를 반복했을 때 위치별 식각률 분포가 재현되는 것을 확인했습니다.
   points:
-  - 제품·Recipe 비교 · Plasma Source 3종을 평가하고 NF₃ 유량을 1–8 slm 범위에서 변경해 식각 결과를 비교했습니다.
-  - Seasoning 및 반복 평가 · Dummy Wafer로 Chamber 벽을 Seasoning하고 상태를 확인했습니다. 이후 압력·온도·전력·가스 조건을 동일하게 맞춰 반복 평가 간 식각 결과를 비교했습니다.
-  - 위치별 분석 · Ellipsometer로 식각 전후 동일 위치의 SiO₂ 막 두께를 측정해 12 point Wafer Map을 작성했습니다. 위치별 Etch Rate와 Uniformity를 비교해 배기구 쪽 편차를 확인하고 Chamber 고유 특성으로 기록했습니다.
-  - 표준화 · Wafer 장착, Dry Cleaning, 두께 측정 위치와 데이터 기록 방법을 SOP로 작성·배포해 작업자와 장비 간 비교 기준을 맞췄습니다.
-  - 결과 · 반복 평가에서 식각 전후 두께 기준 편차를 ±100 Å 범위로 관리하고, 공정 조건에 따른 변화와 Chamber의 위치별 편차를 구분할 수 있게 했습니다.
+  - 공정 조건 · NF₃ 유량을 1–8 slm 범위에서 변경했습니다. 반복 평가 전에는 더미 웨이퍼로 챔버를 시즈닝하고, 동일 레시피 내에서 압력·온도·전력·가스 조건을 맞췄습니다.
+  - 계측과 해석 · Ellipsometer로 식각 전후 동일한 12개 지점의 막 두께를 측정했습니다. 지점별 두께 감소량을 식각 시간으로 나누어 식각률 맵을 작성하고, 반복해서 나타나는 배기구 방향의 편차를 챔버 특성으로 기록했습니다.
+  - 평가 표준화 · 반복 평가에서 식각 전후 두께 기준 편차를 ±100 Å 범위로 관리했습니다. 웨이퍼 장착, 챔버 세정, 측정 위치와 기록 방법을 SOP로 작성·배포해 작업자와 장비 간 비교 기준을 맞췄습니다.
 menu_order: 2
 ---

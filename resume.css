@@ -169,6 +169,8 @@ figcaption, .detail, .note { font-size: 13px; }
 .project-content video { display:block; max-width:100%; }
 .project-animation { margin: 0 0 18px; }
 .project-animation img { width: 100%; max-width: 720px; border-radius: 5px; }
+/* The upper 870 px of the TGV animation and still show the chamber setup. */
+.project-animation img.tgv-chamber-view { aspect-ratio: 1440 / 870; height: auto; object-fit: cover; object-position: top; }
 .case-link, .case-notes summary { display: inline-block; padding: 4px 0; color: var(--green); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .case-notes summary { display: list-item; width: fit-content; cursor: pointer; }
 .project-step p { white-space: pre-line; }
