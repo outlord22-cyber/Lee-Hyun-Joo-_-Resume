@@ -19,6 +19,9 @@ AMAT = "https://jobs.appliedmaterials.com/location/south-korea-jobs/95/1835841/2
 LAM = "https://opportunities.lamresearch.com/search/?q=&locationsearch=Korea"
 KANC = "https://css.kanc.re.kr/cgnb02/snb05.do"
 NNFC = "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/list.do"
+KSIA = "https://infra.ksia.or.kr/user/Wo/WoUser0101.do"
+KSIA_MENU = {"CURRENT_MENU_CODE": "MENU0045", "SCH_PRM_GB": "001", "TOP_MENU_CODE": "MENU0039"}
+KSIA_NAME = "한국반도체산업협회(KSIA)"
 TECH = "https://www.techinsights.com/resources/blogs"
 PR_NEWSWIRE = "https://www.prnewswire.com/news-releases/business-technology-latest-news/semiconductors-list/"
 SE_FEED = "https://semiengineering.com/feed/"
@@ -263,6 +266,42 @@ def training_notices(start, is_nnfc):
             yield datetime.fromisoformat(stamp).date(), title, same_site(start, href), ""
 
 
+def ksia_notices(today):
+    page = 1
+    while True:
+        query = {**KSIA_MENU, "SCH_STATUS": "02", "CURR_PAGE": page}
+        doc = fetch(KSIA + "?" + urlencode(query))
+        total = int(text(doc, '//input[@name="TOTAL_CNT"]/@value'))
+        size = int(text(doc, '//input[@name="VIEW_SIZE"]/@value'))
+        if size < 1 or text(doc, '//input[@name="CURR_PAGE"]/@value') != str(page):
+            raise ValueError("Unexpected KSIA results page")
+        if total == 0:
+            return
+        for card in rows(doc, '//ul[@class="programList"]/li[.//div[@class="title"]/a]'):
+            link = card.xpath('.//div[@class="title"]/a')[0]
+            title = clean(link.text_content())
+            if not card.xpath('.//div[@class="chips"]/span[normalize-space(.)="모집중"]'):
+                continue
+            if not IDEC_SUBJECT.search(title) or re.search(r"고등학교\s*전용", title):
+                continue
+            period = text(card, './/p[dfn="모집기간"]/span')
+            opens, closes = [datetime.strptime(day.strip(), "%Y.%m.%d").date() for day in period.split("~")]
+            if not opens <= today <= closes:
+                continue
+            course = re.fullmatch(r"""\s*(?:javascript:)?fnMoveView\s*\(\s*['"](\d+)['"]\s*,\s*['"](\d+)['"]\s*\)\s*;?\s*""",
+                                  link.get("onclick", ""))
+            if not course:
+                raise ValueError("Missing KSIA course ID")
+            detail = urljoin(KSIA, "WoUser0101V.do") + "?" + urlencode(
+                {**KSIA_MENU, "WO_SEQ": course[1], "WO_VER_GB": course[2]})
+            school = text(card, './/span[@class="p_name"]')
+            dates = text(card, './/p[dfn="교육기간"]/span')
+            yield today, title, detail, f"{school} · 모집 {period} · 교육 {dates}"
+        if page * size >= total:
+            return
+        page += 1
+
+
 def idec_page(url):
     request = Request(url, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "text/html"})
     try:
@@ -469,6 +508,8 @@ def update_iedm(articles, today):
 
 
 def summarize(board, name, title, url, info):
+    if name == KSIA_NAME:
+        return info
     if name == IDEC_NAME:
         summary, period = info
         try:
@@ -518,6 +559,7 @@ def main():
         ("jobs", "잡코리아", lambda: jobkorea_notices(today)),
         ("training", "한국나노기술원", lambda: training_notices(KANC, False)),
         ("training", "나노종합기술원", lambda: training_notices(NNFC, True)),
+        ("training", KSIA_NAME, lambda: ksia_notices(today)),
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "list/", today)),
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "lst2/?type=lst2", today)),
         ("tech", "TechInsights", tech_notices),
