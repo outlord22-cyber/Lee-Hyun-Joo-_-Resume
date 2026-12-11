@@ -26,6 +26,10 @@ KSIA_NAME = "한국반도체산업협회(KSIA)"
 TECH = "https://www.techinsights.com/resources/blogs"
 PR_NEWSWIRE = "https://www.prnewswire.com/news-releases/business-technology-latest-news/semiconductors-list/"
 SE_FEED = "https://semiengineering.com/feed/"
+NEDO = "https://www.nedo.go.jp/form/event.php?f=press.html"
+NEDO_TOPIC = re.compile(r"半導体|ウ[エェ]ハ|リソグラフィ|プラズマダイシング|チップレット|(?<![a-z0-9])(?:GaN|SiC|HEMT|DRAM|NAND|HBM|EUV)(?![a-z0-9])", re.I)
+SK_TECH = "https://news.skhynix.com/en/category/tech-and-ai/"
+OUTLOOK = "https://www.techinsights.com/2027-outlook"
 IEDM = "https://www.imec-int.com/en/events/iedm"
 IDEC = "https://www.idec.or.kr/edu/apply/"
 IDEC_NAME = "IDEC 반도체설계교육센터"
@@ -367,7 +371,8 @@ def idec_notices(start, today):
 
 
 def tech_notices():
-    for card in rows(fetch(TECH), '//span[@class="field-content"][h6/a and .//time]'):
+    doc = fetch(TECH)
+    for card in rows(doc, '//span[@class="field-content"][h6/a and .//time]'):
         a = card.xpath('h6/a')[0]
         title = clean(a.text_content())
         teaser = text(card, './/p[contains(@class,"blog-text")]')
@@ -377,13 +382,76 @@ def tech_notices():
         stamp = text(card, './/time/@datetime')
         yield datetime.fromisoformat(stamp).date(), title, same_site(TECH, a.get("href")), teaser
 
+    # Annual outlooks are featured resources outside the dated blog list.
+    for anchor in doc.xpath('//h3/a[@href]'):
+        path = urlsplit(anchor.get("href")).path
+        if not re.fullmatch(r"/20\d{2}-outlook/?", path):
+            continue
+        card = anchor.getparent().getparent()
+        stamp = text(card, ".//time/@datetime")
+        if stamp:
+            yield (datetime.fromisoformat(stamp).date(), clean(anchor.text_content()),
+                   same_site(TECH, anchor.get("href")), text(card, './/div[contains(@class,"ti-card__desc")]'))
 
-def se_items_since(earliest):
+
+def update_outlook(articles, today):
+    # The annual hub stays at one URL as TechInsights releases new material.
+    doc = fetch(OUTLOOK)
+    resources = {}
+    counts = {}
+    for section in ("reports", "sessions"):
+        cards = rows(doc, f'//section[@id="{section}"]//article[.//h3]')
+        urls = set()
+        for card in cards:
+            path = "/outlook-2027/" if section == "reports" else "/webinar/"
+            links = [href for href in card.xpath(".//a/@href") if urlsplit(href).path.startswith(path)]
+            if not links:
+                continue
+            url = same_site(OUTLOOK, links[0])
+            urls.add(canonical(url))
+            resources[canonical(url)] = {"url": url, "title": text(card, ".//h3")}
+        counts[section] = len(urls)
+    if not all(counts.values()):
+        raise ValueError("Outlook resource links unavailable")
+    previous = next((item for item in articles if identity(item["url"]) == identity(OUTLOOK)), None)
+    summary = (f"메모리·AI·첨단 패키징·반도체 제조와 지속가능성을 다룬 2027년 산업 전망입니다. "
+               f"보고서 {counts['reports']}건과 웨비나 {counts['sessions']}건을 모아 볼 수 있으며, 전체 자료 열람에는 무료 등록이 필요합니다.")
+    updated = dict(url=OUTLOOK, title="TechInsights 2027 반도체 산업 전망", source="TechInsights",
+                   summary=summary, resources=[resources[k] for k in sorted(resources)])
+    if previous and all(previous.get(k) == v for k, v in updated.items()):
+        return 0
+    if previous:
+        articles.remove(previous)
+    articles.append(dict(date=today.isoformat(), checked_date=True, **updated))
+    return 1
+
+
+def nedo_notices(today):
+    url = NEDO
+    earliest = today - timedelta(days=14)
+    visited = set()
+    while url and url not in visited:
+        visited.add(url)
+        doc = fetch(url)
+        dates = []
+        for row in rows(doc, '//tr[td/time and td/a[@href]]'):
+            date = datetime.fromisoformat(text(row, "td/time/@datetime")).date()
+            dates.append(date)
+            title = text(row, "td/a")
+            if earliest <= date <= today and NEDO_TOPIC.search(text(row, "td[2]") + " " + title):
+                yield date, title, same_site(NEDO, text(row, "td/a/@href")), ""
+        if min(dates) < earliest:
+            return
+        next_links = doc.xpath('//a[normalize-space(.)="次へ"]/@href')
+        url = same_site(NEDO, next_links[0]) if next_links else None
+
+
+def rss_items_since(feed, earliest, timezone=None):
     # WordPress serves just ten posts per page. A busy day can fill several pages.
     page = 1
     seen = set()
     while True:
-        url = SE_FEED if page == 1 else SE_FEED + "?" + urlencode({"paged": page})
+        url = feed if page == 1 else feed + "?" + urlencode({"paged": page})
         request = Request(url, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/rss+xml, application/xml"})
         try:
             with urlopen(request, timeout=20) as response:
@@ -395,7 +463,7 @@ def se_items_since(earliest):
         items = root.findall("./channel/item")
         if not items:
             if page == 1 or root.find("channel") is None:
-                raise ValueError("Invalid Semiconductor Engineering feed")
+                raise ValueError(f"Invalid RSS feed: {feed}")
             return
         before = len(seen)
         past_window = False
@@ -404,7 +472,8 @@ def se_items_since(earliest):
             stamp = item.findtext("pubDate")
             if not href or not stamp:
                 continue
-            date = parsedate_to_datetime(stamp).date()
+            published = parsedate_to_datetime(stamp)
+            date = (published.astimezone(timezone) if timezone else published).date()
             if date < earliest:
                 past_window = True
                 continue
@@ -415,11 +484,11 @@ def se_items_since(earliest):
         if past_window:
             return
         if len(seen) == before:
-            raise ValueError("Semiconductor Engineering pagination did not advance")
+            raise ValueError(f"RSS pagination did not advance: {feed}")
         page += 1
 
 
-def se_excerpt(item):
+def rss_excerpt(item):
     # The RSS attribution repeats the headline and matches the word "semiconductor".
     for field in ("description", "{http://purl.org/rss/1.0/modules/content/}encoded"):
         fragment = html.fragment_fromstring(item.findtext(field) or "", create_parent="div")
@@ -432,11 +501,11 @@ def se_excerpt(item):
 
 
 def semiconductor_engineering_notices(today):
-    for date, href, item in se_items_since(today - timedelta(days=14)):
+    for date, href, item in rss_items_since(SE_FEED, today - timedelta(days=14)):
         title = clean(item.findtext("title") or "")
         if not title or re.search(r"\b(?:earnings|financial results|sponsored webinar)\b", title, re.I):
             continue
-        teaser = se_excerpt(item)
+        teaser = rss_excerpt(item)
         tags = " ".join(item.xpath("category/text()"))
         evidence = " ".join((title, teaser, tags))
         if not (TECH_TOPIC.search(evidence) or PR_PROCESS.search(evidence) or re.search(
@@ -445,6 +514,14 @@ def semiconductor_engineering_notices(today):
             continue
         url = same_site(SE_FEED, href)
         yield date, title, urlunsplit((*urlsplit(url)[:3], "", "")), teaser
+
+
+def sk_hynix_notices(today):
+    # The newsroom's global feed includes individual media assets; the TECH&AI feed contains editorial posts.
+    for date, href, item in rss_items_since(SK_TECH + "feed/", today - timedelta(days=14), ZoneInfo("Asia/Seoul")):
+        title = clean(item.findtext("title") or "")
+        if title:
+            yield date, title, same_site(SK_TECH, href), rss_excerpt(item)
 
 
 def pr_newswire_notices():
@@ -573,8 +650,8 @@ def translation_input(title, description):
     return line.encode()[:500].decode(errors="ignore").strip()
 
 
-def translate_excerpt(excerpt):
-    query = urlencode({"langpair": "en|ko", "q": excerpt})
+def translate_excerpt(excerpt, source_language="en"):
+    query = urlencode({"langpair": source_language + "|ko", "q": excerpt})
     request = Request("https://api.mymemory.translated.net/get?" + query,
                       headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/json"})
     with urlopen(request, timeout=10) as response:
@@ -593,7 +670,7 @@ def translate_pending(articles):
     pending = [article for article in articles if "translation_input" in article]
     for article in pending:
         try:
-            article["summary"] = translate_excerpt(article["translation_input"])
+            article["summary"] = translate_excerpt(article["translation_input"], "ja" if article.get("source") == "NEDO" else "en")
         except OSError:
             # Preserve all inputs for the next daily run if the public service is down or at quota.
             break
@@ -619,6 +696,10 @@ def summarize(board, name, title, url, info):
             return f"{summary} · 전체 모집 기간 {period} (대상별 일정은 원문 참고)"
         return f"{summary} · 신청 {period}"
     if board == "tech":
+        if name == "NEDO":
+            detail = fetch(url)
+            intro = text(detail, '//div[contains(@class,"overview")]/p[1]')
+            info = intro.split("。", 1)[0] if intro else title
         return translation_input(title, info)
     doc = fetch(url)
     if name == "잡코리아":
@@ -653,6 +734,8 @@ def main():
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "list/", today)),
         ("training", IDEC_NAME, lambda: idec_notices(IDEC + "lst2/?type=lst2", today)),
         ("tech", "TechInsights", tech_notices),
+        ("tech", "NEDO", lambda: nedo_notices(today)),
+        ("tech", "SK하이닉스 뉴스룸", lambda: sk_hynix_notices(today)),
         ("tech", "PR Newswire", pr_newswire_notices),
         ("tech", "Semiconductor Engineering", lambda: semiconductor_engineering_notices(today)),
     ]
@@ -687,6 +770,11 @@ def main():
         print(f"imec IEDM: {changes} program updates")
     except (OSError, ValueError, IndexError) as exc:
         errors.append(f"imec IEDM: {type(exc).__name__} reading event")
+    try:
+        changes = update_outlook(data["tech"], today)
+        print(f"TechInsights Outlook: {changes} resource updates")
+    except (OSError, ValueError, IndexError) as exc:
+        errors.append(f"TechInsights Outlook: {type(exc).__name__} reading resources")
     pending = translate_pending(data["tech"])
     if pending:
         errors.append(f"Tech board: {pending} Korean descriptions pending retry")

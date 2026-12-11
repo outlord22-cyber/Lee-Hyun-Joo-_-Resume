@@ -421,6 +421,56 @@
   ],
   "tech": [
     {
+      "date": "2026-12-11",
+      "checked_date": true,
+      "url": "https://www.techinsights.com/2027-outlook",
+      "title": "TechInsights 2027 반도체 산업 전망",
+      "source": "TechInsights",
+      "summary": "메모리·AI·첨단 패키징·반도체 제조와 지속가능성을 다룬 2027년 산업 전망입니다. 보고서 7건과 웨비나 3건을 모아 볼 수 있으며, 전체 자료 열람에는 무료 등록이 필요합니다.",
+      "resources": [
+        {
+          "url": "https://www.techinsights.com/outlook-2027/advanced-packaging",
+          "title": "Advanced Packaging Outlook 2027: CoWoS, HBM, chiplets"
+        },
+        {
+          "url": "https://www.techinsights.com/outlook-2027/ai",
+          "title": "AI Chip Outlook 2027"
+        },
+        {
+          "url": "https://www.techinsights.com/outlook-2027/compute",
+          "title": "Compute Outlook 2027: processors, chiplets, accelerators"
+        },
+        {
+          "url": "https://www.techinsights.com/outlook-2027/five-trends",
+          "title": "Five Trends Reshaping the Market"
+        },
+        {
+          "url": "https://www.techinsights.com/outlook-2027/manufacturing",
+          "title": "Manufacturing Outlook 2027: capex, capacity, fabs"
+        },
+        {
+          "url": "https://www.techinsights.com/outlook-2027/memory",
+          "title": "Memory Outlook 2027: HBM, DRAM and NAND"
+        },
+        {
+          "url": "https://www.techinsights.com/outlook-2027/sustainability",
+          "title": "Sustainability Outlook 2027: emissions, water, AI hardware"
+        },
+        {
+          "url": "https://www.techinsights.com/webinar/2027-outlook-ai-infrastructure",
+          "title": "AI Infrastructure: Outlook for 2027"
+        },
+        {
+          "url": "https://www.techinsights.com/webinar/2027-outlook-packaging-manufacturing",
+          "title": "2027 Outlook for Semiconductor Advanced Packaging and Manufacturing"
+        },
+        {
+          "url": "https://www.techinsights.com/webinar/2027-outlook-sustainability",
+          "title": "Sustainability Outlook for 2027"
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "title": "The Future Of Memory: Where HBM Goes Next",
       "url": "https://semiengineering.com/the-future-of-memory-where-hbm-goes-next/",
@@ -484,6 +534,20 @@
       "source": "PR Newswire"
     },
     {
+      "date": "2026-12-10",
+      "title": "[Tech Note 4] 로봇의 실시간 판단을 뒷받침하는 메모리",
+      "url": "https://news.skhynix.com/en/tech-note-series-ep4/",
+      "summary": "로봇이 센서 입력을 받아 제때 동작하려면 전력·공간·응답 시간에 맞게 데이터를 배치해야 합니다. 로봇 안의 LPDDR·NAND와 엣지 서버·데이터센터의 DRAM·HBM이 추론과 재학습에서 각각 맡는 역할을 설명합니다.",
+      "source": "SK하이닉스 뉴스룸"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "차세대 기지국용 질소 극성 GaN HEMT 개발",
+      "url": "https://www.nedo.go.jp/news/press/AA5_101987.html",
+      "summary": "스미토모전공이 절연 게이트 트랜지스터의 특성 변동을 억제하고 웨이퍼 안의 결정 균일도를 높이는 기술을 개발했습니다. 이 소자를 적용한 증폭기 회로에서 400 MHz 대역폭의 부하 변조 동작을 실증했습니다.",
+      "source": "NEDO"
+    },
+    {
       "date": "2026-12-09",
       "title": "Signal And Power Integrity In The Era Of AI And Chiplets",
       "url": "https://semiengineering.com/signal-and-power-integrity-in-the-era-of-ai-and-chiplets/",
@@ -545,6 +609,13 @@
       "url": "https://www.prnewswire.com/news-releases/koreas-inex-mat-extends-wafer-inspection-chuck-technology-to-glass-substrates-and-hybrid-bonding-302961735.html",
       "summary": "국내 아이넥스엠에이티가 웨이퍼 검사 척의 휨 제어 기술을 유리 기판 검사와 하이브리드 본딩 분야로 확장합니다.",
       "source": "PR Newswire"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "300 mm 웨이퍼의 저온 직접 접합과 플라즈마 다이싱",
+      "url": "https://www.nedo.go.jp/news/press/AA5_101985.html",
+      "summary": "NEDO와 RaaS는 플라즈마로 웨이퍼 표면을 활성화해 200 °C 이하에서 접합하고, 접합 후 정렬 오차를 200 nm 이하로 제어했습니다. 별도의 칩 분리 공정에서는 300 mm 실리콘 웨이퍼의 플라즈마 다이싱 식각률 31.4 μm/min과 면내 균일도 ±2.3%를 보고했습니다.",
+      "source": "NEDO"
     },
     {
       "date": "2026-12-08",
@@ -634,6 +705,13 @@
       "url": "https://semiengineering.com/what-happened-to-high-level-synthesis/",
       "summary": "고수준 합성(HLS)의 초기 기대와 실제 도입 경험을 돌아보고 AI가 생성하는 설계가 합성 작업에 어떤 변화를 줄지 살펴봅니다.",
       "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "고밀도·대면적 반도체 패키지의 통합 개발과 평가",
+      "url": "https://www.nedo.go.jp/news/press/AA5_101984.html",
+      "summary": "레조낙은 일본 기업 14곳이 참여하는 JOINT2 컨소시엄을 통해 재료·장비·기판을 함께 평가하고, 첨단 반도체 패키지의 고밀도화와 대면적화에 대응하는 개발 체계를 구축했습니다.",
+      "source": "NEDO"
     },
     {
       "date": "2026-12-04",
