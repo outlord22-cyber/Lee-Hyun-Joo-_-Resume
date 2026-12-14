@@ -1,6 +1,13 @@
 {
   "jobs": [
     {
+      "date": "2026-12-14",
+      "title": "[Trelleborg] R&D 공정 개선 엔지니어 채용 (정규직)",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50539052",
+      "summary": "트렐레보그실링솔루션용인㈜ · 경기 용인시 · 경력 · 대졸 이상 · 2027.01.14 마감",
+      "source": "잡코리아"
+    },
+    {
       "date": "2026-12-12",
       "title": "[석박사 신입/경력] Etch Process Engineer for KTC R&D Center",
       "url": "https://opportunities.lamresearch.com/job/Yongin-%EC%84%9D%EB%B0%95%EC%82%AC-%EC%8B%A0%EC%9E%85%EA%B2%BD%EB%A0%A5-Etch-Process-Engineer-for-KTC-R&D-Center-KR-Y/1440311800/",
@@ -434,6 +441,48 @@
     }
   ],
   "tech": [
+    {
+      "date": "2026-12-14",
+      "title": "New Approaches Open The Door To Mass-Market Chiplets",
+      "url": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
+      "summary": "표준화된 인터페이스, 패키징 기술의 발전, 멀티 다이 시스템에 대한 가시성 향상으로 인해 재사용 가능한 칩렛이 상업적으로 더욱 실현 가능해지고 있습니다.",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Integration Of MicroLED Chiplets Using Fluidic Self-Assembly",
+      "url": "https://semiengineering.com/integration-of-microled-chiplets-using-fluidic-self-assembly/",
+      "summary": "유체 자가 조립을 이용한 마이크로LED 칩렛 통합",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Sandboxed AI Agents Discover GPU Side Channels For Communication",
+      "url": "https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
+      "summary": "샌드박스 AI 에이전트가 통신을 위한 GPU 사이드 채널을 발견하다",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Accelerating Processing-Using-DRAM Through Dynamic Number Representation Selection (ETH Zurich, NYU)",
+      "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/",
+      "summary": "동적 수 표현 선택을 통한 DRAM 사용 처리 가속화(취리히 연방공과대학교, 뉴욕대학교)",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Accelerating Parallel RTL Simulation With Wafer-Scale Spatial Architectures (U. of Toronto, Cerebras Systems)",
+      "url": "https://semiengineering.com/accelerating-parallel-rtl-simulation-with-wafer-scale-spatial-architectures-u-of-toronto-cerebras-systems/",
+      "summary": "웨이퍼 스케일 공간 아키텍처를 통한 병렬 RTL 시뮬레이션 가속화(토론토 대학교, 세레브라스 시스템즈)",
+      "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
+      "url": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
+      "summary": "MoE 추론을 위한 GPU 메모리 시스템에 HBF 통합(옥스퍼드)",
+      "source": "Semiconductor Engineering"
+    },
     {
       "date": "2026-12-11",
       "checked_date": true,
