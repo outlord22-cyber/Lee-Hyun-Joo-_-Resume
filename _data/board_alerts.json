@@ -364,6 +364,13 @@
   ],
   "training": [
     {
+      "date": "2026-12-16",
+      "title": "SiC MOSFET 공정",
+      "url": "https://infra.ksia.or.kr/user/Wo/WoUser0101V.do?CURRENT_MENU_CODE=MENU0045&SCH_PRM_GB=001&TOP_MENU_CODE=MENU0039&WO_SEQ=643&WO_VER_GB=2",
+      "summary": "금오공과대학교 · 모집 2026.12.15 ~ 2027.01.10 · 교육 2027.01.19 ~ 2027.01.20",
+      "source": "한국반도체산업협회(KSIA)"
+    },
+    {
       "date": "2026-12-11",
       "title": "반도체 Photo/Plasma/Etch 공정특화 과정",
       "url": "https://infra.ksia.or.kr/user/Wo/WoUser0101V.do?CURRENT_MENU_CODE=MENU0045&SCH_PRM_GB=001&TOP_MENU_CODE=MENU0039&WO_SEQ=625&WO_VER_GB=2",
@@ -442,6 +449,38 @@
   ],
   "tech": [
     {
+      "date": "2026-12-15",
+      "title": "The Carbon Scaling Equation: Does Panel-Level Packaging Really Cut AI Emissions?",
+      "url": "https://www.techinsights.com/blog/panel-level-packaging-carbon-footprint-ai",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "TechInsights",
+      "translation_input": "Panel-level packaging can process more AI packages per cycle, but yield and process sequence determine whether it reduces manufacturing emissions."
+    },
+    {
+      "date": "2026-12-15",
+      "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
+      "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "SK하이닉스 뉴스룸",
+      "translation_input": "▪ SK hynix Vice President Yunik Son selected as a plenary keynote speaker at IEDM 2026, one of the world’s premier conferences on semiconductor devices ▪ SK hynix presented 12 papers, ranging from the keynote address to technical sessions, outlining"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "What Comes After AXI Bridges",
+      "url": "https://semiengineering.com/what-comes-after-axi-bridges/",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "Semiconductor Engineering",
+      "translation_input": "Simplifying and speeding up data movement in multi-die assemblies."
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Chip Industry Technical Paper Roundup: Dec. 15",
+      "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-15/",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "Semiconductor Engineering",
+      "translation_input": "Gain-cell memory for 2.5D AI accelerators; low-k boron nitride dielectrics; wafer-scale RTL simulation; HBF for LLM inference; faster processing-using-DRAM; microLED chiplet self-assembly; GPU hardware side channels."
+    },
+    {
       "date": "2026-12-14",
       "title": "New Approaches Open The Door To Mass-Market Chiplets",
       "url": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
@@ -468,6 +507,30 @@
       "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/",
       "summary": "동적 수 표현 선택을 통한 DRAM 사용 처리 가속화(취리히 연방공과대학교, 뉴욕대학교)",
       "source": "Semiconductor Engineering"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)",
+      "url": "https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "Semiconductor Engineering",
+      "translation_input": "Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)",
+      "url": "https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "Semiconductor Engineering",
+      "translation_input": "Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Architecting AI Factories: What The Next AI Stack Makes Possible",
+      "url": "https://semiengineering.com/architecting-ai-factories-what-the-next-ai-stack-makes-possible/",
+      "summary": "한국어 설명을 준비하고 있습니다.",
+      "source": "Semiconductor Engineering",
+      "translation_input": "As racks march toward one megawatt, token per dollar, performance per watt, and total cost of ownership depend on how well the whole system works together."
     },
     {
       "date": "2026-12-13",
