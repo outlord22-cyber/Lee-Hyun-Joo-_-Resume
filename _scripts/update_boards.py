@@ -119,16 +119,32 @@ def same_site(base, href):
 
 
 def fetch(url):
-    for attempt in range(2):
+    for attempt in range(3):
+        delay = 2 ** attempt
         try:
             request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PublicNoticeReader/1.0)",
                                             "Accept": "text/html"})
             with urlopen(request, timeout=15) as response:
                 return html.fromstring(response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
-        except OSError:
-            if attempt:
+        except HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                 raise
-            time.sleep(1)
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            if retry_after:
+                try:
+                    seconds = int(retry_after)
+                except ValueError:
+                    try:
+                        seconds = (parsedate_to_datetime(retry_after) - datetime.now(ZoneInfo("UTC"))).total_seconds()
+                    except (ValueError, TypeError, OverflowError):
+                        raise exc
+                if seconds > 60:
+                    raise
+                delay = max(delay, seconds)
+        except OSError:
+            if attempt == 2:
+                raise
+        time.sleep(delay)
 
 
 def rows(document, xpath):
@@ -169,26 +185,63 @@ def job_pages(start, is_lam):
         url = same_site(start, next_links[0]) if next_links else None
 
 
-def jobkorea_search_results(doc):
-    # The public search page embeds each card's posting ID and original date in
-    # its server-rendered search data. Other lists on the page contain ads and companies.
+def jobkorea_search_results(doc, expected_page=0):
+    # Decode public server-rendered data only; never infer postings from ads.
+    decoder = json.JSONDecoder()
+    frames, candidates = [], []
+
+    def visit(value):
+        if isinstance(value, dict):
+            key = value.get("queryKey")
+            state = value.get("state")
+            if isinstance(key, list) and key[:1] == ["JOB_LIST"] and isinstance(state, dict):
+                result = state.get("data")
+                if (isinstance(result, dict)
+                        and isinstance(result.get("content"), list)
+                        and type(result.get("pageNumber")) is int
+                        and type(result.get("totalPages")) is int
+                        and result["pageNumber"] >= 0
+                        and result["totalPages"] >= 0
+                        and (not result["content"] or result["totalPages"] > result["pageNumber"])):
+                    candidates.append(result)
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
     for script in doc.xpath('//script[not(@src)]/text()'):
-        prefix = "self.__next_f.push("
-        script = script.strip().rstrip(";")
-        if not script.startswith(prefix) or "JOB_LIST" not in script:
-            continue
-        frame = json.loads(script[len(prefix):-1])
-        if not isinstance(frame, list) or len(frame) < 2 or not isinstance(frame[1], str):
-            continue
-        _, marker, tail = frame[1].partition('"queries":')
-        if marker:
-            queries, _ = json.JSONDecoder().raw_decode(tail.lstrip())
-            for query in queries:
-                if query.get("queryKey", [])[:1] == ["JOB_LIST"]:
-                    result = query["state"].get("data")
-                    if isinstance(result, dict) and isinstance(result.get("content"), list):
-                        return result
-    raise ValueError("JobKorea public search results unavailable")
+        script = script.strip()
+        if script.startswith(("{", "[")):
+            try:
+                visit(json.loads(script))
+            except (ValueError, RecursionError):
+                pass
+        for match in re.finditer(r"self\.__next_f\.push\s*\(\s*", script):
+            try:
+                frame, _ = decoder.raw_decode(script[match.end():])
+            except ValueError:
+                continue
+            if (isinstance(frame, list) and len(frame) >= 2
+                    and frame[0] == 1 and isinstance(frame[1], str)):
+                frames.append(frame[1])
+
+    # A query array can span several Flight frames; inspect joined and intact data.
+    for payload in ["".join(frames), *frames]:
+        for match in re.finditer(r'"queries"\s*:\s*', payload):
+            try:
+                queries, _ = decoder.raw_decode(payload[match.end():])
+            except ValueError:
+                continue
+            visit(queries)
+
+    matching = [result for result in candidates if result["pageNumber"] == expected_page]
+    if not matching:
+        pages = sorted({result["pageNumber"] for result in candidates})
+        raise ValueError(f"JobKorea JOB_LIST unavailable: expected page={expected_page}, found={pages}, frames={len(frames)}")
+    if any(result != matching[0] for result in matching[1:]):
+        raise ValueError(f"JobKorea ambiguous JOB_LIST for page={expected_page}")
+    return matching[0]
 
 
 def jobkorea_notices(today):
@@ -196,9 +249,7 @@ def jobkorea_notices(today):
     earliest = today - timedelta(days=14)
     while True:
         url = JOBKOREA + "/Search?" + urlencode({**JOBKOREA_SEARCH, "Page_No": page})
-        result = jobkorea_search_results(fetch(url))
-        if result.get("pageNumber") != page - 1:
-            raise ValueError("Unexpected JobKorea results page")
+        result = jobkorea_search_results(fetch(url), expected_page=page - 1)
         dates = []
         for job in result["content"]:
             date = datetime.fromisoformat(job["createdAt"]).date()
@@ -730,8 +781,10 @@ def translate_excerpt(excerpt, source_language="en"):
                 summary = clean(unescape(result))
                 if len(re.findall(r"[가-힣]", summary)) >= 5 and "MYMEMORY" not in summary.upper():
                     return summary
-        except (OSError, ValueError):
+        except (OSError, ValueError) as exc:
+            print(f"Translation {translate.__name__}: {type(exc).__name__}: {exc}", file=sys.stderr)
             continue
+        print(f"Translation {translate.__name__}: invalid Korean response", file=sys.stderr)
     raise ValueError("Korean translation unavailable")
 
 
@@ -753,16 +806,22 @@ def translate_pending(data):
                 raise ValueError("No article text")
             language = "ja" if article.get("source") == "NEDO" else "en"
             article["summary"] = translate_excerpt(excerpt, language)
-        except (OSError, ValueError, etree.ParserError):
-            article.pop("summary", None)
-            pending.append(article)
+        except (OSError, ValueError, etree.ParserError) as exc:
+            print(f"Translation pending [{article.get('source', 'unknown')}]: {type(exc).__name__}: {exc}", file=sys.stderr)
+            # A previously published, valid Korean description must not disappear.
+            previous = article.get("summary", "")
+            if isinstance(previous, str) and len(re.findall(r"[가-힣]", previous)) >= 5 and "한국어 설명을 준비" not in previous:
+                published.append(article)
+            else:
+                article.pop("summary", None)
+                pending.append(article)
             continue
         del article["translation_input"]
         published.append(article)
     data["tech"] = published
     if pending:
         data["tech_pending"] = pending
-    return len(pending)
+    return len(pending) + sum("translation_input" in article for article in published)
 
 
 def summarize(board, name, title, url, info):
@@ -834,7 +893,7 @@ def main():
                 try:
                     summary = summarize(board, name, title, url, info)
                 except (OSError, ValueError, etree.ParserError) as exc:
-                    errors.append(f"{name}: {type(exc).__name__} reading article")
+                    errors.append(f"{name}: {type(exc).__name__} reading article: {exc}")
                     continue
                 if summary or board == "tech":
                     article = dict(date=date.isoformat(), title=title, url=url, source=name)
@@ -846,7 +905,7 @@ def main():
                     seen.add(key)
                     count += 1
         except (OSError, ValueError, KeyError, IndexError, TypeError, etree.XMLSyntaxError) as exc:
-            errors.append(f"{name}: {type(exc).__name__} reading list")
+            errors.append(f"{name}: {type(exc).__name__} reading list: {exc}")
         print(f"{name}: +{count}")
     try:
         changes = update_iedm(data["tech"], today)
