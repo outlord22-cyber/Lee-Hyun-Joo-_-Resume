@@ -452,98 +452,91 @@
       "date": "2026-12-15",
       "title": "The Carbon Scaling Equation: Does Panel-Level Packaging Really Cut AI Emissions?",
       "url": "https://www.techinsights.com/blog/panel-level-packaging-carbon-footprint-ai",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "TechInsights",
-      "translation_input": "Panel-level packaging can process more AI packages per cycle, but yield and process sequence determine whether it reduces manufacturing emissions."
+      "summary": "60×60 mm AI 패키지를 300 mm 원형 웨이퍼에는 12개, 600×600 mm 패널에는 81개 배치할 수 있습니다. 패널의 탄소 절감 효과는 양품 한 개당 배출량으로 따져야 하며, 수율과 고가의 칩을 붙이기 전에 패널 불량을 걸러낼 수 있는지가 중요합니다.",
+      "source": "TechInsights"
     },
     {
       "date": "2026-12-15",
       "title": "‘Memory performance is AI performance’: SK hynix presents vision for integrated AI memory platform in IEDM 2026 plenary keynote",
       "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "SK하이닉스 뉴스룸",
-      "translation_input": "▪ SK hynix Vice President Yunik Son selected as a plenary keynote speaker at IEDM 2026, one of the world’s premier conferences on semiconductor devices ▪ SK hynix presented 12 papers, ranging from the keynote address to technical sessions, outlining"
+      "summary": "SK하이닉스는 IEDM 2026에서 AI 연산에 필요한 데이터를 더 빠르게 공급하기 위해 웨이퍼 접합으로 메모리 주변회로를 개선하는 방안을 소개했습니다. 소자 공정과 회로 설계를 함께 최적화하고, 그 범위를 패키지와 서버까지 넓히는 전략입니다.",
+      "source": "SK하이닉스 뉴스룸"
     },
     {
       "date": "2026-12-15",
       "title": "What Comes After AXI Bridges",
       "url": "https://semiengineering.com/what-comes-after-axi-bridges/",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "Semiconductor Engineering",
-      "translation_input": "Simplifying and speeding up data movement in multi-die assemblies."
+      "summary": "칩렛 두 개를 잇는 AXI–UCIe 브리지는 칩렛 수가 늘고 캐시 일관성까지 필요해지면 확장에 한계가 생깁니다. 여러 칩렛 사이에서 양방향 데이터를 효율적으로 전달하는 온칩 네트워크(NoC) 방식을 살펴봅니다.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-15",
       "title": "Chip Industry Technical Paper Roundup: Dec. 15",
       "url": "https://semiengineering.com/chip-industry-technical-paper-roundup-dec-15/",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "Semiconductor Engineering",
-      "translation_input": "Gain-cell memory for 2.5D AI accelerators; low-k boron nitride dielectrics; wafer-scale RTL simulation; HBF for LLM inference; faster processing-using-DRAM; microLED chiplet self-assembly; GPU hardware side channels."
+      "summary": "12월 15일자 논문 7편을 모았습니다. 2.5D AI 가속기용 메모리, 고대역폭 플래시, DRAM 내부 연산, 상온 질화붕소 증착, 마이크로LED 자가 조립, 웨이퍼 규모 회로 시뮬레이션, GPU 보안 연구를 다룹니다.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "New Approaches Open The Door To Mass-Market Chiplets",
       "url": "https://semiengineering.com/new-approaches-open-the-door-to-mass-market-chiplets/",
-      "summary": "표준화된 인터페이스, 패키징 기술의 발전, 멀티 다이 시스템에 대한 가시성 향상으로 인해 재사용 가능한 칩렛이 상업적으로 더욱 실현 가능해지고 있습니다.",
+      "summary": "여러 업체의 기성 칩렛을 조합하면 설계·검증 비용과 개발 기간을 줄일 수 있습니다. 이를 위해 업체 간 인터페이스를 표준화하고 패키지 안에서 여러 칩이 함께 동작하는 상태를 검증하는 방법을 소개합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "Integration Of MicroLED Chiplets Using Fluidic Self-Assembly",
       "url": "https://semiengineering.com/integration-of-microled-chiplets-using-fluidic-self-assembly/",
-      "summary": "유체 자가 조립을 이용한 마이크로LED 칩렛 통합",
+      "summary": "액체 속 마이크로LED 칩렛이 녹은 솔더 위에 스스로 정렬되면서 전기적으로 연결되는 조립 기술입니다. 연구진은 18×18 μm 크기의 칩렛을 분당 1만 2천 개 이상 조립하고 수율 99.77%를 기록했습니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "Sandboxed AI Agents Discover GPU Side Channels For Communication",
       "url": "https://semiengineering.com/sandboxed-ai-agents-discover-gpu-side-channels-for-communication/",
-      "summary": "샌드박스 AI 에이전트가 통신을 위한 GPU 사이드 채널을 발견하다",
+      "summary": "연구진은 같은 물리 서버의 격리된 환경에 AI 에이전트 두 개를 배치하고 공개 가중치 모델 6종을 평가했습니다. 공유 GPU를 통해 격리 경계를 넘어 정보가 전달될 수 있는지 살펴본 연구입니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "Accelerating Processing-Using-DRAM Through Dynamic Number Representation Selection (ETH Zurich, NYU)",
       "url": "https://semiengineering.com/accelerating-processing-using-dram-through-dynamic-number-representation-selection-eth-zurich-nyu/",
-      "summary": "동적 수 표현 선택을 통한 DRAM 사용 처리 가속화(취리히 연방공과대학교, 뉴욕대학교)",
+      "summary": "DRAM 내부에서 연산할 때 숫자를 표현하는 방식에 따라 덧셈과 곱셈에 걸리는 시간이 달라집니다. PolyPUM은 반복문마다 연산 종류와 형식 변환 비용을 고려해 계산에 유리한 표현 방식을 선택합니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)",
       "url": "https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "Semiconductor Engineering",
-      "translation_input": "Gain-Cell Memory For Energy-Efficient LLM Inference On 2.5D Chiplet Architectures (USC, Stanford, Yale)"
+      "summary": "2.5D AI 가속기에서 SRAM 캐시를 트랜지스터 두 개로 구성한 게인셀 메모리로 대체하면 누설전력과 면적을 줄일 수 있지만 데이터 유지 시간이 짧습니다. 연구진은 추론 속도를 유지해야 할 때 두 메모리를 섞어 쓰는 설계가 유리하다고 분석했습니다.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)",
       "url": "https://semiengineering.com/room-temp-deposition-of-low-k-boron-nitride-dielectrics-for-advanced-interconnects-ut-austin-tel/",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "Semiconductor Engineering",
-      "translation_input": "Room-Temp Deposition Of Low-k Boron Nitride Dielectrics For Advanced Interconnects (UT Austin, TEL)"
+      "summary": "텍사스대 오스틴과 도쿄일렉트론 연구진이 보라진을 이용한 플라즈마 공정으로 25 °C에서 실리콘 위에 비정질 질화붕소를 증착했습니다. 첨단 배선 사이에 쓸 수 있는 저유전율 절연막으로, 두께를 1~50 nm 범위에서 조절했습니다.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-14",
       "title": "Architecting AI Factories: What The Next AI Stack Makes Possible",
       "url": "https://semiengineering.com/architecting-ai-factories-what-the-next-ai-stack-makes-possible/",
-      "summary": "한국어 설명을 준비하고 있습니다.",
-      "source": "Semiconductor Engineering",
-      "translation_input": "As racks march toward one megawatt, token per dollar, performance per watt, and total cost of ownership depend on how well the whole system works together."
+      "summary": "AI 서버 랙의 전력 요구량이 1 MW에 가까워지면서 GPU와 메모리, 저장장치, 전력 공급, 냉각을 함께 설계해야 하는 이유를 설명합니다. 설계에 따른 효율을 전력당 성능과 비용당 생성 토큰 수로 비교합니다.",
+      "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-13",
       "title": "Accelerating Parallel RTL Simulation With Wafer-Scale Spatial Architectures (U. of Toronto, Cerebras Systems)",
       "url": "https://semiengineering.com/accelerating-parallel-rtl-simulation-with-wafer-scale-spatial-architectures-u-of-toronto-cerebras-systems/",
-      "summary": "웨이퍼 스케일 공간 아키텍처를 통한 병렬 RTL 시뮬레이션 가속화(토론토 대학교, 세레브라스 시스템즈)",
+      "summary": "회로 설계가 복잡해질수록 클록 주기마다 회로 동작을 검증하는 데 시간이 오래 걸립니다. 토론토대와 세레브라스는 웨이퍼 한 장에 배치한 수십만 개의 코어에 RTL 시뮬레이션 작업을 나눠 동시에 처리하는 기법을 제안했습니다.",
       "source": "Semiconductor Engineering"
     },
     {
       "date": "2026-12-13",
       "title": "The Integration Of HBF Into GPU Memory Systems For MoE inference (Oxford)",
       "url": "https://semiengineering.com/the-integration-of-hbf-into-gpu-memory-systems-for-moe-inference-oxford/",
-      "summary": "MoE 추론을 위한 GPU 메모리 시스템에 HBF 통합(옥스퍼드)",
+      "summary": "옥스퍼드대 연구진은 대용량 고대역폭 플래시(HBF)에 MoE 모델의 전문가 가중치를 저장하고, 곧 사용할 가중치만 빠른 HBM으로 미리 옮기는 방식을 제안했습니다. GPU 한 개에서 더 큰 모델을 실행할 때 플래시의 긴 읽기 지연을 줄이려는 설계입니다.",
       "source": "Semiconductor Engineering"
     },
     {

@@ -489,15 +489,24 @@ def rss_items_since(feed, earliest, timezone=None):
 
 
 def rss_excerpt(item):
-    # The RSS attribution repeats the headline and matches the word "semiconductor".
+    # The short description may end in the middle of a sentence. Use the paper
+    # abstract when present, otherwise combine the deck and article paragraphs.
+    paragraphs = []
     for field in ("description", "{http://purl.org/rss/1.0/modules/content/}encoded"):
         fragment = html.fragment_fromstring(item.findtext(field) or "", create_parent="div")
-        for node in fragment.xpath(".//p") or [fragment]:
+        nodes = fragment.xpath(".//p") or [fragment]
+        for index, node in enumerate(nodes):
             line = clean(node.text_content())
             line = re.sub(r"(?:^|\s)The post .+? appeared first on Semiconductor Engineering\.?$", "", line, flags=re.I).strip()
-            if line and not line.lower().startswith(("key takeaways:", "read more", "the post ")):
-                return line
-    return ""
+            if line.lower() in ("abstract", "abstract excerpt") and index + 1 < len(nodes):
+                abstract = clean(nodes[index + 1].text_content()).strip("“”")
+                if abstract:
+                    return abstract
+            if line.startswith(("▲", "▪", "[About the Paper]", "AI doesn’t wait.")):
+                continue
+            if line and not line.lower().startswith(("key takeaways:", "read more", "the post ", "find more ", "find the technical paper")):
+                paragraphs.append(line)
+    return "\n".join(paragraphs[:16])
 
 
 def semiconductor_engineering_notices(today):
@@ -507,7 +516,7 @@ def semiconductor_engineering_notices(today):
             continue
         teaser = rss_excerpt(item)
         tags = " ".join(item.xpath("category/text()"))
-        evidence = " ".join((title, teaser, tags))
+        evidence = " ".join((title, teaser.partition("\n")[0], tags))
         if not (TECH_TOPIC.search(evidence) or PR_PROCESS.search(evidence) or re.search(
                 r"test(?:ing)?|analytics|reliability|defect|inspection|transistor|interconnect|"
                 r"\b(?:EDA|GAA|CFET|SiC|GaN|RF|SoC|CMP|ALD|CVD|GPU|CPU)\b", evidence, re.I)):
@@ -639,45 +648,118 @@ def update_iedm(articles, today):
 
 
 def translation_input(title, description):
-    # MyMemory accepts 500 UTF-8 bytes. Prefer a complete source sentence;
-    # for a clipped press release or abstract the headline is more informative.
-    line = clean(description)
-    if not line or line.endswith(("...", "…")) or "»" in line:
-        line = title
-    if len(line.encode()) > 500:
-        first = re.split(r"(?<=[.!?])\s+(?=[A-Z])", line, maxsplit=1)[0]
-        line = first if len(first.encode()) <= 500 else title
-    return line.encode()[:500].decode(errors="ignore").strip()
+    # Extract one or two complete sentences. Rank the reported result or
+    # proposed method above introductory background and keep source order.
+    keywords = set(re.findall(r"[a-z0-9-]{4,}", title.lower())) - {"that", "this", "what", "with", "from", "into", "next"}
+    candidates = {}
+    for paragraph in description.splitlines():
+        for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“])|(?<=。)", clean(paragraph)):
+            line = sentence.strip(" “”")
+            if (len(line) < 24 or len(line.encode()) > 500 or line.casefold() == title.casefold()
+                    or line.endswith("...") or not line.endswith((".", "!", "?", "。"))):
+                continue
+            if re.match(r"Researchers (at|from) .* published |New technical papers recently|https?://", line, re.I):
+                continue
+            score = min(3, len(keywords.intersection(re.findall(r"[a-z0-9-]{4,}", line.lower()))))
+            if not candidates:
+                score += 2
+            if re.search(r"\b(?:we (?:show|present|propose|find|demonstrate)|introduced|demonstrated|"
+                         r"achieved|reduces?|improves?|developed|announced|our key observation)\b", line, re.I):
+                score += 4
+            if re.search(r"\d\s*(?:%|×|°C|nm\b|µm\b)", line):
+                score += 2
+            candidates.setdefault(line, score)
+    selected = []
+    for sentence in sorted(candidates, key=candidates.get, reverse=True):
+        if len(" ".join(selected + [sentence]).encode()) <= 500:
+            selected.append(sentence)
+        if len(selected) == 2:
+            break
+    return " ".join(line for line in candidates if line in selected)
 
 
-def translate_excerpt(excerpt, source_language="en"):
+def article_excerpt(title, url):
+    # Some lists supply only a headline, a clipped teaser or a link.
+    doc = fetch(url)
+    paragraphs = doc.xpath('//article//p | //div[contains(@class,"post_cnt") or '
+                           'contains(@class,"overview") or contains(@class,"release-body")]//p')
+    body = "\n".join(clean(p.text_content()) for p in paragraphs[:16])
+    return translation_input(title, body) or translation_input(
+        title, text(doc, '//meta[@name="description"]/@content'))
+
+
+def mymemory_translation(excerpt, source_language):
     query = urlencode({"langpair": source_language + "|ko", "q": excerpt})
     request = Request("https://api.mymemory.translated.net/get?" + query,
                       headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/json"})
     with urlopen(request, timeout=10) as response:
         payload = json.load(response)
+    if not isinstance(payload, dict) or not isinstance(payload.get("responseData"), dict):
+        raise ValueError("Invalid translation response")
     if payload.get("quotaFinished") or str(payload.get("responseStatus")) == "429":
         raise OSError("Translation quota reached")
     if str(payload.get("responseStatus")) != "200":
         raise ValueError("Translation service rejected the excerpt")
-    translated = clean(unescape((payload.get("responseData") or {}).get("translatedText") or ""))
-    if not re.search(r"[가-힣]", translated):
-        raise ValueError("No Korean translation produced")
-    return translated
+    return payload["responseData"].get("translatedText")
 
 
-def translate_pending(articles):
-    pending = [article for article in articles if "translation_input" in article]
-    for article in pending:
+def google_translation(excerpt, source_language):
+    query = urlencode({"client": "gtx", "sl": source_language, "tl": "ko", "dt": "t", "q": excerpt})
+    request = Request("https://translate.googleapis.com/translate_a/single?" + query,
+                      headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/json"})
+    with urlopen(request, timeout=10) as response:
+        payload = json.load(response)
+    if not isinstance(payload, list) or not payload or not isinstance(payload[0], list):
+        raise ValueError("Invalid translation response")
+    parts = []
+    for segment in payload[0]:
+        if not isinstance(segment, list) or not segment or not isinstance(segment[0], str):
+            raise ValueError("Incomplete translation")
+        parts.append(segment[0])
+    return " ".join(parts)
+
+
+def translate_excerpt(excerpt, source_language="en"):
+    for translate in (mymemory_translation, google_translation):
         try:
-            article["summary"] = translate_excerpt(article["translation_input"], "ja" if article.get("source") == "NEDO" else "en")
-        except OSError:
-            # Preserve all inputs for the next daily run if the public service is down or at quota.
-            break
-        except ValueError:
+            result = translate(excerpt, source_language)
+            if isinstance(result, str):
+                summary = clean(unescape(result))
+                if len(re.findall(r"[가-힣]", summary)) >= 5 and "MYMEMORY" not in summary.upper():
+                    return summary
+        except (OSError, ValueError):
+            continue
+    raise ValueError("Korean translation unavailable")
+
+
+def translate_pending(data):
+    # Publish only translated entries. Persist unfinished work across feed
+    # rotation and retry it without blocking subsequent articles.
+    published = []
+    pending = []
+    for article in data["tech"]:
+        if "translation_input" not in article:
+            published.append(article)
+            continue
+        excerpt = article["translation_input"]
+        try:
+            if not excerpt or excerpt == article["title"]:
+                excerpt = article_excerpt(article["title"], article["url"])
+                article["translation_input"] = excerpt
+            if not excerpt:
+                raise ValueError("No article text")
+            language = "ja" if article.get("source") == "NEDO" else "en"
+            article["summary"] = translate_excerpt(excerpt, language)
+        except (OSError, ValueError, etree.ParserError):
+            article.pop("summary", None)
+            pending.append(article)
             continue
         del article["translation_input"]
-    return sum("translation_input" in article for article in pending)
+        published.append(article)
+    data["tech"] = published
+    if pending:
+        data["tech_pending"] = pending
+    return len(pending)
 
 
 def summarize(board, name, title, url, info):
@@ -696,10 +778,6 @@ def summarize(board, name, title, url, info):
             return f"{summary} · 전체 모집 기간 {period} (대상별 일정은 원문 참고)"
         return f"{summary} · 신청 {period}"
     if board == "tech":
-        if name == "NEDO":
-            detail = fetch(url)
-            intro = text(detail, '//div[contains(@class,"overview")]/p[1]')
-            info = intro.split("。", 1)[0] if intro else title
         return translation_input(title, info)
     doc = fetch(url)
     if name == "잡코리아":
@@ -740,6 +818,7 @@ def main():
         ("tech", "Semiconductor Engineering", lambda: semiconductor_engineering_notices(today)),
     ]
     data = json.loads(DATA.read_text())
+    data["tech"].extend(data.pop("tech_pending", []))
     errors = []
     for board, name, collect in sources:
         seen = {identity(item["url"]) for item in data[board]}
@@ -751,14 +830,15 @@ def main():
                     continue
                 try:
                     summary = summarize(board, name, title, url, info)
-                except (OSError, ValueError) as exc:
+                except (OSError, ValueError, etree.ParserError) as exc:
                     errors.append(f"{name}: {type(exc).__name__} reading article")
                     continue
-                if summary:
-                    article = dict(date=date.isoformat(), title=title, url=url, summary=summary, source=name)
+                if summary or board == "tech":
+                    article = dict(date=date.isoformat(), title=title, url=url, source=name)
                     if board == "tech":
                         article["translation_input"] = summary
-                        article["summary"] = "한국어 설명을 준비하고 있습니다."
+                    else:
+                        article["summary"] = summary
                     data[board].append(article)
                     seen.add(key)
                     count += 1
@@ -775,7 +855,7 @@ def main():
         print(f"TechInsights Outlook: {changes} resource updates")
     except (OSError, ValueError, IndexError) as exc:
         errors.append(f"TechInsights Outlook: {type(exc).__name__} reading resources")
-    pending = translate_pending(data["tech"])
+    pending = translate_pending(data)
     if pending:
         errors.append(f"Tech board: {pending} Korean descriptions pending retry")
     for articles in data.values():
