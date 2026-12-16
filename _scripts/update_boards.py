@@ -653,7 +653,9 @@ def translation_input(title, description):
     keywords = set(re.findall(r"[a-z0-9-]{4,}", title.lower())) - {"that", "this", "what", "with", "from", "into", "next"}
     candidates = {}
     for paragraph in description.splitlines():
-        for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“])|(?<=。)", clean(paragraph)):
+        # Wire teasers can join the event date to the release dateline.
+        paragraph = clean(paragraph).rpartition("/PRNewswire/")[-1].lstrip(" -–—")
+        for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z“])|(?<=。)", paragraph):
             line = sentence.strip(" “”")
             if (len(line) < 24 or len(line.encode()) > 500 or line.casefold() == title.casefold()
                     or line.endswith("...") or not line.endswith((".", "!", "?", "。"))):
@@ -681,8 +683,9 @@ def translation_input(title, description):
 def article_excerpt(title, url):
     # Some lists supply only a headline, a clipped teaser or a link.
     doc = fetch(url)
-    paragraphs = doc.xpath('//article//p | //div[contains(@class,"post_cnt") or '
-                           'contains(@class,"overview") or contains(@class,"release-body")]//p')
+    paragraphs = doc.xpath('//*[contains(@class,"release-content")]//p')
+    if not paragraphs:
+        paragraphs = doc.xpath('//article//p | //div[contains(@class,"post_cnt") or contains(@class,"overview")]//p')
     body = "\n".join(clean(p.text_content()) for p in paragraphs[:16])
     return translation_input(title, body) or translation_input(
         title, text(doc, '//meta[@name="description"]/@content'))
