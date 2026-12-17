@@ -1,0 +1,10 @@
+<style>
+  .ai-tabs { display: flex; gap: 22px; margin: 0 0 18px; border-bottom: 1px solid var(--line); }
+  .ai-tabs a { display: flex; align-items: center; gap: 6px; padding: 9px 0; color: var(--muted); text-decoration: none; }
+  .ai-tabs a[aria-current] { color: var(--green); box-shadow: 0 2px var(--green); font-weight: 700; }
+  .ai-new { font-size: 10px; color: #fff; background: #226749; border-radius: 5px; padding: 1px 5px; font-weight: 600; }
+</style>
+<nav class="ai-tabs" aria-label="Ai Issue 목차">
+  <a href="{{ '/boards/ai.html' | relative_url }}"{% if page.alert_board == 'ai' %} aria-current="page"{% endif %}>AI 소식</a>
+  <a href="{{ '/boards/ai-support.html' | relative_url }}"{% if page.alert_board == 'ai_kr' %} aria-current="page"{% endif %}>국내 AI 교육·지원<span hidden class="ai-new" data-ai-new>NEW</span></a>
+</nav>

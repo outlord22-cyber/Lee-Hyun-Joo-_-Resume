@@ -22,7 +22,9 @@
 <a href="{{ '/boards/certificates.html' | relative_url }}"{% if page.url == '/boards/certificates.html' %} aria-current="page"{% elsif page.url == '/boards/idec-memory.html' %} aria-current="location"{% endif %}>수료증 및 활동 증빙</a>
 <a href="{{ "/" | relative_url }}#education">학력 및 연락처</a>
 </nav>
-<div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="{{ '/boards/jobs.html' | relative_url }}"{% if page.url == '/boards/jobs.html' %} aria-current="page"{% endif %}>반도체 공정기술 채용</a><a href="{{ '/boards/training.html' | relative_url }}"{% if page.url == '/boards/training.html' %} aria-current="page"{% endif %}>공정·장비 교육</a><a href="{{ '/boards/tech.html' | relative_url }}"{% if page.url == '/boards/tech.html' %} aria-current="page"{% endif %}>TechInsights 기술 알림</a><a href="{{ '/boards/ai.html' | relative_url }}"{% if page.url == '/boards/ai.html' %} aria-current="page"{% endif %}>AI 이슈</a></nav>
+<div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판"><a href="{{ '/boards/jobs.html' | relative_url }}"{% if page.url == '/boards/jobs.html' %} aria-current="page"{% endif %}>반도체 공정기술 채용</a><a href="{{ '/boards/training.html' | relative_url }}"{% if page.url == '/boards/training.html' %} aria-current="page"{% endif %}>공정·장비 교육</a><a href="{{ '/boards/tech.html' | relative_url }}"{% if page.url == '/boards/tech.html' %} aria-current="page"{% endif %}>TechInsights 기술 알림</a>
+{% assign latest_ai_notice = site.data.board_alerts.ai_kr | sort: 'added' | last %}
+<a href="{{ '/boards/ai.html' | relative_url }}"{% if page.url == '/boards/ai.html' %} aria-current="page"{% elsif page.alert_board == 'ai_kr' %} aria-current="location"{% endif %}>Ai Issue<span hidden data-ai-new style="font-size:10px;padding:1px 5px;border-radius:5px;background:#caeada;color:#173e34;font-weight:600" aria-label="국내 AI 교육·지원 새 공고">NEW</span></a></nav>
 <div class="side-label">개인 게시판</div>
 <nav class="nav boards" aria-label="개인 게시판"><a href="{{ '/my-space.html' | relative_url }}"{% if page.url == '/my-space.html' %} aria-current="page"{% endif %}>내 공간</a></nav>
 <div class="side-end"><a href="mailto:outlord@naver.com">outlord@naver.com</a><small>Engineering portfolio · 2026</small></div>
@@ -56,6 +58,11 @@
   window.addEventListener('pageshow', () => setOpen(false));
 
   document.addEventListener('DOMContentLoaded', () => {
+    const added = Date.parse('{{ latest_ai_notice.added | escape }}T00:00:00+09:00');
+    const age = Date.now() - added;
+    if (age >= 0 && age < 3 * 86400000) {
+      document.querySelectorAll('[data-ai-new]').forEach(el => { el.hidden = false; });
+    }
     const sections = Array.from(sidebar.querySelectorAll('.nav a[href*="#"]'), link => ({
       link,
       section: document.getElementById(link.hash.slice(1))

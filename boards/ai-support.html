@@ -1,0 +1,123 @@
+---
+layout: board
+title: 국내 AI 교육·지원
+alert_board: ai_kr
+---
+{% include ai-tabs.html %}
+<style>
+  .kr-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 8px; }
+  .kr-tools[hidden] { display: none; }
+  .kr-tools input, .kr-tools select, .kr-more {
+    min-height: 42px; min-width: 0; border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 11px; background: white; font: inherit; color: var(--green);
+  }
+  .kr-tools input { flex: 1 1 12rem; }
+  .kr-tools output { font-size: 13px; color: var(--muted); min-width: 3em; text-align: right; }
+  .kr-more { width: 100%; margin-top: 18px; background: var(--sage); cursor: pointer; }
+  .kr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: 12px; color: var(--muted); }
+  .kr-kind { border-radius: 5px; padding: 1px 7px; color: var(--green); background: #e2efe6; font-weight: 600; }
+  [data-kind="지원사업"] .kr-kind { color: #395578; background: #e5edf7; }
+  .kr-deadline { color: #994528; font-weight: 600; }
+  .kr-notices .board-post { padding: 18px 0; }
+  .kr-notices h2 { margin: 6px 0; line-height: 1.55; }
+  .kr-notices .kr-facts { margin: 8px 0; color: var(--muted); font-size: 13px; }
+  .kr-facts div { display: flex; gap: 12px; }
+  .kr-facts dt { flex: 0 0 4.25em; white-space: nowrap; color: var(--green); font-weight: 600; }
+  .kr-facts dd { margin: 0; }
+  @media (max-width: 600px) {
+    .kr-tools input { flex-basis: 100%; font-size: 16px; }
+    .kr-tools select { flex: 1; padding: 6px; font-size: 13px; }
+  }
+</style>
+<p>재직자 교육, 온라인 강좌와 AI 지원사업을 모았습니다.</p>
+<div class="kr-tools" hidden>
+  <input id="kr-q" type="search" placeholder="과정명·기관·지역 검색" aria-label="과정명, 기관, 지역 검색">
+  <select id="kr-kind" aria-label="공고 구분">
+    <option value="">전체 공고</option><option>교육</option><option>지원사업</option>
+    <option value="online">온라인 교육</option><option value="new">새 공고</option>
+  </select>
+  <select id="kr-order" aria-label="정렬">
+    <option value="new">새 공고순</option><option value="deadline">마감 임박순</option>
+  </select>
+  <output id="kr-total" for="kr-q kr-kind" aria-live="polite"></output>
+</div>
+<p class="note">매일 오전 9시 17분 수집 예정 · 한국 시간</p>
+<p class="note">새 공고는 3일간 표시합니다. 신청 자격과 마감 시각은 원문에서 확인하세요.</p>
+<div class="kr-notices" data-board="ai_kr">
+  {% for item in site.data.board_alerts.ai_kr %}
+  <article class="board-post" data-kind="{{ item.kind | escape }}" data-added="{{ item.added | escape }}" data-end="{{ item.deadline | escape }}" data-start="{{ item.start | escape }}">
+    <div class="kr-meta">
+      <span class="kr-kind">{{ item.kind | escape }}</span>
+      <span class="ai-new" hidden>NEW</span>
+      <span>{{ item.source | escape }}</span>
+      <span class="kr-deadline"></span>
+    </div>
+    <h2>{{ item.title | escape }}</h2>
+    {% if item.summary and item.summary != empty %}<p>{{ item.summary | escape }}</p>{% endif %}
+    <dl class="kr-facts">
+      {% if item.agency %}<div><dt>수행기관</dt><dd>{{ item.agency | escape }}</dd></div>{% endif %}
+      {% if item.audience %}<div><dt>지원대상</dt><dd>{{ item.audience | escape }}</dd></div>{% endif %}
+      <div><dt>접수</dt><dd>{% if item.period and item.period != empty %}{{ item.period | escape }}{% else %}원문에서 확인{% endif %}</dd></div>
+      {% if item.schedule %}<div><dt>교육</dt><dd>{{ item.schedule | escape }}{% if item.hours %} · {{ item.hours | escape }}{% endif %}</dd></div>{% endif %}
+      {% if item.location %}<div><dt>장소</dt><dd>{{ item.location | escape }}{% if item.level %} · {{ item.level | escape }}{% endif %}</dd></div>{% endif %}
+      {% if item.cost %}<div><dt>교육비</dt><dd>{{ item.cost | escape }}</dd></div>{% endif %}
+    </dl>
+    <a href="{{ item.url | escape }}">모집 공고·신청 안내</a>
+    <time datetime="{{ item.date | escape }}"> · {{ item.date | escape }} 확인</time>
+  </article>
+  {% else %}
+  <p>현재 표시할 공고가 없습니다.</p>
+  {% endfor %}
+</div>
+<p id="kr-none" hidden>조건에 맞는 공고가 없습니다.</p>
+<button type="button" class="kr-more" hidden>더 보기</button>
+<script>
+(() => {
+  const parent = document.querySelector('.kr-notices');
+  const tools = document.querySelector('.kr-tools');
+  const search = tools.querySelector('input');
+  const kind = document.getElementById('kr-kind');
+  const order = document.getElementById('kr-order');
+  const more = document.querySelector('.kr-more');
+  const pageSize = 15;
+  let limit = pageSize;
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const days = iso => (Date.parse(iso) - Date.parse(today)) / 86400000;
+  const rows = [...parent.querySelectorAll('article')].map(post => {
+    const {added, start, end} = post.dataset;
+    const isNew = days(added) <= 0 && days(added) > -3;
+    post.querySelector('.ai-new').hidden = !isNew;
+    const left = end ? days(end) : Infinity;
+    const status = start > today ? '접수 예정' : left === 0 ? '오늘 마감' : left <= 7 ? 'D-' + left : '';
+    post.querySelector('.kr-deadline').textContent = status;
+    const text = post.textContent.toLowerCase();
+    return { post, text, isNew, left, online: post.dataset.kind === '교육' && /온라인|비대면|화상교육/.test(text) };
+  });
+  if (!rows.length) return;
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const sorted = rows.slice();
+    if (order.value === 'deadline') sorted.sort((a,b) => a.left - b.left);
+    let count = 0;
+    for (const row of sorted) {
+      const {post, text, isNew, online, left} = row;
+      const matches = !kind.value || kind.value === post.dataset.kind ||
+        (kind.value === 'online' && online) || (kind.value === 'new' && isNew);
+      const show = !(left < 0) && matches && text.includes(q);
+      post.hidden = !show || ++count > limit;
+      parent.append(post);
+    }
+    tools.querySelector('output').textContent = count + '건';
+    more.hidden = count <= limit;
+    more.textContent = '더 보기 (' + Math.min(limit, count) + ' / ' + count + ')';
+    document.getElementById('kr-none').hidden = count !== 0;
+  }
+  function filter() { limit = pageSize; render(); }
+  search.addEventListener('input', filter);
+  kind.addEventListener('change', filter);
+  order.addEventListener('change', filter);
+  more.addEventListener('click', () => { limit += pageSize; render(); });
+  tools.hidden = false;
+  render();
+})();
+</script>

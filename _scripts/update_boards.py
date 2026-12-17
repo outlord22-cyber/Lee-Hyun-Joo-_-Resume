@@ -1012,6 +1012,8 @@ def update_ai(data, today):
 
 
 def main():
+    from ai_korea import update_ai_korea
+
     today = datetime.now(ZoneInfo("Asia/Seoul")).date()
     sources = [
         ("jobs", "Applied Materials", lambda: job_pages(AMAT, False)),
@@ -1033,6 +1035,8 @@ def main():
     errors = []
     if not update_ai(data, today):
         errors.append("AI board: all feeds unavailable")
+    if not update_ai_korea(data, today):
+        errors.append("AI Korea: all lists unavailable")
     for board, name, collect in sources:
         seen = {identity(item["url"]) for item in data[board]}
         count = 0
