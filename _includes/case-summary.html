@@ -1,0 +1,41 @@
+{% if page.url contains 'etching.html' %}
+<details class="case-glance">
+  <summary>한눈에 보기 · 식각 정지에서 양면 관통까지</summary>
+  <ol>
+    <li><b>문제</b>홀 안에 입자가 쌓여 유리 식각이 멈췄습니다.</li>
+    <li><b>조치</b>SEM으로 막힘을 확인하고 척 온도와 N₂ Blow 조건을 조정했습니다.</li>
+    <li><b>결과</b>두께 500 μm 유리를 양면 관통했습니다. 상부 개구는 약 50 μm였습니다.</li>
+  </ol>
+  <figure class="case-bars">
+    <figcaption>영역별 상대 식각률 · 정상 유리 기준</figcaption>
+    <div><span>정상 유리</span><i style="--w:18.18%"></i><strong>1.0</strong></div>
+    <div><span>레이저 미세균열</span><i style="--w:100%"></i><strong>약 5.5</strong></div>
+  </figure>
+  <a href="#tgv-etch-result">공정 조건과 단면 결과 보기 →</a>
+</details>
+{% elsif page.url contains 'dry-cleaning.html' %}
+<details class="case-glance">
+  <summary>한눈에 보기 · NF₃ 분해 성능 회복과 재납품</summary>
+  <ol>
+    <li><b>문제</b>고객사에서 발생한 연속 운전 중 분해율 저하를 재현했습니다.</li>
+    <li><b>진단</b>RF 전달과 코어 온도를 점검하고 O₂ 표면 처리 전후를 비교했습니다.</li>
+    <li><b>결과</b>표면 처리 후 분해율 회복을 확인하고 코팅 개선 검증과 재납품을 마쳤습니다.</li>
+  </ol>
+  <p>RF 측정값 · 저항 약 40 Ω / 리액턴스 약 +5 Ω / 반사전력 비율 약 1.5%</p>
+  <a href="#source-performance">분해율 변화 그래프와 판단 근거 보기 →</a>
+</details>
+{% elsif page.url contains 'deposition.html' %}
+<details class="case-glance">
+  <summary>한눈에 보기 · CNT 표면의 Si 응집 제어</summary>
+  <ol>
+    <li><b>문제</b>SiH₄ 단독 공급 시 Si가 응집하며 CNT 표면을 넓게 덮었습니다.</li>
+    <li><b>조치</b>H₂ 희석비와 압력을 바꾸고 TEM으로 성장 형태를 비교했습니다.</li>
+    <li><b>결과</b>0.300 Torr, SiH₄와 H₂ 유량비 1 대 15에서 약 2–3 nm 결절을 확인했습니다.</li>
+  </ol>
+  <figure class="case-bars"><figcaption>선정 조건의 가스 유량비 · SiH₄ 기준</figcaption>
+    <div><span>SiH₄</span><i style="--w:6.667%"></i><strong>1</strong></div>
+    <div><span>H₂</span><i style="--w:100%"></i><strong>15</strong></div>
+  </figure>
+  <a href="#growth-result">TEM 관찰 결과 보기 →</a>
+</details>
+{% endif %}

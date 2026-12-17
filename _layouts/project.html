@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.display_title | default: page.title | escape }} | 이현주 · Semiconductor Process Engineer</title>
 <link rel="stylesheet" href="{{ '/resume.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">
+<link rel="stylesheet" href="{{ '/focus.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">
 </head>
 <body>
 <div class="layout">
@@ -12,6 +13,7 @@
 <main class="main project-content process-{{ page.url | split: '/' | last | remove: '.html' | escape }}">
 <a class="back" href="../index.html#career">주요 경력으로 돌아가기</a>
 <header><h1>{{ page.display_title | default: page.title | escape }}</h1><p class="gas">{{ page.gas | escape }}</p><time>{{ page.period | escape }}</time></header>
+{% include case-summary.html %}
 {% for step in page.steps %}
 {% assign image_type = step.image | split: '?' | first | split: '#' | first | downcase | split: '.' | last %}
 {% if image_type == 'gif' %}{% include project-figure.html step=step animation=true %}{% endif %}

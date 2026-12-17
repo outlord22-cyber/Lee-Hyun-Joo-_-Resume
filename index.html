@@ -15,16 +15,18 @@ layout: null
 <meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="{{ share_title }}"/>
 <link rel="stylesheet" href="{{ '/resume.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"/>
+<link rel="stylesheet" href="{{ '/focus.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"/>
 </head>
 <body>
 <div class="layout">
 {% include sidebar.html %}
 <main class="main">
 <header class="intro" id="overview">
-<div class="eyebrow">ENGINEERING PORTFOLIO</div>
+<div class="focus-top"><div class="eyebrow">ENGINEERING PORTFOLIO</div><a href="{{ '/en.html' | relative_url }}" lang="en" hreflang="en">English ↗</a></div>
 <h1>이현주</h1>
 <p class="role">Semiconductor Process Engineer</p>
 <p class="summary">{{ site.data.profile.summary | escape }}</p>
+{% include focus.html %}
 <section class="highlights" id="highlights" aria-labelledby="highlights-title">
 <h2 id="highlights-title">대표 성과</h2>
 <ul>
@@ -191,5 +193,6 @@ layout: null
 <footer class="bottom"><span>© 2026 Lee Hyun-Joo. 공개 가능한 경력·연구 내용 중심.</span><span class="footer-actions"><a href="{{ '/my-space.html' | relative_url }}">내 공간</a><button class="print-btn" onclick="window.print()" type="button">인쇄 / PDF 저장</button></span></footer>
 </main>
 </div>
+<script src="{{ '/focus.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}" defer></script>
 </body>
 </html>
