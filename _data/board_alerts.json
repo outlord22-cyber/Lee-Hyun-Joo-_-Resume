@@ -512,6 +512,13 @@
   ],
   "tech": [
     {
+      "date": "2026-12-17",
+      "title": "Different AI services require different ‘optimal memory’ solutions: SK hynix unveils next-generation HBM STCO platform linking devices to AI systems at IEDM 2026",
+      "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
+      "source": "SK하이닉스 뉴스룸",
+      "summary": "이러한 추세에 발맞춰 SK하이닉스는 글로벌 연구팀과 협력하여 차세대 메모리의 물리적 특성과 AI 서버 성능 간의 관계를 분석하고 최적화하는 시스템-기술 공동 최적화(STCO) 플랫폼을 선보였습니다. 따라서 고대역폭 메모리(HBM)의 용량과 효율성을 지속적으로 개선하는 것이 필수적입니다."
+    },
+    {
       "date": "2026-12-16",
       "title": "Unlocking Z-Pitch Scaling For Next-Generation 3D NAND Flash",
       "url": "https://semiengineering.com/unlocking-z-pitch-scaling-for-next-generation-3d-nand-flash/",
@@ -1163,6 +1170,30 @@
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T14:53:33+09:00",
+      "title": "구글, '제미나이 노트북'에 음악·효과음 추가...맞춤형 오디오 제작",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218566",
+      "source": "AI타임스",
+      "summary": "구글이 AI 기반 자료 분석 도구 '제미나이 노트북(Gemini Notebook)'에 음악과 효과음을 활용한 오디오 콘텐츠 제작 기능을 추가했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T13:48:28+09:00",
+      "title": "메타, AI 안경에 에이전트 '뮤즈' 탑재...음성으로 작업까지 수행",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218553",
+      "source": "AI타임스",
+      "summary": "메타가 개인용 AI 에이전트 '뮤즈(Muse)'를 스마트 안경에 탑재했다. 기존의 음성 대화와 사물 인식을 넘어 스마트폰을 꺼내지 않고도 일정 관리와 쇼핑, 문서 편집 등 다양한 작업을 맡길 수 있게 됐다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T13:40:58+09:00",
+      "title": "구글, 아동 개인정보 문제로 1.3조 합의...학교에 AI 검색 선택권",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218542",
+      "source": "AI타임스",
+      "summary": "구글이 아동의 AI 서비스 이용과 개인정보 보호 문제를 둘러싸고 미국 연방거래위원회(FTC)와 10억달러(약 1조3500억원) 규모의 합의에 도달했다. 이에 따라 전 세계 초·중·고교와 학부모는 학생과 자녀가 사용하는 구글 검색의 AI 기능을 끌 수 있게 된다."
+    },
     {
       "date": "2026-12-17",
       "published": "2026-12-17T13:34:39+09:00",
@@ -1957,6 +1988,39 @@
     }
   ],
   "ai_kr": [
+    {
+      "source": "기업마당",
+      "title": "[인천] 2026년 피지컬 AI 모사ㆍ가상환경 실증 지원사업 참여기업 모집 공고",
+      "kind": "지원사업",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128438",
+      "agency": "인천테크노파크",
+      "posted": "2026-12-17",
+      "period": "2026-12-16 ~ 2026-12-31",
+      "start": "2026-12-16",
+      "deadline": "2026-12-31",
+      "date": "2026-12-17",
+      "added": "2026-12-17",
+      "audience": "인천 관내 피지컬 AI 모사ㆍ가상환경 실증 수요기업",
+      "summary": "모사환경 실증 지원, 가상환경 실증 지원, (공통) AI 모델 재학습 지원",
+      "checked": "2026-12-17"
+    },
+    {
+      "source": "기업마당",
+      "title": "[전국] 2026년 2차 용인ㆍ화성 AI무역지원센터 합동 심화 교육",
+      "kind": "교육",
+      "url": "https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000069994",
+      "agency": "대한무역투자진흥공사",
+      "posted": "2026-12-17",
+      "schedule": "2026-12-28 ~ 2026-12-28",
+      "location": "경기",
+      "date": "2026-12-17",
+      "added": "2026-12-17",
+      "summary": "",
+      "period": "~ 2026-12-28",
+      "start": "",
+      "deadline": "",
+      "checked": "2026-12-17"
+    },
     {
       "source": "기업마당",
       "title": "[전국] 파이썬과 AI 코딩 에이전트 기반 제조 AI 실무 교육",
@@ -2770,7 +2834,8 @@
       "deadline": "",
       "date": "2026-12-17",
       "added": "2026-09-23",
-      "attempt": "2026-12-17"
+      "attempt": "2026-12-17",
+      "absent": "2026-12-17"
     },
     {
       "source": "기업마당",
@@ -2786,7 +2851,8 @@
       "added": "2026-09-17",
       "summary": "애로기술 지원(500만원 이내)",
       "audience": "첨단소재부품산업(지능형로봇ㆍ첨단제조장비ㆍ전장시스템ㆍ정밀 소재ㆍ부품 등) 관련 중소ㆍ중견기업",
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "absent": "2026-12-17"
     },
     {
       "source": "기업마당",
