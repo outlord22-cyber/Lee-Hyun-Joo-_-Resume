@@ -1,0 +1,70 @@
+---
+layout: board
+title: AI 이슈
+alert_board: ai
+---
+<style>
+  .ai-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 8px; }
+  .ai-tools[hidden] { display: none; }
+  .ai-tools input, .ai-tools select, .ai-more {
+    min-height: 42px; min-width: 0; padding: 7px 12px; font: inherit;
+    border: 1px solid var(--line); border-radius: 8px; color: var(--green); background: white;
+  }
+  .ai-tools input { flex: 1 1 12rem; }
+  .ai-tools select { flex: 0 1 auto; }
+  .ai-tools output { color: var(--muted); font-size: 13px; min-width: 4em; text-align: right; }
+  .ai-more { margin: 18px 0; width: 100%; background: var(--sage); cursor: pointer; }
+  [data-board="ai"] .board-post { padding: 18px 0; }
+  [data-board="ai"] h2 { margin: 4px 0 6px; line-height: 1.55; }
+  @media (max-width: 550px) {
+    .ai-tools input { flex-basis: 100%; font-size: 16px; }
+    .ai-tools select { flex: 1; }
+  }
+</style>
+<p>새 모델과 서비스, AI 연구와 산업 소식을 한국어로 요약합니다.</p>
+<div class="ai-tools" hidden>
+  <input type="search" placeholder="제목·요약 검색" aria-label="제목과 한국어 요약 검색" id="ai-search">
+  <select id="ai-source" aria-label="출처 선택">
+    <option value="">모든 출처</option>
+    {% assign sources = site.data.board_alerts.ai | map: 'source' | uniq | sort %}
+    {% for source in sources %}<option>{{ source | escape }}</option>{% endfor %}
+  </select>
+  <output id="ai-count" for="ai-search ai-source" aria-live="polite"></output>
+</div>
+{% include alert-list.html %}
+<p id="ai-empty" hidden>검색 결과가 없습니다. 검색어나 출처를 바꿔 보세요.</p>
+<button class="ai-more" type="button" hidden>더 보기</button>
+<script>
+(() => {
+  const posts = [...document.querySelectorAll('[data-board="ai"] .board-post')];
+  if (!posts.length) return;
+  const tools = document.querySelector('.ai-tools');
+  const search = document.getElementById('ai-search');
+  const source = document.getElementById('ai-source');
+  const more = document.querySelector('.ai-more');
+  const count = document.getElementById('ai-count');
+  const empty = document.getElementById('ai-empty');
+  const pageSize = 15;
+  let limit = pageSize;
+  const rows = posts.map(post => ({
+    post, text: [post.querySelector('h2'), post.querySelector('p')].map(el => el.textContent.toLowerCase()).join(' ')
+  }));
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const matches = rows.filter(({post, text}) =>
+      (!source.value || post.dataset.source === source.value) && text.includes(query));
+    const visible = new Set(matches.slice(0, limit));
+    rows.forEach(row => { row.post.hidden = !visible.has(row); });
+    count.textContent = matches.length + '건';
+    empty.hidden = matches.length > 0;
+    more.hidden = matches.length <= limit;
+    more.textContent = '더 보기 (' + visible.size + ' / ' + matches.length + ')';
+  }
+  function filter() { limit = pageSize; render(); }
+  search.addEventListener('input', filter);
+  source.addEventListener('change', filter);
+  more.addEventListener('click', () => { limit += pageSize; render(); });
+  tools.hidden = false;
+  render();
+})();
+</script>

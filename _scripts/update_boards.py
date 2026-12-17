@@ -1,7 +1,8 @@
-"""Collect official public notices for the three GitHub Pages boards."""
+"""Collect official public notices for the GitHub Pages boards."""
 import hashlib
 from email.utils import parsedate_to_datetime
 from html import unescape
+from http.client import HTTPException
 import json
 import re
 import sys
@@ -862,6 +863,154 @@ def summarize(board, name, title, url, info):
     return f"{name}의 교육 공지입니다. " + (clean(re.split(r"[.!?]\s", body)[0])[:110] if body and not body.startswith("안녕") else title)
 
 
+# Sources with Korean editions keep publishing even when translation is offline.
+AI_FEEDS = {
+    "OpenAI": "https://openai.com/ko-KR/news/rss.xml",
+    "구글코리아": "https://blog.google/intl/ko-kr/rss/",
+    "NVIDIA": "https://blogs.nvidia.co.kr/feed/",
+    "AI타임스": "https://www.aitimes.com/rss/allArticle.xml",
+    "MIT News": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+}
+AI_TOPIC = re.compile(
+    r"(?<![a-z])(?:AI|AGI|LLMs?|GPT|ChatGPT|Claude|Gemini|Codex|DeepSeek|Copilot|"
+    r"Anthropic|Llama|VLM|NPU|Grok|Gemma|Lyria|Nemotron|Perplexity)(?![a-z])|"
+    r"artificial intelligence|machine[- ]learning|deep[- ]learning|neural network|language model|"
+    r"인공지능|생성형|딥러닝|머신러닝|기계학습|대규모 언어|신경망|멀티모달|에이전트|"
+    r"챗봇|챗지피티|앤트로픽|클로드|딥마인드|제미나이|딥시크|코파일럿|그록|코덱스", re.I)
+KST = ZoneInfo("Asia/Seoul")
+
+
+def ai_published(stamp):
+    # AI Times uses a local wall clock, the other feeds include an offset.
+    try:
+        dt = datetime.fromisoformat(stamp)
+    except ValueError:
+        dt = parsedate_to_datetime(stamp)
+    return dt.astimezone(KST) if dt.tzinfo else dt.replace(tzinfo=KST)
+
+
+def ai_key(title):
+    return re.sub(r"[\W_]+", "", title.casefold())
+
+
+def korean_summary(title, excerpt):
+    """Select a short, self-contained lead and (when useful) a supporting fact."""
+    lines = []
+    for paragraph in excerpt.splitlines():
+        # Some RSS publishers concatenate paragraphs without a space.
+        for sentence in re.split(r"(?<=[.!?])\s+|(?<=다\.)(?=\S)", clean(paragraph)):
+            line = re.sub(r"\(대표 [가-힣]{2,4}\)", "", sentence.strip())
+            line = re.sub(r"(방법|사례|내용|과정|이유)(을|를) (?:알아보세요|확인하세요)\.$",
+                          r"\1\2 소개합니다.", line)
+            if (not 20 <= len(line) <= 190 or not re.search(r"[다요죠까][.!?]$", line)
+                    or line.startswith(("■", "▶", "※", "▲"))
+                    or line.endswith(("...", "….")) or ai_key(line) == ai_key(title)
+                    or len(re.findall("[가-힣]", line)) < 10
+                    or re.search(r"한국어 설명을 준비|MYMEMORY|무료 구독|무단 전재|https?://|\[광고\]", line, re.I)
+                    or re.search(r"[A-Za-z]{2,}(?:\s+[A-Za-z]{2,}){5,}", line)):
+                continue
+            if lines and (line in lines or len(lines[0]) + len(line) > 145
+                          or re.search(r"보세요|확인하세요|구독하세요|만나세요", line)):
+                continue
+            lines.append(line)
+            if len(lines) == 2 or len(line) >= 85:
+                return " ".join(lines)
+    return " ".join(lines)
+
+
+def ai_notices(name, feed, today):
+    request = Request(feed, headers={"User-Agent": "PublicNoticeReader/1.0",
+                                    "Accept": "application/rss+xml, application/xml"})
+    with urlopen(request, timeout=20) as response:
+        root = etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
+    items = root.findall("./channel/item")
+    if not items:
+        raise ValueError("No RSS items")
+    for item in items:
+        try:
+            published = ai_published((item.findtext("pubDate") or "").strip())
+            if not today - timedelta(days=10) <= published.date() <= today:
+                continue
+            url = same_site(feed, (item.findtext("link") or "").strip())
+            title = clean(unescape(item.findtext("title") or ""))
+            excerpt = rss_excerpt(item)
+        except (ValueError, TypeError, OverflowError, etree.ParserError):
+            continue
+        if not title or not excerpt or re.search(r"^\[(?:AI리더의 서가|광고|부고|인사|\d+월\d+일)\]|to step down as", title, re.I):
+            continue
+        if name != "OpenAI" and not AI_TOPIC.search(title + " " + excerpt.splitlines()[0][:180]):
+            continue
+        article = dict(date=published.date().isoformat(), published=published.isoformat(),
+                       title=title, url=url, source=name)
+        summary = korean_summary(title, excerpt)
+        if summary:
+            article["summary"] = summary
+        elif not re.search("[가-힣]", excerpt):
+            english = translation_input(title, excerpt.splitlines()[0]) or translation_input(title, excerpt)
+            if not english:
+                continue
+            article["translation_input"] = english
+        else:
+            continue
+        yield article
+
+
+def update_ai(data, today):
+    published = list(data.get("ai", []))
+    seen = {identity(a["url"]) for a in published}
+    titles = {ai_key(a["title"]) for a in published}
+    # Keep untranslated excerpts separate from the public list even if they
+    # disappear from the source feed before translation recovers.
+    queue = {identity(a["url"]): a for a in data.get("ai_pending", [])
+             if a["date"] >= (today - timedelta(days=30)).isoformat()}
+    successful = 0
+    for name, feed in AI_FEEDS.items():
+        try:
+            articles = list(ai_notices(name, feed, today))
+            successful += 1
+            for article in articles:
+                key = identity(article["url"])
+                if key not in queue or ("summary" in article and "summary" not in queue[key]):
+                    queue[key] = article
+            print(f"AI / {name}: {len(articles)} recent items")
+        except (OSError, HTTPException, ValueError, etree.LxmlError) as exc:
+            print(f"AI / {name}: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+    pending = []
+    attempts = 0
+    added = 0
+    for article in sorted(queue.values(), key=lambda a: a["published"], reverse=True):
+        key, title = identity(article["url"]), ai_key(article["title"])
+        if key in seen or title in titles:
+            continue
+        if "translation_input" in article:
+            summary = ""
+            # Limit the impact of a translation outage on the other boards.
+            if attempts < 8:
+                attempts += 1
+                try:
+                    summary = korean_summary(article["title"], translate_excerpt(article["translation_input"]))
+                except (OSError, HTTPException, ValueError, TypeError):
+                    pass
+            if not summary:
+                pending.append(article)
+                continue
+            article = dict(article, summary=summary)
+            del article["translation_input"]
+        seen.add(key)
+        titles.add(title)
+        published.append(article)
+        added += 1
+    # Bound this high-volume feed without trimming the other archives.
+    data["ai"] = sorted(published, key=lambda a: a["published"], reverse=True)[:300]
+    if pending:
+        data["ai_pending"] = pending
+    else:
+        data.pop("ai_pending", None)
+    print(f"AI: +{added}, {len(pending)} pending, {successful}/{len(AI_FEEDS)} feeds read")
+    return successful
+
+
 def main():
     today = datetime.now(ZoneInfo("Asia/Seoul")).date()
     sources = [
@@ -882,6 +1031,8 @@ def main():
     data = json.loads(DATA.read_text())
     data["tech"].extend(data.pop("tech_pending", []))
     errors = []
+    if not update_ai(data, today):
+        errors.append("AI board: all feeds unavailable")
     for board, name, collect in sources:
         seen = {identity(item["url"]) for item in data[board]}
         count = 0

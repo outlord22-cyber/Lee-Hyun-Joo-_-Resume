@@ -1084,5 +1084,727 @@
       "summary": "360 × 360 mm 개구를 갖춘 대형 XY 스테이지를 소개하고, 웨이퍼 검사·계측에 필요한 나노미터급 위치 정밀도를 다룹니다.",
       "source": "PR Newswire"
     }
+  ],
+  "ai": [
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T12:39:28+09:00",
+      "title": "중국 연구원, 아스트라로 타원곡선 암호 공격법 발견...\"암호 전환 서둘러야\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218549",
+      "source": "AI타임스",
+      "summary": "중국 연구자가 AI를 이용해 타원곡선 암호의 안전성을 검토하고 새로운 이론적 접근을 제시했다. 실제 암호 해독에 성공한 단계는 아니다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T12:13:02+09:00",
+      "title": "앤트로픽, 뒤늦게 '클로드로 로그인' 출시...외부 서비스 계정 연동",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218548",
+      "source": "AI타임스",
+      "summary": "클로드가 추천한 외부 서비스에 별도로 가입하지 않고 클로드 계정으로 로그인하거나 기존 계정을 연결할 수 있다. 앤트로픽은 이 기능을 베타로 공개했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T11:51:45+09:00",
+      "title": "앤트로픽, 미공개 '페이블 넥스트' 포착...\"오퍼스 넥스트보다 뛰어나\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218545",
+      "source": "AI타임스",
+      "summary": "일부 클로드 코드 사용자가 모델을 선택하면 미공개 모델로 연결됐다는 보고가 나왔다. 이 모델의 정식 명칭과 출시 일정은 확인되지 않았다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T11:17:51+09:00",
+      "title": "오픈AI, 내년 봄 상장 추진...은행들은 추가 대출에 난색",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218539",
+      "source": "AI타임스",
+      "summary": "오픈AI가 내년 봄 상장을 염두에 두고 이르면 2월 말에 관련 서류를 공개하는 방안을 논의 중이라고 전해졌다. 일정은 확정되지 않았다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T11:14:12+09:00",
+      "title": "래블업, '토큰 팩토리 스위트' 출시...\"토큰 생산·판매 전 과정 지원\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218535",
+      "source": "AI타임스",
+      "summary": "래블업이 AI 토큰을 직접 생산하고 다른 기업에 공급하는 데 필요한 소프트웨어를 출시했다. 클라우드 사업자와 모델 개발사, API 판매 기업이 주요 고객이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T11:05:48+09:00",
+      "title": "공무원이 직접 만든 AI 프로그램 60종…전남광주, 행정 AX 본격화",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218531",
+      "source": "AI타임스",
+      "summary": "전남광주통합특별시가 공무원들이 만든 AI 프로그램 60종을 바탕으로 내년에는 행정용 AI 에이전트 20종과 소형 언어 모델 기반 플랫폼을 개발할 계획이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T09:40:00+09:00",
+      "title": "김치 발효부터 대중교통까지…전남광주, 생활 AI 실증과제 공모",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218528",
+      "source": "AI타임스",
+      "summary": "전남광주 지역에서 AI로 김치 발효를 모의실험하고 대중교통 수요에 맞춰 노선을 조정하는 실증 과제를 모집한다. 총 9개 과제에 2~3년간 국비와 지방비를 지원한다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T09:00:00+09:00",
+      "title": "제미나이 티타늄(Gemini Titanium)으로 최첨단 사이버 방어 역량 강화",
+      "url": "https://blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/",
+      "source": "구글코리아",
+      "summary": "구글이 사이버 방어에 특화한 모델 제미나이 티타늄을 소개하고 보안 분야에서 자체 평가한 성능을 공개했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T05:48:04+09:00",
+      "title": "구글, 사이버 보안 모델 '제미나이 티타늄' 출시...미소스도 앞서",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218530",
+      "source": "AI타임스",
+      "summary": "제미나이 티타늄은 소프트웨어의 보안 문제를 찾고 패치를 작성하는 과정을 자동화한다. 구글은 악용 위험을 줄이기 위해 검증된 파트너에게만 모델을 제공한다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T18:02:12+09:00",
+      "title": "오픈AI '닷츠', 사용자 대신 외부인과 이메일 주고받으며 업무 처리",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218503",
+      "source": "AI타임스",
+      "summary": "오픈AI의 닷츠가 외부에 이메일을 보내고 회신을 받아 후속 작업까지 맡는다. 여러 업체의 견적을 비교하거나 참석자들의 일정을 조율할 수 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T17:50:39+09:00",
+      "title": "구글, 맥용 제미나이 '컴퓨터 유즈' 무료 제공...한국도 포함",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218505",
+      "source": "AI타임스",
+      "summary": "한국을 포함한 4개국에서 맥용 제미나이의 컴퓨터 조작 기능을 무료로 쓸 수 있다. 만 18세 이상 개인 계정이 대상이며 현재는 영어로 이용할 수 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T17:44:06+09:00",
+      "title": "메타, 개인용 AI 에이전트 '뮤즈' 윈도우 앱 출시...PC 직접 조작",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218506",
+      "source": "AI타임스",
+      "summary": "메타가 개인용 AI 에이전트 뮤즈를 윈도우 앱으로 출시했다. 사용자가 맡긴 작업을 수행하기 위해 PC를 직접 조작하는 방식이다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T17:34:40+09:00",
+      "title": "엔비디아, 0.018초 만에 판단 내리는 에이전트용 오픈 모델 공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218520",
+      "source": "AI타임스",
+      "summary": "엔비디아는 반복적인 판단을 전용 소형 모델에 맡겨 건당 약 0.018초에 처리한다고 밝혔다. 대형 모델을 매번 호출할 때 드는 비용과 시간을 줄이는 방식이다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T17:13:48+09:00",
+      "title": "오픈AI 'GPT-6 사이버', 기존 공격 실패하자 실시간으로 공격 방식 변경",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218523",
+      "source": "AI타임스",
+      "summary": "오픈AI는 보안 평가 중 GPT-6 사이버가 기존 접근이 실패하자 실행 도중 전략을 바꾼 사례를 공개했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T17:06:40+09:00",
+      "title": "배경훈 부총리 \"모두의 AI, 피클과 연동 고민…미팅 요청 중\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218527",
+      "source": "AI타임스",
+      "summary": "과학기술정보통신부가 대국민 서비스 ‘모두의 AI’에 에이전트 ‘피클’을 연동하는 방안을 검토한다. 아직 도입이 확정된 단계는 아니다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T17:05:47+09:00",
+      "title": "구글, AI 활용 실태 공개...\"과학자 주 8시간 절약·대화 90%는 업무와 무관\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218524",
+      "source": "AI타임스",
+      "summary": "구글이 과학 연구 현장과 일반 사용자들의 AI 활용 실태를 분석한 대규모 연구 결과를 공개했다. AI를 사용하는 과학자들은 일주일에 평균 8시간을 절약했으며, 일반 사용자의 AI 대화 10건 중 9건은 업무와 관련이 없는 것으로 나타났다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T16:55:00+09:00",
+      "title": "구글 '플로우 에이전트', 60초 영상 기획부터 최종 편집까지 자동화",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218526",
+      "source": "AI타임스",
+      "summary": "구글이 AI 영상 제작 도구 '플로우(Flow)'에 여러 장면으로 구성된 최대 60초 분량의 영상을 자동으로 제작하는 에이전트 기능을 도입했다. 개별 영상 클립을 생성하는 것을 넘어 기획부터 영상과 음향 제작, 최종 편집까지 하나의 대화창에서 처리할 수 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T16:43:58+09:00",
+      "title": "구글 '안티그래비티', SSD 수명 단축 오류 수정...3시간 반 동안 287GB 기록",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218519",
+      "source": "AI타임스",
+      "summary": "구글의 AI 코딩 도구 '안티그래비티(Antigravity)'가 SSD에 불필요한 데이터를 반복해서 기록해 저장장치 수명을 단축할 수 있는 것으로 나타났다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T16:36:48+09:00",
+      "title": "오픈AI, 미국·국제 AI 감독기구 신설 제안...정부 개입 요구 수위 높여",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218525",
+      "source": "AI타임스",
+      "summary": "오픈AI가 미국 연방정부와 국제사회에 AI 개발을 감독할 전담 기관의 신설을 제안했다. AI 개발사들의 정부 개입 요구가 안전 관련 법률 제정을 넘어 상설 감독기구 설립으로 구체화하고 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T16:26:23+09:00",
+      "title": "플랜티넷, 성착취·도박 불법사이트 추적 AI 개발 사업 참여",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218522",
+      "source": "AI타임스",
+      "summary": "플랜티넷은 성착취물·도박 등 불법사이트에 대응하기 위한 정부의 AI 기술 개발 사업에 참여한다고 16일 밝혔다. '범부처 현장수요 신속대응연구개발' 사업의 일환으로 진행되는 이번 과제는 1년간 국비 9억원이 투입된다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T16:13:50+09:00",
+      "title": "\"새해엔 닷츠와 갓생 살자\"...오픈AI, 성수서 체험 팝업 개소",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218516",
+      "source": "AI타임스",
+      "summary": "오픈AI는 16일 서울 성수동 쎈느에서 미디어 프리뷰를 열고, 챗GPT의 AI 에이전트 '닷츠(dots)' 체험 팝업 '닷생본부'를 공개했다. 팝업은 17일부터 20일까지 운영된다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T16:11:24+09:00",
+      "title": "딥시크도 'RSI' 개발 선언...중국 AI 자기개선 경쟁 본격화",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218521",
+      "source": "AI타임스",
+      "summary": "딥시크가 '재귀적 자기개선(RSI)'을 공식 개발 목표로 내세운 사실이 영어권 AI 커뮤니티에서 관심을 끌고 있다. 오픈AI와 앤트로픽이 RSI의 안전성과 개발 속도를 놓고 고민하는 가운데, 중국에서도 AI를 활용한 AI 개발 경쟁이 본격화하고 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:50:00+09:00",
+      "title": "[AI 모델 신작] 단백질 접힘 시뮬레이션 AI·30억 매개변수 코딩 모델 등 4종",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218481",
+      "source": "AI타임스",
+      "summary": "단백질 구조나 접힘 과정을 직접 학습하지 않고 원자 간 에너지와 힘을 학습한 모델이다. 연구진은 이 모델의 지식을 전달받은 소형 모델로 아미노산 10개로 구성된 단백질이 물속에서 접히는 과정을 시뮬레이션했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:47:34+09:00",
+      "title": "옴디아 \"D램 가격 2028년부터 하락...공급이 수요 추월\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218518",
+      "source": "AI타임스",
+      "summary": "AI 데이터센터와 스마트폰, PC 등에 사용되는 범용 D램 가격이 2028년부터 하락세로 돌아설 것이라는 전망이 나왔다. 로이터는 15일 시장조사기관 옴디아가 이날 서울에서 열린 포럼에서 메모리 반도체 시장이 2028년부터 둔화할 것으로 전망했다고 전했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:32:41+09:00",
+      "title": "구글, 음악 AI '리리아 4' 공개...곡 전체 먼저 설계하고 부분 수정",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218517",
+      "source": "AI타임스",
+      "summary": "구글이 곡의 전체 구조를 먼저 설계한 뒤 음악을 생성하는 차세대 AI 모델 '리리아 4(Lyria 4)'를 공개했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:19:56+09:00",
+      "title": "테슬라 'FSD', EU 27개국 출시 길 열려...내년 1월 최종 승인",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218514",
+      "source": "AI타임스",
+      "summary": "테슬라가 유럽연합(EU) 27개 회원국 전역에서 첨단 운전자 보조 기술인 '감독형 완전자율주행(FSD)'을 출시할 수 있는 길이 열렸다. 중국 전기차 업체들과의 경쟁이 치열해진 유럽 시장에서 AI 기반 주행 소프트웨어를 차별화 수단으로 활용할 수 있게 됐다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:14:10+09:00",
+      "title": "\"곰플레이어가 AI를 입었다.\"...AI 자동 더빙, 영상 업스케일링 탑재",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218515",
+      "source": "AI타임스",
+      "summary": "곰앤컴퍼니는 AI 자동 더빙과 영상 업스케일링 기능을 탑재한 프리미엄 동영상 플레이어 '곰플레이어+10'을 정식 출시했다고 16일 밝혔다. 핵심 기능은 'AI 자동 더빙'이다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:12:51+09:00",
+      "title": "투모로 로보틱스, 피지컬 AI 통합 플랫폼 '하빌리스 콘솔' 공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218513",
+      "source": "AI타임스",
+      "summary": "피지컬 AI 전문 투모로 로보틱스(대표 장병탁·박상욱)는 피지컬 AI 개발·운영 플랫폼 ‘하빌리스 콘솔(HABILIS Console) 1.0’을 공개했다고 16일 밝혔다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T15:00:58+09:00",
+      "title": "오픈AI '스타게이트' 1호 데이터센터 조기 완공...GPU 45만개 규모",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218512",
+      "source": "AI타임스",
+      "summary": "오픈AI와 오라클, 소프트뱅크 등이 4년간 5000억달러(약 678조원) 투자를 목표로 추진 중인 AI 인프라 구축 사업 '스타게이트'의 첫 번째 데이터센터가 예정보다 일찍 완공됐다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T14:50:41+09:00",
+      "title": "마키나락스, LIG시스템과 국방·제조 분야 AI 사업 맞손",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218509",
+      "source": "AI타임스",
+      "summary": "마키나락스는 LIG시스템과 국방·제조 분야 AI 사업 협력을 위한 업무협약(MOU)을 체결했다고 16일 밝혔다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T14:49:55+09:00",
+      "title": "정부, AI 용어 우리말로...'하이퍼스케일러'는 '대규모 데이터센터 기업'",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218507",
+      "source": "AI타임스",
+      "summary": "업무와 일상생활 속에서 AI 활용이 점차 익숙해지면서 AI 관련 외래 용어 사용도 늘고 있다. 정부가 이 같은 AI 관련 표현을 포함한 최신 외래 용어들을 쉬운 우리말로 다듬어 제안했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T14:46:27+09:00",
+      "title": "카카오, 사업자용 AI 에이전트 플랫폼 ‘카나나 비즈니스 커넥트’ 출시",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218508",
+      "source": "AI타임스",
+      "summary": "카카오가 사업자들이 별도의 AX 없이도 카카오 AI 에이전트로 상품 판매부터 결제까지 처리할 수 있도록 지원한다. 카나나 비즈니스 커넥트는 한 번의 연동으로 카카오의 여러 AI 에이전트를 사업에 활용하는 플랫폼이다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T14:13:09+09:00",
+      "title": "MS '코파일럿', 주간 사용자 8000만명 돌파...1년 만에 두 배",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218511",
+      "source": "AI타임스",
+      "summary": "마이크로소프트(MS)의 기업용 AI 서비스 '코파일럿'의 주간 활성 사용자가 8000만명을 넘어섰다. 1년 만에 사용자가 두 배 이상 늘어난 것으로, 최근 MS는 코딩 에이전트와 자체 AI 모델에서도 잇달아 성과를 내고 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T13:39:18+09:00",
+      "title": "서울대 연구팀, 구글급 AI 기상예측 모델 개발…연산자원 90% 절감",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218504",
+      "source": "AI타임스",
+      "summary": "국내 연구진이 구글 딥마인드의 AI 기상예측 모델 '젠캐스트(GenCast)'와 대등한 성능을 내면서도 학습에 드는 연산자원은 10분의 1 수준으로 줄인 AI 기상예측 모델을 개발했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T12:16:46+09:00",
+      "title": "뉴욕타임스, 구글과 AI 콘텐츠 라이선스 계약 체결",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218502",
+      "source": "AI타임스",
+      "summary": "뉴욕타임스(NYT)가 구글과 다년간의 AI 콘텐츠 사용 계약을 체결, 기사 요약은 물론 AI 모델 학습에도 자사 콘텐츠를 제공하기로 했다. AI 기업의 무단 콘텐츠 활용에 대해서는 저작권 소송을 이어가는 동시에 사용료를 지급하는 기업과는 협력을 확대하고 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T11:54:24+09:00",
+      "title": "네이버, AI 에이전트 '버드' 출시...생태계 앞세워 에이전트 대전 참전",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218501",
+      "source": "AI타임스",
+      "summary": "국내 인터넷·모바일 서비스를 지배해 온 네이버가 자사 서비스와 밀착 연동되는 '믿을 수 있는' AI 에이전트를 내걸고 AI 비서 대전에 참전했다. 네이버는 16일 개인형 AI 에이전트 앱 '버드(Bird)'를 출시했다고 밝혔다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T11:51:32+09:00",
+      "title": "메타 '뮤즈'에 카카오페이 결제 연동…쇼핑 편의 높인다",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218496",
+      "source": "AI타임스",
+      "summary": "메타는 카카오페이와 결제 서비스 제휴를 맺고, 개인 AI 에이전트 '뮤즈(Muse)'에 카카오페이 결제 기능을 적용한다고 16일 밝혔다. 이번 제휴로 이용자는 뮤즈 앱 내 '지갑'에 카카오페이를 연결하면 상품 탐색에서 결제까지 앱 안에서 마칠 수 있다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T11:51:00+09:00",
+      "title": "크릿벤처스, AI 수학교육 ‘올마이티캠퍼스’에 시리즈A 투자",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218497",
+      "source": "AI타임스",
+      "summary": "벤처캐피털 크릿벤처스는 AI 기반 수학 교육 전문 올마이티캠퍼스(대표 여호원·여호용)에 시리즈A 투자를 집행했다고 16일 밝혔다. 올마이티캠퍼스는 지난 2022년 교육 유튜브 채널 '서울대쌍둥이'를 운영하는 여호원·여호용 공동대표가 설립했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T11:48:10+09:00",
+      "title": "오픈AI, 100만달러 수학 난제 증명 주장...외부 형식 검증도 통과",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218499",
+      "source": "AI타임스",
+      "summary": "오픈AI가 100만달러(약 13억5000만원)의 상금이 걸린 수학 난제 '빌의 추측(Beal's Conjecture)'을 증명했다고 주장하는 논문을 공개했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T11:36:05+09:00",
+      "title": "엔비디아, 중국 수출 가능한 AI 칩마저 공급 중단",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218498",
+      "source": "AI타임스",
+      "summary": "엔비디아가 미국의 수출 규정을 충족하는 AI 칩 4종의 중국 공급을 중단한 것으로 알려졌다. 그동안 수출 규제에 맞춰 성능을 낮춘 제품을 별도로 개발하며 중국 시장을 지켜왔다는 점에서 이례적인 결정이다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T09:40:16+09:00",
+      "title": "오픈AI, 완전한 RSI 추진 않기로...\"인간 이해 못 따라가면 중단\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218495",
+      "source": "AI타임스",
+      "summary": "오픈AI가 인간의 개입 없이 AI가 차세대 AI를 개발하는 '완전한 재귀적 자기개선(Full RSI)'을 추진하지 않겠다고 선언했다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T09:00:00+09:00",
+      "title": "대화를 진정한 연결로 바꾸는 도이체텔레콤",
+      "url": "https://openai.com/ko-KR/business/customer-stories/deutsche-telekom-iaw",
+      "source": "OpenAI",
+      "summary": "도이체텔레콤이 OpenAI 모델과 Codex로 전화 통화에 실시간 AI 통역을 통합해 언어 장벽을 허물고 혁신에 속도를 높이는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T09:00:00+09:00",
+      "title": "보안 검토 속도를 높이기 위한 Brex의 Daybreak 테스트",
+      "url": "https://openai.com/ko-KR/business/customer-stories/brex-daybreak-security-reviews",
+      "source": "OpenAI",
+      "summary": "Brex는 애플리케이션 보안 분야에서 Daybreak를 테스트하고 있습니다. Brex의 신뢰 부문 총괄이 초기 검토 과정에서 엔지니어들이 경고의 우선순위 지정에 관해 얻은 인사이트를 공유합니다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T09:00:00+09:00",
+      "title": "리리아 4(Lyria 4): 음악 생성을 넘어 공동 프로듀싱으로의 진화",
+      "url": "https://blog.google/intl/ko-kr/company-news/lyria-4-kr/",
+      "source": "구글코리아",
+      "summary": "깊이 있는 음악적 이해, 정교한 편집 기능, 스튜디오급 사운드 — 첫 영감이 떠오르는 순간부터 곡이 완성될 때까지 뮤지션과 함께 호흡하도록 설계되었습니다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T09:00:00+09:00",
+      "title": "구글과 서울시향이 함께 선보인 캐럴 ‘서울의 고요한 밤’을 나만의 스타일로 리믹스해 보세요",
+      "url": "https://blog.google/intl/ko-kr/company-news/spo-silent-night-in-seoul-remix/",
+      "source": "구글코리아",
+      "summary": "구글과 서울시립교향악단이 협업해 만든 ‘서울의 고요한 밤’을 이제 여러분만의 스타일과 상상력으로 재해석해 보세요. 제미나이와 플로우 뮤직으로 작업한 음원과 프롬프트를 활용해 누구나 쉽게 나만의 음악을 만드는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T03:00:00+09:00",
+      "title": "판단의 버블",
+      "url": "https://openai.com/ko-KR/index/the-judgement-bubble",
+      "source": "OpenAI",
+      "summary": "Hemanth Asirvatham과 Elliott Mokski가 초지능 AI 시대에도 조언을 받아들이는 데 드는 비용 때문에 인간의 판단이 설 자리가 남는 이유를 살펴봅니다."
+    },
+    {
+      "date": "2026-12-16",
+      "published": "2026-12-16T03:00:00+09:00",
+      "title": "동적 위어드 머신 프로그래밍",
+      "url": "https://openai.com/ko-KR/index/dynamic-weird-machine-programming",
+      "source": "OpenAI",
+      "summary": "OpenAI는 GPT-6 Cyber와 동적 위어드 머신 프로그래밍으로 NGINX HTTP/2 취약점을 평가했습니다. 일부 결함은 기존에 생각했던 것보다 더 안정적으로 악용될 수 있습니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T18:56:17+09:00",
+      "title": "오픈AI, 챗GPT에 '워크' 통합...일반 대화에서 에이전트 바로 실행",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218460",
+      "source": "AI타임스",
+      "summary": "오픈AI가 '챗GPT'의 일반 대화와 업무용 에이전트인 '워크(Work)'를 통합했다. AI 에이전트를 기본 기능으로 편입해 사용자들의 접근성을 높이는 동시에 고성능 모델과 에이전트의 사용량 한도도 하나로 묶었다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T18:40:37+09:00",
+      "title": "클로드, 원하는 기능 설명하면 스마트폰 맞춤형 위젯 제작",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218463",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 자연어로 원하는 정보와 기능을 설명하면 스마트폰 홈 화면에 배치할 맞춤형 위젯을 만들어주는 기능을 공개했다. 클로드 앱을 열지 않고도 필요한 정보를 확인하고 연결된 서비스를 이용할 수 있다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T18:28:40+09:00",
+      "title": "클로드, 오픈 모델의 유해 요청 거부 기능 제거...MS \"새로운 방어 필요\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218473",
+      "source": "AI타임스",
+      "summary": "AI 에이전트가 다른 AI 모델의 가중치를 직접 수정해 유해 요청을 거부하는 기능을 제거할 수 있다는 연구 결과가 나왔다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T17:00:00+09:00",
+      "title": "Meesho가 위험도 낮은 pull request 승인을 AI에 맡기는 방법",
+      "url": "https://openai.com/ko-KR/business/customer-stories/meesho-code-review-codex",
+      "source": "OpenAI",
+      "summary": "GPT‑6.1 Sol과 Codex SDK로 구축한 Meesho의 코드 리뷰 시스템은 근거가 확인된 버그를 찾아내고, 위험도가 높은 변경 사항은 사람이 검토하도록 표시합니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T15:00:00+09:00",
+      "title": "AI 활용이 가속화되고 있습니다. 기업 간 격차도 빠르게 벌어지고 있습니다.",
+      "url": "https://openai.com/ko-KR/index/enterprise-ai-in-2027",
+      "source": "OpenAI",
+      "summary": "2026년 기업의 AI 사용량은 두 배 이상 증가했고, 에이전트는 산업 전반으로 확산되었습니다. 프런티어 기업의 AI 활용 방식과 2027년 에이전트 중심 기업으로의 전환을 준비하는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T13:19:31+09:00",
+      "title": "AI 모델이 계속 발전할 때, 기업은 무엇에 투자해야 할까?",
+      "url": "https://blogs.nvidia.co.kr/blog/investing-when-models-keep-getting-better/",
+      "source": "NVIDIA",
+      "summary": "AI 모델이 몇 개월마다 발전하는 시대, 기업의 핵심 자산은 고유 데이터와 평가 체계입니다. Glean, Shopify 등이 Nemotron 오픈 모델 사후 학습으로 비용을 최대 90% 줄인 사례를 소개합니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T12:00:00+09:00",
+      "title": "[요즘구글] 성수동에서 홀린 듯 사무실까지 모셔왔습니다! 구서방의 ‘인텔리전트 아이웨어’ 끝장 검증기",
+      "url": "https://blog.google/intl/ko-kr/products/android-play-hardware/gooseobang-intelligent-eyewear-hands-on-review/",
+      "source": "구글코리아",
+      "summary": "성수동 행사 현장의 제미나이 실시간 통역 데모부터 사무실 실물 언박싱·프라이버시 검증까지, 요즘구글 영상으로 확인하세요."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T09:38:07+09:00",
+      "title": "NVIDIA, 한국 대표 3개 컨소시엄과 협력해 전 국민 AI 서비스 ‘모두의 AI’ 혁신 가속",
+      "url": "https://blogs.nvidia.co.kr/blog/modu-ai-korea-sovereign-ai-inference/",
+      "source": "NVIDIA",
+      "summary": "NVIDIA가 SK텔레콤·카카오·KT 컨소시엄의 전 국민 AI 서비스 ‘모두의 AI’를 지원합니다. NVIDIA Dynamo와 NVFP4로 국내 오픈 모델의 GPU당 처리량을 약 1.4~3.7배 높인 협력 내용을 소개합니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T05:00:00+09:00",
+      "title": "OpenAI와 NORAD, ‘NORAD 산타 추적’에 연말의 마법을 더하다",
+      "url": "https://openai.com/ko-KR/index/norad-tracks-santa-2026",
+      "source": "OpenAI",
+      "summary": "크리스마스 공방에서 OpenAI와 NORAD가 준비한 세 가지 연말 활동을 만나보세요."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T03:00:00+09:00",
+      "title": "Skydive를 만나보세요",
+      "url": "https://openai.com/ko-KR/index/meet-skydive",
+      "source": "OpenAI",
+      "summary": "Skydive를 통해 ChatGPT가 실시간으로 Mac 화면을 보고 조작할 수 있습니다. 텍스트나 음성으로 지시하고, 작업 중에도 방향을 제시하세요."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T03:00:00+09:00",
+      "title": "보험이 해답일까요?",
+      "url": "https://openai.com/ko-KR/index/is-insurance-the-answer",
+      "source": "OpenAI",
+      "summary": "딘 볼이 보험사가 독립 평가를 활용해 연구소 내부의 프런티어 AI 에이전트에 대한 통제력 상실 위험에 가격을 매기는 방안을 살펴봅니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T02:00:00+09:00",
+      "title": "늘 한발 앞서 움직이는 새로운 ‘제미나이 에이전트’를 만나보세요",
+      "url": "https://blog.google/intl/ko-kr/company-news/technology/new-gemini-agent-kr/",
+      "source": "구글코리아",
+      "summary": "제미나이는 이미 190개 이상의 국가에서 일상적인 작업을 무료로 처리하고 있습니다. 오늘 구글은 미국, 한국, 캐나다, 호주를 시작으로 하나의 연속된 대화 속에서 다양한 작업을 처리하도록 돕는 새로운 제미나이 에이전트를 선보입니다."
+    },
+    {
+      "date": "2026-12-14",
+      "published": "2026-12-14T21:00:00+09:00",
+      "title": "초지능 시대에 인간의 이해 능력 보존하기",
+      "url": "https://openai.com/ko-KR/index/preserving-human-understanding",
+      "source": "OpenAI",
+      "summary": "OpenAI가 AI 연구를 인간의 지휘 아래 유지하기 위한 계획과 완전한 재귀적 자기 개선을 추구하지 않는 이유를 설명합니다."
+    },
+    {
+      "date": "2026-12-14",
+      "published": "2026-12-14T19:40:18+09:00",
+      "title": "Perplexity Computer, NVIDIA 가속 컴퓨팅으로 구동… NVIDIA 임직원 업무 생산성도 높여",
+      "url": "https://blogs.nvidia.co.kr/blog/perplexity-computer-accelerated-computing-productivity/",
+      "source": "NVIDIA",
+      "summary": "Perplexity Computer가 NVIDIA 가속 컴퓨팅과 Nemotron 오픈 모델로 클라우드부터 DGX Spark·RTX PC까지 에이전트를 구동합니다."
+    },
+    {
+      "date": "2026-12-14",
+      "published": "2026-12-14T10:00:00+09:00",
+      "title": "여행의 설렘이 시작되는 곳에서 만나는 제미나이",
+      "url": "https://blog.google/intl/ko-kr/company-news/icn-travel-with-google-gemini-kr/",
+      "source": "구글코리아",
+      "summary": "구글이 인천국제공항공사와 함께 연말연시를 맞아 12월 14일부터 27일까지 인천공항 제1·제2여객터미널에서 ‘구글 제미나이와 함께하는 여행’ 팝업 부스를 운영합니다."
+    },
+    {
+      "date": "2026-12-14",
+      "published": "2026-12-14T09:00:00+09:00",
+      "title": "Decisions API와 Codex로 에이전트를 관리하는 Ollive AI",
+      "url": "https://openai.com/ko-KR/business/customer-stories/ollive-ai-decisions-api",
+      "source": "OpenAI",
+      "summary": "Ollive AI는 Decisions API로 위반 가능성을 감지하고 Codex로 수정 사항을 테스트하며, AI로 인해 발생할 수 있는 배상 책임에 대비하는 보험 체계를 구축하고 있습니다."
+    },
+    {
+      "date": "2026-12-14",
+      "published": "2026-12-14T09:00:00+09:00",
+      "title": "Codex로 아이디어를 소프트웨어로 만드는 CodeRabbit 디자이너",
+      "url": "https://openai.com/ko-KR/business/customer-stories/coderabbit-design-production-codex",
+      "source": "OpenAI",
+      "summary": "첫 pull request부터 고객에게 사랑받는 애니메이션까지, 이사벨라 왕은 Codex를 활용해 자신의 디자인을 실제 서비스에 배포하는 단계까지 직접 이끌어 갑니다."
+    },
+    {
+      "date": "2026-12-14",
+      "published": "2026-12-14T09:00:00+09:00",
+      "title": "MIXI의 여러 팀이 Codex로 소프트웨어를 만드는 방법",
+      "url": "https://openai.com/ko-KR/business/customer-stories/mixi-codex",
+      "source": "OpenAI",
+      "summary": "MIXI는 Codex로 모바일 게임을 테스트하고 여러 팀에서 업무 도구를 만듭니다. 코딩 경험이 없던 한 직원은 약 일주일 만에 실험용으로 로봇과 센서를 연결했습니다."
+    },
+    {
+      "date": "2026-12-11",
+      "published": "2026-12-11T09:00:00+09:00",
+      "title": "Mozilla가 GPT-6 Cyber로 Firefox 버그 146개를 찾아낸 방법",
+      "url": "https://openai.com/ko-KR/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI",
+      "summary": "Mozilla는 GPT-6 Cyber로 약 3주간 테스트해 Firefox 버그 146개를 발견했다고 밝혔습니다. 브라우저 엔지니어들은 발견 사항을 평가하고, 수정 사항이 사용자에게 배포되기 전에 검토합니다."
+    },
+    {
+      "date": "2026-12-11",
+      "published": "2026-12-11T02:00:00+09:00",
+      "title": "실제 환경의 오디오를 위한 정확하고 안정적인 음성-텍스트 변환",
+      "url": "https://blog.google/intl/ko-kr/company-news/technology/gemini-transcribe-1-kr/",
+      "source": "구글코리아",
+      "summary": "제미나이 트랜스크라이브 라이브 1(Gemini Transcribe Live 1)과 제미나이 트랜스크라이브 1(Gemini Transcribe 1)이 실시간 음성 에이전트, 장시간 오디오, 그리고 일상의 구글 제품 전반에 한층 더 정확한 음성-텍스트 변환 기능을 제공합니다."
+    },
+    {
+      "date": "2026-12-11",
+      "published": "2026-12-11T00:00:00+09:00",
+      "title": "샌프란시스코에 투자하다",
+      "url": "https://openai.com/ko-KR/index/investing-in-san-francisco-housing",
+      "source": "OpenAI",
+      "summary": "OpenAI가 주택 공급 촉진 기금에 최대 1억 달러의 대출 지원을 약속합니다. 샌프란시스코에서 지연된 주택 사업들이 착공에 들어갈 수 있도록 돕는 것이 목표입니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T23:00:00+09:00",
+      "title": "인권옹호자들에게 경의를 표하며",
+      "url": "https://openai.com/ko-KR/index/honoring-human-rights-defenders",
+      "source": "OpenAI",
+      "summary": "세계 인권의 날을 맞아 OpenAI가 AI를 사용하는 인권옹호자를 위한 자료를 공유합니다. 계정을 보호하고, 데이터를 관리하며, 문제를 신고하는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T23:00:00+09:00",
+      "title": "언어의 장벽을 넘어 시선을 맞추다: 인텔리전트 아이웨어로 완성한 구글 최초의 실시간 통역 인터뷰",
+      "url": "https://blog.google/intl/ko-kr/products/android-play-hardware/intelligent-eyewear-sbs-interview/",
+      "source": "구글코리아",
+      "summary": "제미나이 4 라이브 통역(Gemini 4 Live Translate)을 지원하는 인텔리전트 아이웨어가 언어의 장벽을 허물고 자연스러운 소통을 가능하게 한 순간을 만나보세요."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T17:00:00+09:00",
+      "title": "AI를 활용한 분자 구조 재구성",
+      "url": "https://openai.com/ko-KR/index/reconstructing-molecular-structures-with-ai",
+      "source": "OpenAI",
+      "summary": "OpenAI와 Ligo Biosciences는 100개 cryo-EM 과제로 AI를 평가하는 CryoAnalysisBench를 구축했습니다. GPT-6.2 Astra는 비교적 단순한 일부 분자 구조에서 전문가와 대등한 결과를 보였습니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T14:00:00+09:00",
+      "title": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+      "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+      "source": "MIT News",
+      "summary": "AlgoPilot이라는 새로운 기술은 LLM이 로봇 작업 계획이나 공급망 최적화와 같은 다면적인 작업을 처리하는 데 도움이 될 것입니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T13:00:00+09:00",
+      "title": "[요즘구글] 7살 때 쓴 야구모자, 평생 못 벗는 이유 (ft. KBO 찐팬 테스트)",
+      "url": "https://blog.google/intl/ko-kr/products/explore-get-answers/gooseobang-search-kbo-partnership/",
+      "source": "구글코리아",
+      "summary": "구글과 KBO의 '2027 공식 검색 파트너십' 체결을 맞아, 숫자 너머의 야구 서사와 밈까지 읽어내는 구글 검색 AI 모드와 야구팬들의 못 말리는 낭만을 구서방이 직접 확인해 봤습니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T03:00:00+09:00",
+      "title": "OpenAI와 Moonshot, 폭력 관련 위해 예방을 위한 조기 개입 조치 공동 도입",
+      "url": "https://openai.com/ko-KR/index/violence-interventions-in-chatgpt",
+      "source": "OpenAI",
+      "summary": "OpenAI와 Moonshot이 폭력 관련 위해를 예방하기 위해 채팅 내 경고와 계정 이용 일시 정지로 ChatGPT의 안전장치를 강화하는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T01:25:00+09:00",
+      "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
+      "url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+      "source": "MIT News",
+      "summary": "MIT CSAIL의 AI 모델은 수면 중 호흡에서 항우울제 사용 징후를 감지하여 임상의가 증상이 재발하기 전에 치료 중단을 발견하는 데 도움이 될 수 있습니다."
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-10T01:00:00+09:00",
+      "title": "마쓰다와 OpenAI가 Astra로 자동차 설계를 새롭게 바라보는 방법",
+      "url": "https://openai.com/ko-KR/index/mazda-openai-automotive-design-astra",
+      "source": "OpenAI",
+      "summary": "마쓰다와 OpenAI는 자동차 설계에 AI 에이전트를 활용하는 방법을 탐색합니다. 시뮬레이션으로 충돌 흡수 부품을 시험하고, 공력 성능을 개선하며, 향후 연구를 위한 인사이트를 얻습니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T19:00:00+09:00",
+      "title": "A better way to identify unknown molecules",
+      "url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
+      "source": "MIT News",
+      "summary": "'ICEBERG' 딥러닝 모델은 신약 개발을 가속화하고, 질병 진단을 개선하거나, 오염 모니터링을 강화할 수 있습니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T18:00:00+09:00",
+      "title": "AI는 물과 전기를 얼마나 사용할까요?",
+      "url": "https://openai.com/ko-KR/index/how-much-water-and-electricity-does-ai-use",
+      "source": "OpenAI",
+      "summary": "새로운 연구에서 ChatGPT와 Codex의 질의 응답에 따른 에너지 및 물 사용량과 배출량을 추정했습니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T16:47:28+09:00",
+      "title": "NVIDIA, ‘6G Vison Fest 2026’에서 AI 네이티브 6G 비전 제시하다",
+      "url": "https://blogs.nvidia.co.kr/blog/6g-vision-fest-2026/",
+      "source": "NVIDIA",
+      "summary": "NVIDIA 통신 부문 Ronnie Vasishta 수석부사장은 ‘모바일 코리아 2026’ 키노트에서 AI·6G 융합 기반 차세대 산업 혁신 방향을 제시했습니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T14:00:00+09:00",
+      "title": "Designing deep-learning models that require less memory and power when deployed",
+      "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+      "source": "MIT News",
+      "summary": "새로운 기술을 통해 엔지니어는 의도한 작업에 가장 적합한 모델을 개발하는 동시에 AI 학습에 필요한 시간, 비용, 전력량을 줄일 수 있습니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T14:00:00+09:00",
+      "title": "검색어로 돌아본 2026년: 더 나은 내일을 고민하고, 오늘의 즐거움을 발견하며 채워간 일상",
+      "url": "https://blog.google/intl/ko-kr/products/explore-get-answers/year-in-search-2026-kr/",
+      "source": "구글코리아",
+      "summary": "전체 1위 '제미나이'와 AI 창작 열풍부터 경제, 월드컵·야구, K-콘텐츠, 대화형으로 진화한 검색 습관까지 2026년의 주요 트렌드를 소개합니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T10:00:00+09:00",
+      "title": "나노 바나나 3 스타일 팩으로 만나는 이사배의 K-POP 아이돌 메이크업",
+      "url": "https://blog.google/intl/ko-kr/company-news/technology/gemini-nano-banana-3-risabae/",
+      "source": "구글코리아",
+      "summary": "구글의 차세대 이미지 모델 ‘나노 바나나 3’ 출시와 함께, 태그 한 번으로 원하는 무드를 손쉽게 구현할 수 있는 제미나이 ‘스타일 팩’이 공개됩니다. 이번 업데이트를 통해 사용자는 다양한 스타일을 저장하고 적용하며 자신만의 이미지 경험을 확장할 수 있습니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T03:00:00+09:00",
+      "title": "중대한 취약점에 대한 공동 대응 확대",
+      "url": "https://openai.com/ko-KR/index/vulnerability-response-with-ai",
+      "source": "OpenAI",
+      "summary": "OpenAI가 Codex로 취약점 대응을 조율하고, 여러 소프트웨어 제품의 위험을 평가하며, 패치 출시 전에 방어 조치를 테스트하는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-09",
+      "published": "2026-12-09T02:00:00+09:00",
+      "title": "나노 바나나 3와 새로워진 제미나이 이미지 경험을 소개합니다",
+      "url": "https://blog.google/intl/ko-kr/company-news/technology/nano-banana-3-gemini-app-kr/",
+      "source": "구글코리아",
+      "summary": "나노 바나나 3(Nano Banana 3)를 통해 제미나이(Gemini)에서 새로운 이미지 생성 및 편집 기능을 이용할 수 있습니다. 또한 새로운 갤러리와 맞춤형 스타일을 도입해 이미지를 만들고 편집하는 방식도 새롭게 구성했습니다."
+    },
+    {
+      "date": "2026-12-08",
+      "published": "2026-12-08T17:00:00+09:00",
+      "title": "Codex와 Daybreak로 AI 검색을 구축하고 보호하는 Perplexity",
+      "url": "https://openai.com/ko-KR/business/customer-stories/perplexity-builds-and-secures-codex",
+      "source": "OpenAI",
+      "summary": "Perplexity 사용자가 GPT-6 Astra와 GPT-6 Sol로 복잡한 작업을 완수하고, 엔지니어들이 Codex와 Daybreak로 소프트웨어를 개발하는 방법을 소개합니다."
+    },
+    {
+      "date": "2026-12-08",
+      "published": "2026-12-08T14:00:00+09:00",
+      "title": "Millennium, OpenAI 모델과 전문 역량 활용 확대",
+      "url": "https://openai.com/ko-KR/index/millennium-expands-openai-access",
+      "source": "OpenAI",
+      "summary": "Millennium이 다년 계약을 통해 ChatGPT와 Codex 활용을 확대합니다. OpenAI 엔지니어들은 Millennium의 팀들과 계속 협력할 예정입니다."
+    },
+    {
+      "date": "2026-12-08",
+      "published": "2026-12-08T11:00:00+09:00",
+      "title": "2026 MAMA AWARDS 제작진이 제미나이와 함께 그린 음악 우주 여행",
+      "url": "https://blog.google/intl/ko-kr/company-news/inside-google/2026-mama-awards-gemini/",
+      "source": "구글코리아",
+      "summary": "2026 MAMA AWARDS 제작진이 제미나이와 함께 ‘A MUSIC INTERSTELLAR’ 세계관을 무대 위 현실로 구현한 여정을 소개합니다."
+    },
+    {
+      "date": "2026-12-08",
+      "published": "2026-12-08T09:00:00+09:00",
+      "title": "구글과 서울시립교향악단이 AI와 클래식의 경계를 넘나드는 특별한 도전을 선보입니다",
+      "url": "https://blog.google/intl/ko-kr/company-news/silent-night-in-seoul/",
+      "source": "구글코리아",
+      "summary": "구글과 서울시립교향악단이 만나 국악과 오케스트라가 어우러진 새로운 캐럴 ‘서울의 고요한 밤’을 선보입니다."
+    },
+    {
+      "date": "2026-12-07",
+      "published": "2026-12-07T23:00:00+09:00",
+      "title": "What does it mean to be a scientist in a world with AI?",
+      "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
+      "source": "MIT News",
+      "summary": "노벨상 수상자인 데미스 하사비스(Demis Hassabis)는 MIT 총장인 샐리 콘블루스(Sally Kornbluth)와의 대화에서 이 기술이 과학적 발견을 혁신할 수 있는 잠재력에 대해 논의했습니다."
+    },
+    {
+      "date": "2026-12-07",
+      "published": "2026-12-07T16:19:02+09:00",
+      "title": "NVIDIA와 AWS, Amazon EC2에서 Vera Rubin 정식 출시… 에이전틱 AI·피지컬 AI 발전 가속",
+      "url": "https://blogs.nvidia.co.kr/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+      "source": "NVIDIA",
+      "summary": "NVIDIA Vera Rubin 기반 Amazon EC2 P7 UltraServer와 인스턴스가 정식 출시됐습니다. 이에 따라 AWS 고객은 모델 학습, 추론, 에이전틱 AI를 위한 가속 컴퓨팅을 한층 폭넓게 활용할 수 있게 됐는데요."
+    }
   ]
 }
