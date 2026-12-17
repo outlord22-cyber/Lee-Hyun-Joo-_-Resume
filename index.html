@@ -22,7 +22,12 @@ layout: null
 {% include sidebar.html %}
 <main class="main">
 <header class="intro" id="overview">
-<div class="focus-top"><div class="eyebrow">ENGINEERING PORTFOLIO</div><a href="{{ '/en.html' | relative_url }}" lang="en" hreflang="en">English ↗</a></div>
+<div class="focus-top"><div class="eyebrow">ENGINEERING PORTFOLIO</div>
+<div class="intro-links">
+  <a class="focus-link" href="{{ '/' | relative_url }}#overview">링크 복사</a>
+  <a href="{{ '/en.html' | relative_url }}" lang="en" hreflang="en">English ↗</a>
+</div></div>
+<div role="status" class="focus-feedback"></div>
 <h1>이현주</h1>
 <p class="role">Semiconductor Process Engineer</p>
 <p class="summary">{{ site.data.profile.summary | escape }}</p>
