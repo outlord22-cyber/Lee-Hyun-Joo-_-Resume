@@ -6,12 +6,13 @@
   {% if page.private_entry %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">{% endif %}
   <title>{{ page.title | escape }} | 이현주 · Semiconductor Process Engineer</title>
   <link rel="stylesheet" href="{{ '/resume.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">
+  {% if page.daily %}<link rel="stylesheet" href="{{ '/assets/daily/today.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">{% endif %}
 </head>
 <body>
 <div class="layout">
   {% include sidebar.html %}
   <main class="main board-page">
-    <header class="intro"><h1>{{ page.title | escape }}</h1></header>
+    {% unless page.daily %}<header class="intro"><h1>{{ page.title | escape }}</h1></header>{% endunless %}
     {% if page.alert_board %}{% include board-check.html %}{% endif %}
     {{ content }}
   </main>

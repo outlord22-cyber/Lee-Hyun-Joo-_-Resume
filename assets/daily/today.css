@@ -1,0 +1,117 @@
+.daily { --ink:#162f36; --accent:#116152; --rust:#ac4927; --hair:#c9d3ca; color:var(--ink); font-size:14px; line-height:1.58; font-variant-numeric:tabular-nums; }
+.daily [hidden] { display:none!important }
+.daily :is(button,select) { cursor:pointer; color:inherit; font:inherit; border:0; background:none; padding:0 }
+.daily button:disabled { cursor:default; opacity:.35 }
+.daily .mast { border-block:3px solid var(--ink); position:relative; padding:25px 3.8% 20px; isolation:isolate; background-color:#faf3e3; overflow:hidden }
+.mast::before { content:""; position:absolute; inset:0; z-index:-1; background:url(skyline.svg) 100% 100% / auto 100% no-repeat }
+.edition-mark { letter-spacing:.24em; font-size:11px; font-weight:800; display:flex; align-items:center; gap:9px; color:#265350 }
+.edition-mark::before { display:block; content:""; width:21px; height:3px; background:#d56039 }
+.daily .mast h1 { font:900 clamp(38px,4.4vw,55px)/1.22 'Noto Serif KR','Nanum Myeongjo','Batang',serif; letter-spacing:-.08em; margin:5px 0 11px; color:#142f34 }
+.datebar { display:inline-flex; align-items:center; font-weight:600; font-size:14px; gap:4px; margin-left:-6px; background:#fff9eccc; border-radius:6px }
+.datebar .day-btn { width:30px; line-height:1; height:34px; font-size:24px; display:grid; place-items:center; padding:0 0 3px }
+.day-btn:enabled:hover { background:white; border-radius:6px }
+.days { display:inline-flex; position:relative; align-items:center }
+.days select { -webkit-appearance:none; appearance:none; padding:5px 17px 5px 2px; letter-spacing:-.02em; font-weight:650; max-width:100% }
+.days::after { content:""; width:6px; height:6px; border-right:1.7px solid; border-bottom:1.7px solid; transform:rotate(45deg); position:absolute; right:4px; top:36%; pointer-events:none }
+#state:not(:empty) { padding:11px 14px; background:#fff2d9; color:#783a17; font-size:13px; margin:12px 0 6px; border-radius:6px }
+#state button { font-weight:700; text-decoration:underline; margin-left:9px }
+#weather { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-bottom:1px solid var(--hair); padding:12px 0; align-items:center }
+.weather-cell { display:flex; align-items:center; justify-content:center; gap:6px; font-size:13px; white-space:nowrap }
+.weather-cell + .weather-cell { border-left:1px solid #dbe0d9 }
+.weather-cell svg { width:30px; height:27px }
+.weather-cell small { display:inline; font-size:12px; font-weight:600; color:#35678a }
+.weather-cell small + small { color:#ad4a30 }
+.weather-cell small + small::before { content:"/"; margin-right:6px; color:#a4ada6; font-weight:400 }
+.byline, .report-title, #topics, .tile-header, .sources { display:flex; align-items:center; gap:10px }
+.byline { font-size:12px; margin:11px 0 7px; color:#516468; justify-content:space-between }
+#last-check { display:flex; align-items:center; gap:7px; flex-wrap:wrap }
+#last-check::before { content:""; width:7px; height:7px; border-radius:50%; background:#288167 }
+#last-check.old::before { background:#cb743a }
+.byline button { font-weight:600; border:1px solid var(--hair); padding:5px 10px; border-radius:6px; color:var(--accent); flex:none }
+.byline button[aria-pressed=true] { background:#e1eee7; border-color:#93afa0 }
+#topics { gap:3px 6px; flex-wrap:wrap; margin:9px 0 21px }
+#topics button { padding:6px 13px; font-size:13px; border-radius:20px; background:#edf1ec; color:#31514c; font-weight:600; transition:background .18s }
+#topics button:hover { background:#dce7de }
+#topics button[aria-pressed=true] { background:#183f3c; color:white }
+.report-title { gap:8px; margin-bottom:13px }
+.report-title h2 { font-size:21px; letter-spacing:-.05em; line-height:1.4 }
+.report-title b { color:var(--rust); font-size:14px }
+.rule { flex:1; height:4px; border-block:1px solid var(--hair); margin-left:5px }
+#stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 15px }
+.daily .story { min-width:0; display:flex; flex-direction:column; border-bottom:1px solid var(--hair); padding-bottom:12px }
+.art { aspect-ratio:2/1; border-radius:8px; overflow:hidden; background:#dae6df; isolation:isolate }
+.art svg { display:block; width:100%; height:100% }
+.tile-header { justify-content:space-between; color:var(--accent); margin:12px 0 6px; font-size:12px; font-weight:700 }
+.tile-header time { font-size:11px; font-weight:500; color:#5d6c6e }
+.tile-header i { font-style:normal; margin-right:6px; font-size:11px; letter-spacing:.055em; color:var(--rust) }
+.story h3 { font-size:17px; line-height:1.47; letter-spacing:-.041em; text-wrap:pretty }
+.story h3 a { color:inherit; text-decoration:none }
+.story h3 a:hover { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
+.story .lead { font-size:14px; line-height:1.68; color:#405055; margin:8px 0 0; letter-spacing:-.016em }
+.sources { gap:3px 10px; flex-wrap:wrap; margin-top:auto; padding-top:12px }
+.sources a { text-decoration:none; color:#52676b; font-size:12px; line-height:1.75; border-bottom:1px dotted #9caeaa }
+.sources a:first-child { color:var(--accent); font-weight:600 }
+.sources a::after { content:"↗"; margin-left:2px; font-size:11px }
+.sources a:hover { color:var(--rust) }
+.credits { color:#536465; font-size:12px; padding:19px 0 24px }
+.credits summary { cursor:pointer; font-weight:600; color:var(--accent); padding-block:4px }
+.credits p { margin-top:6px }
+#stories.compact { display:block }
+#stories.compact .story { padding:12px 0; display:grid; align-items:baseline; grid-template-columns:108px minmax(0,1fr); gap:14px }
+#stories.compact :is(.art,.lead,.sources) { display:none }
+#stories.compact .tile-header { margin:0 }
+#stories.compact time { display:none }
+#stories.compact h3 { font-size:16px }
+@media(max-width:1080px) and (min-width:821px), (max-width:710px) {
+  #stories { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .mast::before { background-size:80% 100%; background-position:right bottom }
+  .weather-cell { gap:4px }
+  .weather-cell svg { width:25px }
+}
+@media(max-width:600px) {
+  .daily { margin-top:14px }
+  .daily .mast { padding:18px 14px 15px }
+  .mast::before { background-size:auto 100%; background-position:68% bottom; mask-image:linear-gradient(90deg,transparent 8%,#0003 29%,black 74%) }
+  .daily .mast h1 { font-size:37px; margin:7px 0 12px }
+  .edition-mark { font-size:10px }
+  .datebar { font-size:13px; gap:0; background:#fffbefed }
+  .datebar .day-btn { width:29px }
+  #weather { grid-template-columns:1fr 1fr; row-gap:5px; padding:10px 0 }
+  .weather-cell:nth-child(3) { border-left:0 }
+  .weather-cell { gap:7px; font-size:13px }
+  .weather-cell svg { width:26px; height:24px }
+  #topics { gap:5px; margin-bottom:17px }
+  #topics button { padding:7px 11px; font-size:12px }
+  #stories { display:block }
+  .daily .story { display:grid; grid-template-columns:1fr 96px; gap:6px 10px; padding:16px 0; align-content:start }
+  .daily .story:first-child { padding-top:0 }
+  .story:not(:first-child) .art { grid-column:2; grid-row:1/3; align-self:center; aspect-ratio:1.2 }
+  .story:not(:first-child) :is(.lead,.sources), .story:first-child > * { grid-column:1/-1 }
+  .story:first-child h3 { font-size:20px }
+  .story:first-child .tile-header { margin-top:5px }
+  .story .tile-header { margin:0 }
+  .story .lead { margin:1px 0 0; font-size:14px }
+  .story .sources { padding-top:2px }
+  .sources a { padding:3px 0; font-size:12px }
+  #stories.compact .story { display:block }
+  #stories.compact h3 { margin-top:4px }
+  #stories.compact time { display:inline }
+  .byline { font-size:11px }
+}
+
+#poster { margin-left:auto; color:white; border-color:#1b514a; background:#1b514a }
+#poster:enabled:hover { background:#113934 }
+#export-info:not(:empty) { font-size:12px; color:#536465; padding:3px 0 }
+@media(max-width:600px) {
+  #topics { gap:0; justify-content:space-between; padding:0; border-bottom:1px solid var(--hair) }
+  #topics button { padding:10px 0 8px; font-size:clamp(11px,3.26vw,13px); background:none; color:#5c6a6b; border-radius:0; letter-spacing:-.04em }
+  #topics button[aria-pressed=true] { background:none; color:var(--accent); box-shadow:0 3px var(--accent); font-weight:750 }
+  .byline { gap:6px }
+  .byline button { padding:7px 9px }
+  #last-check { gap:4px }
+}
+@media(max-width:374px) {
+  .byline { flex-wrap:wrap; font-size:11px }
+  .byline button { padding:7px 6px }
+  #last-check span { display:none }
+}

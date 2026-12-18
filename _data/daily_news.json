@@ -1,0 +1,208 @@
+{
+  "attempted_at": "2026-12-18T13:12:50+09:00",
+  "missing": [],
+  "available": true,
+  "forecast_missing": false,
+  "days": {
+    "2026-12-18": {
+      "stories": [
+        {
+          "title": "정부 ‘대미투자 1호’ 텍사스 발전소에 76억달러 추가 송금 결정",
+          "url": "https://www.donga.com/news/Politics/article/all/20261218/135224729/2",
+          "source": "동아일보",
+          "time": "11:30",
+          "group": "경제",
+          "summary": "추가 송금이 이뤄지면 올해 집행된 투자금은 총 100억 달러다.",
+          "related": [
+            {
+              "title": "정부, 대미투자 1호 프로젝트에 76억달러 추가송금 결정",
+              "url": "https://www.mk.co.kr/news/economy/12237636",
+              "source": "매일경제",
+              "time": "11:05",
+              "group": "경제",
+              "summary": ""
+            },
+            {
+              "title": "정부, 대미투자 1호에 76억달러 추가 송금…총 100억달러",
+              "url": "https://www.yna.co.kr/view/AKR20261218074151002",
+              "source": "연합뉴스",
+              "time": "11:35",
+              "group": "경제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "현대차그룹, 새만금 AI 데이터센터에 10조원 투입…내년 3월 착공",
+          "url": "https://zdnet.co.kr/view/?no=20261218094027",
+          "source": "지디넷코리아",
+          "time": "10:35",
+          "group": "산업·과학",
+          "summary": "현대자동차그룹이 새만금 인공지능(AI) 데이터센터 투자 규모를 당초 5조 8000억원에서 10조원으로 늘린다.",
+          "related": [
+            {
+              "title": "현대차그룹, 새만금 AI 데이터센터 사업비 10조원으로 늘린다",
+              "url": "https://www.khan.co.kr/article/202612181117001/",
+              "source": "경향신문",
+              "time": "11:17",
+              "group": "산업·과학",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "2000여명 모인 고려대 학생총회…‘曺탄핵 규탄’ 공식입장으로 채택",
+          "url": "https://www.segye.com/newsView/20261218506263",
+          "source": "세계일보",
+          "time": "11:09",
+          "group": "정치",
+          "summary": "고려대 학생들이 2년 만에 정치 현안을 다루는 학생총회를 열고 조희대 대법원장 탄핵소추 상황에 대한 규탄을 공식 결의했다.",
+          "related": [
+            {
+              "title": "고려대 학생총회 극적 개의⋯ ‘탄핵 규탄 결의’ 새벽 채택",
+              "url": "https://www.kmib.co.kr/article/20261218500017",
+              "source": "국민일보",
+              "time": "05:19",
+              "group": "정치",
+              "summary": ""
+            },
+            {
+              "title": "2200명 모인 고대 학생총회…‘曺탄핵 규탄’ 98.4% 찬성으로 의결",
+              "url": "https://www.donga.com/news/Politics/article/all/20261218/135223135/2",
+              "source": "동아일보",
+              "time": "06:35",
+              "group": "정치",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "작년 육아휴직자 28만명 역대 최다… 3명중 1명이 아빠, 1년새 56% 증가",
+          "url": "https://www.donga.com/news/Economy/article/all/20261217/135222210/2",
+          "source": "동아일보",
+          "time": "04:30",
+          "group": "생활·문화",
+          "summary": "지난해 육아휴직자가 28만 명에 육박하며 역대 최대를 기록했다.",
+          "related": []
+        },
+        {
+          "title": "개인정보유출에 천문학적 배상…미 이통사 AT&T, 790억원 납부키로",
+          "url": "https://www.mk.co.kr/news/world/12237543",
+          "source": "매일경제",
+          "time": "10:00",
+          "group": "국제",
+          "summary": "미국 대형 이동통신사 AT&T가 대규모 고객 개인정보 유출 사건과 관련해 미국 43개 주 정부에 총 5900만달러(약 790억원)를 납부하기로 합의했다.",
+          "related": []
+        },
+        {
+          "title": "평택 위험물 창고 붕괴 고립 작업자 2명 모두 숨져",
+          "url": "https://www.segye.com/newsView/20261218508215",
+          "source": "세계일보",
+          "time": "12:45",
+          "group": "사회",
+          "summary": "경기 평택시의 한 위험물 보관 창고에서 대형 철제 선반이 무너지며 고립됐던 작업자 2명이 모두 숨진 채 발견됐다.",
+          "related": []
+        },
+        {
+          "title": "마이크론, 분기 매출 636억달러 '역대 최대'…내년 HBM 완판",
+          "url": "https://www.etnews.com/20261218000066",
+          "source": "전자신문",
+          "time": "08:03",
+          "group": "산업·과학",
+          "summary": "마이크론은 17일(현지시간) 2027회계연도 1분기(2026년 12월 3일 마감) 매출이 636억1000만달러를 기록했다고 밝혔다.",
+          "related": []
+        },
+        {
+          "title": "‘무섭게 오른다’⋯ 서울 아파트 월세 170만원, 전국 100만원",
+          "url": "https://www.kmib.co.kr/article/20261218500040",
+          "source": "국민일보",
+          "time": "07:57",
+          "group": "경제",
+          "summary": "서울 아파트 평균 월세가격이 지난달 처음으로 170만원을 돌파했다.",
+          "related": []
+        },
+        {
+          "title": "대법, ‘국회 위증’ 임성근 무죄 취지 파기환송",
+          "url": "https://www.kmib.co.kr/article/20261218500171",
+          "source": "국민일보",
+          "time": "11:47",
+          "group": "정치",
+          "summary": "이른바 ‘구명로비 의혹’과 관련해 국회에서 위증한 혐의로 재판에 넘겨진 임성근 전 해병대1사단장이 대법원에서 무죄 취지 판단을 받았다.",
+          "related": [
+            {
+              "title": "대법, ‘국회 위증’ 임성근 전 사단장 무죄 취지 파기환송",
+              "url": "https://www.khan.co.kr/article/202612181100001/",
+              "source": "경향신문",
+              "time": "11:00",
+              "group": "정치",
+              "summary": ""
+            },
+            {
+              "title": "임성근 “휴대폰 비번 기억 안나” 위증 유죄, 대법서 뒤집혀…무죄 취지 파기",
+              "url": "https://www.donga.com/news/Society/article/all/20261218/135224784/1",
+              "source": "동아일보",
+              "time": "11:36",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "일반정부 부채 1400조원 넘어…GDP 대비 부채 비율도 역대 최고 기록",
+          "url": "https://www.mk.co.kr/news/economy/12237584",
+          "source": "매일경제",
+          "time": "10:29",
+          "group": "경제",
+          "summary": "지난해 일반정부 부채가 두 차례 추가경정예산(추경) 편성에 따른 국고채 발행 증가 등의 영향으로 1년 새 156조원 넘게 늘어 1400조원을 돌파했다.",
+          "related": []
+        },
+        {
+          "title": "EU-인도 FTA 서명… 세계경제 25% 거대 시장 탄생",
+          "url": "https://www.donga.com/news/Economy/article/all/20261217/135221471/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "국제",
+          "summary": "16일(현지 시간) 유럽연합(EU)과 인도가 벨기에 수도 브뤼셀에서 자유무역협정(FTA)에 서명했다.",
+          "related": []
+        },
+        {
+          "title": "게임사 모비릭스, 외부 해킹에 개인정보 유출…피해 규모 조사 중",
+          "url": "https://zdnet.co.kr/view/?no=20261218112521",
+          "source": "지디넷코리아",
+          "time": "11:28",
+          "group": "사회",
+          "summary": "모바일 게임 개발사 모비릭스가 외부 해킹으로 임직원과 게임 이용자의 개인정보가 유출된 사실을 공개했다.",
+          "related": []
+        }
+      ],
+      "weather": [
+        {
+          "city": "서울",
+          "low": -3,
+          "high": 4,
+          "code": 2
+        },
+        {
+          "city": "수원",
+          "low": -5,
+          "high": 4,
+          "code": 2
+        },
+        {
+          "city": "대전",
+          "low": -2,
+          "high": 4,
+          "code": 2
+        },
+        {
+          "city": "부산",
+          "low": 2,
+          "high": 9,
+          "code": 2
+        }
+      ],
+      "weather_at": "2026-12-18T13:12:50+09:00",
+      "checked_at": "2026-12-18T13:12:50+09:00"
+    }
+  }
+}

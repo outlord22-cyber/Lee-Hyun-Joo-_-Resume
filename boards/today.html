@@ -1,0 +1,41 @@
+---
+layout: board
+title: 오늘의 뉴스
+daily: true
+---
+<div class="daily">
+  <header class="mast">
+    <div class="edition-mark" lang="en">DAILY BRIEF</div>
+    <h1>오늘의 뉴스</h1>
+    <div class="datebar" hidden>
+      <button class="day-btn" id="earlier" aria-label="이전 날짜">‹</button>
+      <label class="days"><select id="days" aria-label="뉴스 날짜 선택"></select></label>
+      <button class="day-btn" id="later" aria-label="다음 날짜">›</button>
+    </div>
+  </header>
+  <div id="state" role="status">오늘의 소식을 불러오는 중입니다.</div>
+  <div id="bulletin" hidden>
+    <div id="weather" aria-label="지역별 날씨" hidden></div>
+    <div class="byline">
+      <div id="last-check"></div>
+      <button id="poster" type="button" title="선택한 분야의 뉴스 카드를 PNG 파일로 저장">한 장 저장 ↓</button>
+      <button id="compact" type="button" aria-pressed="false" aria-controls="stories">제목만 보기</button>
+    </div>
+    <p id="export-info" role="status"></p>
+    <nav id="topics" aria-label="뉴스 분야"></nav>
+    <div class="report-title"><h2 id="selection">주요 이슈</h2><b id="quantity"></b><span class="rule"></span></div>
+    <div id="stories"></div>
+    <footer class="credits">
+      <details><summary>선정 기준과 업데이트 시간</summary>
+        <p>한국 시간 자정부터 확인 시각까지 발행된 기사 중 여러 매체가 다룬 사안과 분야별 주요 소식을 최대 12건 선별합니다. 한 가지 주제는 최대 3건으로 제한합니다.</p>
+        <p>각 카드에는 대표 기사의 제목과 핵심 문장을 자동으로 골라 실었습니다. 그림은 주제를 표현한 일러스트입니다. 수치와 진행 상황은 카드 아래 원문에서 확인하세요.</p>
+        <p>매일 03:17 · 09:17 · 15:17 · 21:17 수집 예정입니다. 실행 시각은 달라질 수 있으며 최근 14일 동안 발행된 뉴스 모음을 보관합니다.</p>
+        <p id="coverage"></p>
+      </details>
+      <p id="forecast-source" hidden>날씨는 해당 날짜의 최저·최고 기온 예보입니다. <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+    </footer>
+  </div>
+  <noscript>날짜별 뉴스와 날씨를 보려면 자바스크립트를 켜 주세요.</noscript>
+</div>
+<script defer src="{{ '/assets/daily/art.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>
+<script defer src="{{ '/assets/daily/today.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>
