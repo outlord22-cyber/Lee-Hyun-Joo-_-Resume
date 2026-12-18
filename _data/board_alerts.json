@@ -8,6 +8,13 @@
       "summary": "Lam Research의 Yongin, KR-Yongin-02, KR 근무 공고입니다. 공고에서 다루는 업무·기술은 문제 진단, 고객 기술 이슈 대응입니다."
     },
     {
+      "date": "2026-12-18",
+      "title": "[경력] Dry Etch 공정 개발 엔지니어",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50564875",
+      "source": "잡코리아",
+      "summary": "하나마이크론㈜ · 충남 아산시 · 경력 · 대졸 이상 · 2026.12.27 마감"
+    },
+    {
       "date": "2026-12-17",
       "title": "[원익머트리얼즈] 공정기술/설비기술 경력 채용",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50556129",
@@ -531,6 +538,13 @@
       "url": "https://semiengineering.com/chip-industry-week-in-review-168/",
       "source": "Semiconductor Engineering",
       "summary": "IEDM이 스케일링 한계를 뛰어넘다; 미국 반도체 투자 급증; 마이크론의 실적, 파트너십; BPD에 대한 새로운 수출 통제; 광학 상호 연결 거래; 칩 설계에서 AI 에이전트의 역할; H-1B 임금 인상; 급증하는 메모리 수요; RISC-V의 글로벌 진출. KAIST 연구진은 레이저를 산화마그네슘 결정의 서로 다른 지점을 향하도록 25개의 빔으로 분할하여 결정 손상을 방지함으로써 73nm 파장에서 EUV 출력 전력을 최대 36배까지 증가시켰다."
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Yield-Aware I/O Placement Optimization For Hybrid-Bonded Chiplets (UCLA, imec)",
+      "url": "https://semiengineering.com/yield-aware-i-o-placement-optimization-for-hybrid-bonded-chiplets-ucla-imec/",
+      "source": "Semiconductor Engineering",
+      "summary": "반도체 집적도가 개별 다이 수가 증가하는 3D 적층 칩렛 아키텍처로 진화함에 따라, 본딩 수율이 중요한 문제로 대두되고 있습니다. 이 수율 모델을 사용하여 당사는 고위험 영역을 식별하고 도달 범위에 따른 I/O 배치 제약 조건을 준수하면서 멀티 칩렛 아키텍처의 오류를 완화하기 위해 핀 할당을 안내하는 I/O 최적화 프레임워크를 개발합니다."
     },
     {
       "date": "2026-12-17",
@@ -1262,6 +1276,30 @@
   ],
   "ai": [
     {
+      "date": "2026-12-19",
+      "published": "2026-12-19T06:07:52+09:00",
+      "title": "구글, '제미나이 헬륨' 출시...오퍼스 5.5와 동급 성능에 비용은 3분의 1",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218629",
+      "source": "AI타임스",
+      "summary": "구글이 종합 지능 평가에서 앤트로픽의 '클로드 오퍼스 5.5'와 동점을 기록하면서도 작업 비용은 3분의 1에 불과한 중급 AI 모델을 출시했다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T17:00:00+09:00",
+      "title": "ChatGPT의 인텔리전트 UI를 개발한 과정",
+      "url": "https://openai.com/ko-KR/index/how-we-built-intelligent-ui",
+      "source": "OpenAI",
+      "summary": "OpenAI가 새로운 응답 형식, 서버 측 컴파일러, 클라이언트 런타임, 플랫폼별 네이티브 렌더러를 활용해 ChatGPT의 인텔리전트 UI를 개발한 과정을 소개합니다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T17:00:00+09:00",
+      "title": "전이중 비디오를 지원하는 GPT-Live-1.2 소개",
+      "url": "https://openai.com/ko-KR/index/introducing-gpt-live-1-2",
+      "source": "OpenAI",
+      "summary": "GPT-Live-1.2로 ChatGPT와 OpenAI API에서 전이중 비디오를 사용할 수 있게 됐습니다. 사용자가 공유하는 내용을 보면서 동시에 사용자의 말을 듣고 실시간으로 응답할 수 있습니다."
+    },
+    {
       "date": "2026-12-18",
       "published": "2026-12-18T16:56:50+09:00",
       "title": "클로드, 433년 전 셰익스피어 소송 기록 발굴...기존 역사 기록도 수정",
@@ -1476,6 +1514,14 @@
       "url": "https://www.aitimes.com/news/articleView.html?idxno=218586",
       "source": "AI타임스",
       "summary": "한국산업은행이 현대차그룹의 피지컬 AI 인프라 구축에 필요한 2조2000억원 규모 GPU 금융을 주선하고 약정을 맺었다. GPU 사용료를 상환재원으로 하는 프로젝트파이낸싱(PF) 방식의 GPU 금융약정(파이낸싱)이 국내에서 실제로 체결된 것은 이번이 처음이다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T09:00:00+09:00",
+      "title": "주어진 여건을 넘어 더 큰 마케팅을",
+      "url": "https://openai.com/ko-KR/index/market-beyond-your-means",
+      "source": "OpenAI",
+      "summary": "마케팅용 ChatGPT의 새로운 마케팅 플러그인으로 고객 조사 자료를 바탕으로 캠페인 브리프를 작성하고 브랜드에 맞는 이메일, 광고, 영상을 만들어 보세요."
     },
     {
       "date": "2026-12-18",
@@ -3256,8 +3302,7 @@
       "added": "2026-09-17",
       "summary": "애로기술 지원(500만원 이내)",
       "audience": "첨단소재부품산업(지능형로봇ㆍ첨단제조장비ㆍ전장시스템ㆍ정밀 소재ㆍ부품 등) 관련 중소ㆍ중견기업",
-      "checked": "2026-12-17",
-      "absent": "2026-12-17"
+      "checked": "2026-12-17"
     },
     {
       "source": "기업마당",
@@ -3324,7 +3369,7 @@
       "period": "",
       "start": "",
       "deadline": "",
-      "checked": "2026-12-18"
+      "checked": "2026-12-19"
     },
     {
       "source": "기업마당",

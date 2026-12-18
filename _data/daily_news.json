@@ -1,9 +1,200 @@
 {
-  "attempted_at": "2026-12-18T21:41:27+09:00",
+  "attempted_at": "2026-12-19T06:57:25+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
   "days": {
+    "2026-12-19": {
+      "stories": [
+        {
+          "title": "李, 마러라고 도착⋯트럼프와 정상회담 시작",
+          "url": "https://www.kmib.co.kr/article/20261219500017",
+          "source": "국민일보",
+          "time": "05:38",
+          "group": "정치",
+          "summary": "오후 4시쯤 마러라고에 모습을 드러낸 이 대통령은 현장에서 기자들과 질의응답을 나누며 기다리던 트럼프 대통령과 함께 회담장으로 이동했다.",
+          "related": [
+            {
+              "title": "美마러라고서 한미정상회담 시작…李대통령-트럼프 네번째 대좌",
+              "url": "https://www.yna.co.kr/view/AKR20261219005800001",
+              "source": "연합뉴스",
+              "time": "06:23",
+              "group": "정치",
+              "summary": ""
+            },
+            {
+              "title": "韓美정상회담 시작…李대통령-트럼프 네 번째 대좌",
+              "url": "https://www.mk.co.kr/news/politics/12238238",
+              "source": "매일경제",
+              "time": "06:21",
+              "group": "국제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "정부, 대미투자 1호에 76억달러 더 보낸다",
+          "url": "https://www.donga.com/news/Economy/article/all/20261218/135228863/2",
+          "source": "동아일보",
+          "time": "01:40",
+          "group": "경제",
+          "summary": "정부가 대미 전략투자 1호 사업인 미국 텍사스주 엔시날 가스복합화력발전소 건설에 76억 달러를 추가로 보내기로 했다.",
+          "related": []
+        },
+        {
+          "title": "트럼프 “美 무역적자 논의할 것”…李 “경제-안보 협력”",
+          "url": "https://www.donga.com/news/Politics/article/all/20261219/135229322/1",
+          "source": "동아일보",
+          "time": "06:31",
+          "group": "국제",
+          "summary": "미국으로서는 대(對)한국 무역적자가 늘어난 만큼 미국산 제품 구매나 추가 대미 투자를 요구할 가능성이 커졌다는 시그널로 해석된다.",
+          "related": [
+            {
+              "title": "트럼프 \"미국, 한국서 무역적자…좋지만 불공정한 관계\"",
+              "url": "https://www.yna.co.kr/view/AKR20261219012800071",
+              "source": "연합뉴스",
+              "time": "06:40",
+              "group": "국제",
+              "summary": ""
+            },
+            {
+              "title": "이 대통령 “경제·안보 역할 같이 논의”…트럼프 “무역적자 논의”",
+              "url": "https://www.khan.co.kr/article/202612190639001/",
+              "source": "경향신문",
+              "time": "06:39",
+              "group": "정치",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "한겨울에도 아이스크림 케이크 인기…1만원대 제품 조기 완판",
+          "url": "https://www.yna.co.kr/view/AKR20261218123000030",
+          "source": "연합뉴스",
+          "time": "06:30",
+          "group": "사회",
+          "summary": "크리스마스를 앞둔 한겨울에도 아이스크림 케이크가 인기를 끌고 있다.",
+          "related": []
+        },
+        {
+          "title": "‘카카오의 아이돌’ 새 멤버 영입…DDP 라이트쇼에서 ‘라춘복즈’ 데뷔전",
+          "url": "https://www.mk.co.kr/news/business/12238229",
+          "source": "매일경제",
+          "time": "06:13",
+          "group": "산업·과학",
+          "summary": "카카오를 대표하는 아이돌이 등장하자 동대문디자인플라자(DDP)의 거대한 외벽이 케이팝 공연장으로 변했다.",
+          "related": []
+        },
+        {
+          "title": "베스티 ‘연애의 조건’, 13년 만의 역주행 기적…데뷔 첫 음방 1위",
+          "url": "https://www.donga.com/news/Culture/article/all/20261219/135229149/1",
+          "source": "동아일보",
+          "time": "00:01",
+          "group": "생활·문화",
+          "summary": "KBS는 18일 음악 프로그램 ‘뮤직뱅크’ 홈페이지를 통해 베스티의 ‘연애의 조건’이 코르티스의 ‘레드레드’(REDRED)를 제치고 1위를 기록했다고 밝혔다.",
+          "related": []
+        },
+        {
+          "title": "李, 트럼프와 정상회담서 “우리 스스로 방어하겠다”",
+          "url": "https://www.kmib.co.kr/article/20261219500030",
+          "source": "국민일보",
+          "time": "06:50",
+          "group": "정치",
+          "summary": "이재명 대통령이 도널드 트럼프 미국 대통령과의 정상회담에서 “우리 스스로 대한민국을 방어하겠다는 말씀을 드린다”고 밝혔다.",
+          "related": []
+        },
+        {
+          "title": "1시간 걸리던 ‘광주∼강진’ 이제 30분에 닿는다···고속도로 개통",
+          "url": "https://www.khan.co.kr/article/202612190600011/",
+          "source": "경향신문",
+          "time": "06:00",
+          "group": "사회",
+          "summary": "2017년 8월 착공, 광주권과 남부권 연결강진군 내달 3일까지 개통기념 각종 혜택전남광주시 강진~광주 고속도로가 개통을 앞두고 시원하게 뻗어있다.",
+          "related": []
+        },
+        {
+          "title": "트럼프 “김정은과의 관계 매우 좋다…한국에도 좋은 일”",
+          "url": "https://www.mk.co.kr/news/politics/12238235",
+          "source": "매일경제",
+          "time": "06:19",
+          "group": "국제",
+          "summary": "도널드 트럼프 미국 대통령은 18일(현지시간) 내년 중 김정은 북한 국무위원장과 만날 수 있다고 밝혔다.",
+          "related": [
+            {
+              "title": "트럼프, 李 만나 “김정은과 좋은 관계…韓에도 좋은 일”",
+              "url": "https://www.donga.com/news/Politics/article/all/20261219/135229309/1",
+              "source": "동아일보",
+              "time": "06:17",
+              "group": "국제",
+              "summary": ""
+            },
+            {
+              "title": "트럼프 \"김정은과 매우 좋은 관계…내년 중 회동 일정 잡힐수도\"",
+              "url": "https://www.yna.co.kr/view/AKR20261219012400071",
+              "source": "연합뉴스",
+              "time": "06:38",
+              "group": "국제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "국제 유가 하루만에 4% 넘게 치솟아… 이란의 유조선 8척 공격에 공급 우려",
+          "url": "https://www.donga.com/news/Economy/article/all/20261218/135228732/2",
+          "source": "동아일보",
+          "time": "01:40",
+          "group": "경제",
+          "summary": "중동에서 이란의 유조선 공격이 급증하면서 국제 유가가 하루 만에 4% 넘게 뛰었다.",
+          "related": []
+        },
+        {
+          "title": "고려대·서울대 이어 연세대도 '대법원장 탄핵규탄' 학생총회 연다",
+          "url": "https://www.yna.co.kr/view/AKR20261219001100004",
+          "source": "연합뉴스",
+          "time": "01:15",
+          "group": "정치",
+          "summary": "고려대 학생총회에서 조희대 대법원장 탄핵소추 규탄안이 의결된 데 이어 연세대에서도 학생총회가 열린다.",
+          "related": []
+        },
+        {
+          "title": "“사라져도 상관없는 문제가 아니다”…인류학자가 본 지역 힙합의 쇠퇴",
+          "url": "https://www.segye.com/newsView/20261219500610",
+          "source": "세계일보",
+          "time": "05:14",
+          "group": "사회",
+          "summary": "지역 힙합이 사라지면 무엇이 함께 사라질까. 서울대 인류학과 박사과정 송재홍(32)씨는 시민이 직접 예술을 해보는 경험, 그리고 그 자리에서 낯선 사람들과 어울리는 일을 꼽았다.",
+          "related": []
+        }
+      ],
+      "weather": [
+        {
+          "city": "서울",
+          "low": -5,
+          "high": 1,
+          "code": 3
+        },
+        {
+          "city": "수원",
+          "low": -8,
+          "high": 0,
+          "code": 3
+        },
+        {
+          "city": "대전",
+          "low": -6,
+          "high": 2,
+          "code": 3
+        },
+        {
+          "city": "부산",
+          "low": 1,
+          "high": 8,
+          "code": 3
+        }
+      ],
+      "weather_at": "2026-12-19T06:57:25+09:00",
+      "checked_at": "2026-12-19T06:57:25+09:00"
+    },
     "2026-12-18": {
       "stories": [
         {
