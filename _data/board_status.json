@@ -1,0 +1,47 @@
+{
+  "jobs": {
+    "state": "ok",
+    "attempted_at": "2026-12-17T14:55:30+09:00",
+    "checked_at": "2026-12-17T14:55:30+09:00",
+    "changed_at": "2026-12-17T12:52:02+09:00",
+    "added": 0,
+    "missed": [],
+    "pending": 0
+  },
+  "training": {
+    "state": "ok",
+    "attempted_at": "2026-12-17T14:55:30+09:00",
+    "checked_at": "2026-12-17T14:55:30+09:00",
+    "changed_at": "2026-12-16T04:35:33+09:00",
+    "added": 0,
+    "missed": [],
+    "pending": 0
+  },
+  "tech": {
+    "state": "ok",
+    "attempted_at": "2026-12-17T14:55:30+09:00",
+    "checked_at": "2026-12-17T14:55:30+09:00",
+    "changed_at": "2026-12-17T14:55:30+09:00",
+    "added": 1,
+    "missed": [],
+    "pending": 0
+  },
+  "ai": {
+    "state": "ok",
+    "attempted_at": "2026-12-17T14:55:30+09:00",
+    "checked_at": "2026-12-17T14:55:30+09:00",
+    "changed_at": "2026-12-17T14:55:30+09:00",
+    "added": 3,
+    "missed": [],
+    "pending": 0
+  },
+  "ai_kr": {
+    "state": "ok",
+    "attempted_at": "2026-12-17T14:55:30+09:00",
+    "checked_at": "2026-12-17T14:55:30+09:00",
+    "changed_at": "2026-12-17T14:55:30+09:00",
+    "added": 2,
+    "missed": [],
+    "pending": 0
+  }
+}

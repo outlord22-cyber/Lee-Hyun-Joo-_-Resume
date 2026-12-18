@@ -12,6 +12,7 @@
   {% include sidebar.html %}
   <main class="main board-page">
     <header class="intro"><h1>{{ page.title | escape }}</h1></header>
+    {% if page.alert_board %}{% include board-check.html %}{% endif %}
     {{ content }}
   </main>
 </div>

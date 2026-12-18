@@ -6,7 +6,6 @@ from http.client import HTTPException
 import json
 import re
 import sys
-import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
@@ -15,6 +14,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from lxml import etree, html
+from notice_http import retry_read
 
 DATA = Path(__file__).resolve().parents[1] / "_data" / "board_alerts.json"
 AMAT = "https://jobs.appliedmaterials.com/location/south-korea-jobs/95/1835841/2"
@@ -93,7 +93,7 @@ def topics(evidence, patterns):
 def canonical(url):
     parts = urlsplit(url)
     query = [(k, v) for k, v in parse_qsl(parts.query)
-             if k not in {"page", "utm_source", "utm_medium", "utm_campaign"}]
+             if k.casefold() not in {"page", "fbclid", "gclid"} and not k.casefold().startswith("utm_")]
     return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path.rstrip("/"),
                        urlencode(sorted(query)), ""))
 
@@ -108,6 +108,10 @@ def identity(url):
         last = parts.path.rsplit("/", 1)[-1]
         if last.isdigit():
             return (parts.hostname, last)
+    if parts.hostname == "www.gseek.kr":
+        number = dict(parse_qsl(parts.query)).get("s_sbjct_sn")
+        if number and number.isdecimal():
+            return (parts.hostname, number)
     return canonical(url)
 
 
@@ -119,33 +123,18 @@ def same_site(base, href):
     return url
 
 
+@retry_read
 def fetch(url):
-    for attempt in range(3):
-        delay = 2 ** attempt
-        try:
-            request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PublicNoticeReader/1.0)",
-                                            "Accept": "text/html"})
-            with urlopen(request, timeout=15) as response:
-                return html.fromstring(response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
-        except HTTPError as exc:
-            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
-                raise
-            retry_after = exc.headers.get("Retry-After") if exc.headers else None
-            if retry_after:
-                try:
-                    seconds = int(retry_after)
-                except ValueError:
-                    try:
-                        seconds = (parsedate_to_datetime(retry_after) - datetime.now(ZoneInfo("UTC"))).total_seconds()
-                    except (ValueError, TypeError, OverflowError):
-                        raise exc
-                if seconds > 60:
-                    raise
-                delay = max(delay, seconds)
-        except OSError:
-            if attempt == 2:
-                raise
-        time.sleep(delay)
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PublicNoticeReader/1.0)",
+                                    "Accept": "text/html"})
+    with urlopen(request, timeout=15) as response:
+        return html.fromstring(response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
+
+
+@retry_read
+def read_rss(request):
+    with urlopen(request, timeout=20) as response:
+        return etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
 
 
 def rows(document, xpath):
@@ -359,6 +348,7 @@ def ksia_notices(today):
         page += 1
 
 
+@retry_read
 def idec_page(url):
     request = Request(url, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "text/html"})
     try:
@@ -506,8 +496,7 @@ def rss_items_since(feed, earliest, timezone=None):
         url = feed if page == 1 else feed + "?" + urlencode({"paged": page})
         request = Request(url, headers={"User-Agent": "PublicNoticeReader/1.0", "Accept": "application/rss+xml, application/xml"})
         try:
-            with urlopen(request, timeout=20) as response:
-                root = etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
+            root = read_rss(request)
         except HTTPError as exc:
             if page > 1 and exc.code == 404:
                 return
@@ -682,7 +671,7 @@ def update_iedm(articles, today):
         else:
             try:
                 schedule_ko = translate_excerpt(schedule)
-            except (OSError, ValueError) as exc:
+            except (OSError, HTTPException, ValueError) as exc:
                 raise ValueError("Korean IEDM schedule unavailable") from exc
     else:
         schedule_ko = ""
@@ -782,7 +771,7 @@ def translate_excerpt(excerpt, source_language="en"):
                 summary = clean(unescape(result))
                 if len(re.findall(r"[가-힣]", summary)) >= 5 and "MYMEMORY" not in summary.upper():
                     return summary
-        except (OSError, ValueError) as exc:
+        except (OSError, HTTPException, ValueError) as exc:
             print(f"Translation {translate.__name__}: {type(exc).__name__}: {exc}", file=sys.stderr)
             continue
         print(f"Translation {translate.__name__}: invalid Korean response", file=sys.stderr)
@@ -807,7 +796,7 @@ def translate_pending(data):
                 raise ValueError("No article text")
             language = "ja" if article.get("source") == "NEDO" else "en"
             article["summary"] = translate_excerpt(excerpt, language)
-        except (OSError, ValueError, etree.ParserError) as exc:
+        except (OSError, HTTPException, ValueError, etree.ParserError) as exc:
             print(f"Translation pending [{article.get('source', 'unknown')}]: {type(exc).__name__}: {exc}", file=sys.stderr)
             # A previously published, valid Korean description must not disappear.
             previous = article.get("summary", "")
@@ -836,7 +825,7 @@ def summarize(board, name, title, url, info):
             if cell:
                 lines = [clean(line) for line in cell[0].itertext() if clean(line)]
                 period = " / ".join(re.sub(r"전\s+체", "전체", line) for line in lines) or period
-        except (OSError, ValueError, KeyError):
+        except (OSError, HTTPException, ValueError, KeyError):
             # The listing still provides the overall opening and closing dates.
             return f"{summary} · 전체 모집 기간 {period} (대상별 일정은 원문 참고)"
         return f"{summary} · 신청 {period}"
@@ -921,8 +910,7 @@ def korean_summary(title, excerpt):
 def ai_notices(name, feed, today):
     request = Request(feed, headers={"User-Agent": "PublicNoticeReader/1.0",
                                     "Accept": "application/rss+xml, application/xml"})
-    with urlopen(request, timeout=20) as response:
-        root = etree.parse(response, etree.XMLParser(resolve_entities=False, no_network=True))
+    root = read_rss(request)
     items = root.findall("./channel/item")
     if not items:
         raise ValueError("No RSS items")
@@ -955,7 +943,7 @@ def ai_notices(name, feed, today):
         yield article
 
 
-def update_ai(data, today):
+def update_ai(data, today, missed=None):
     published = list(data.get("ai", []))
     seen = {identity(a["url"]) for a in published}
     titles = {ai_key(a["title"]) for a in published}
@@ -974,6 +962,8 @@ def update_ai(data, today):
                     queue[key] = article
             print(f"AI / {name}: {len(articles)} recent items")
         except (OSError, HTTPException, ValueError, etree.LxmlError) as exc:
+            if missed is not None:
+                missed.add(name)
             print(f"AI / {name}: {type(exc).__name__}: {exc}", file=sys.stderr)
 
     pending = []
@@ -1011,6 +1001,60 @@ def update_ai(data, today):
     return successful
 
 
+BOARDS = ("jobs", "training", "tech", "ai", "ai_kr")
+SOURCE_ERRORS = (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError, etree.LxmlError)
+
+
+def post_key(article):
+    # The same conference URL is reused for distinct yearly editions.
+    return identity(article["url"]), article.get("iedm_year")
+
+
+def visible_items(items):
+    # Changes in fetch bookkeeping alone are not updates to a public post.
+    result = {}
+    for article in items:
+        key = post_key(article)
+        result.setdefault(key, {k: v for k, v in article.items()
+                                if k not in {"checked", "attempt", "absent", "translation_input"}})
+    return result
+
+
+def save_json(path, data):
+    result = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    if not path.exists() or result != path.read_text():
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(result)
+        temporary.replace(path)
+
+
+def record_checks(data, before, previous, successes, missed, pending, stamp):
+    status = {}
+    for board in BOARDS:
+        items = data.get(board, [])
+        # Keep newest first, including on retries and source pagination overlaps.
+        unique = {}
+        for item in items:
+            unique.setdefault(post_key(item), item)
+        data[board] = list(unique.values())
+        visible = visible_items(data[board])
+        old = previous.get(board, {})
+        ok = bool(successes[board])
+        state = "ok" if ok else "failed"
+        if ok and (missed[board] or pending.get(board)):
+            state = "partial"
+        added = len(visible.keys() - before[board].keys())
+        status[board] = dict(
+            state=state, attempted_at=stamp,
+            checked_at=stamp if ok else old.get("checked_at"),
+            changed_at=stamp if visible != before[board] else old.get("changed_at"),
+            added=added, missed=sorted(missed[board]), pending=pending.get(board, 0),
+        )
+        prefix = "::warning::" if state != "ok" else ""
+        print(f"{prefix}{board} {state}, +{added}, missed={sorted(missed[board])}, pending={pending.get(board, 0)}")
+    return status
+
+
 def main():
     from ai_korea import update_ai_korea
 
@@ -1031,12 +1075,14 @@ def main():
         ("tech", "Semiconductor Engineering", lambda: semiconductor_engineering_notices(today)),
     ]
     data = json.loads(DATA.read_text())
+    status_file = DATA.with_name("board_status.json")
+    previous = json.loads(status_file.read_text()) if status_file.exists() else {}
+    before = {board: visible_items(data.get(board, [])) for board in BOARDS}
+    missed = {board: set() for board in BOARDS}
+    successes = dict.fromkeys(BOARDS, 0)
     data["tech"].extend(data.pop("tech_pending", []))
-    errors = []
-    if not update_ai(data, today):
-        errors.append("AI board: all feeds unavailable")
-    if not update_ai_korea(data, today):
-        errors.append("AI Korea: all lists unavailable")
+    successes["ai"] = update_ai(data, today, missed=missed["ai"])
+    successes["ai_kr"] = update_ai_korea(data, today, missed=missed["ai_kr"])
     for board, name, collect in sources:
         seen = {identity(item["url"]) for item in data[board]}
         count = 0
@@ -1047,8 +1093,9 @@ def main():
                     continue
                 try:
                     summary = summarize(board, name, title, url, info)
-                except (OSError, ValueError, etree.ParserError) as exc:
-                    errors.append(f"{name}: {type(exc).__name__} reading article: {exc}")
+                except SOURCE_ERRORS as exc:
+                    missed[board].add(name)
+                    print(f"{name}: {type(exc).__name__} reading article: {exc}", file=sys.stderr)
                     continue
                 if summary or board == "tech":
                     article = dict(date=date.isoformat(), title=title, url=url, source=name)
@@ -1059,32 +1106,30 @@ def main():
                     data[board].append(article)
                     seen.add(key)
                     count += 1
-        except (OSError, ValueError, KeyError, IndexError, TypeError, etree.XMLSyntaxError) as exc:
-            errors.append(f"{name}: {type(exc).__name__} reading list: {exc}")
+        except SOURCE_ERRORS as exc:
+            missed[board].add(name)
+            print(f"{name}: {type(exc).__name__} reading list: {exc}", file=sys.stderr)
+        else:
+            successes[board] += 1
         print(f"{name}: +{count}")
-    try:
-        changes = update_iedm(data["tech"], today)
-        print(f"imec IEDM: {changes} program updates")
-    except (OSError, ValueError, IndexError) as exc:
-        errors.append(f"imec IEDM: {type(exc).__name__} reading event")
-    try:
-        changes = update_outlook(data["tech"], today)
-        print(f"TechInsights Outlook: {changes} resource updates")
-    except (OSError, ValueError, IndexError) as exc:
-        errors.append(f"TechInsights Outlook: {type(exc).__name__} reading resources")
-    pending = translate_pending(data)
-    if pending:
-        errors.append(f"Tech board: {pending} Korean descriptions pending retry")
+    for name, update in (("imec IEDM", update_iedm), ("TechInsights Outlook", update_outlook)):
+        try:
+            changes = update(data["tech"], today)
+            successes["tech"] += 1
+            print(f"{name}: {changes} updates")
+        except SOURCE_ERRORS as exc:
+            missed["tech"].add(name)
+            print(f"{name}: {type(exc).__name__} reading resources", file=sys.stderr)
+    pending = {"tech": translate_pending(data), "ai": len(data.get("ai_pending", []))}
     for articles in data.values():
         articles.sort(key=lambda item: item["date"], reverse=True)
-    result = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-    if result != DATA.read_text():
-        temporary = DATA.with_suffix(".tmp")
-        temporary.write_text(result)
-        temporary.replace(DATA)
-    for error in errors:
-        print(error, file=sys.stderr)
-    return int(bool(errors))
+    status = record_checks(data, before, previous, successes, missed, pending,
+                           datetime.now(KST).isoformat(timespec="seconds"))
+    save_json(DATA, data)
+    save_json(status_file, status)
+    # Partial failures are surfaced on the board and in the Actions log.
+    # Fail the job after publishing if an entire board couldn't be reached.
+    return int(any(row["state"] == "failed" for row in status.values()))
 
 
 if __name__ == "__main__":

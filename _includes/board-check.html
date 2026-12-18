@@ -1,0 +1,51 @@
+{% assign check = site.data.board_status[page.alert_board] %}
+<style>
+  .notice-check { margin: 0 0 18px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 15px; background: white; font-size: 13px; line-height: 1.6; }
+  .notice-check .check-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 15px; }
+  .notice-check strong { display: inline-flex; gap: 6px; align-items: center; color: var(--green); font-weight: 700; }
+  .notice-check strong::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .notice-check .check-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .notice-check .check-note { display: flex; flex-wrap: wrap; column-gap: 16px; color: var(--muted); margin-top: 5px; font-size: 12px; }
+  .notice-check .check-problem, .notice-check[data-state="partial"] strong { color: #91510b; }
+  .notice-check[data-state="failed"] strong, .notice-check.is-stale strong, .notice-check .check-warning { color: #9b371c; }
+  .notice-check.is-stale { background: #fff8ef; border-color: #e0b58c; }
+  .notice-check .check-warning { font-weight: 600; margin-top: 5px; }
+  .notice-check [hidden] { display: none; }
+  @media (max-width: 540px) {
+    .notice-check { padding: 11px 12px; }
+    .notice-check .check-row { column-gap: 10px; }
+    .notice-check .check-note { display: block; }
+    .notice-check .check-note span { display: block; }
+  }
+</style>
+<section class="notice-check" aria-label="자동 수집 현황" data-state="{{ check.state | escape }}" data-checked="{{ check.checked_at | escape }}">
+  <div class="check-row">
+    <strong data-check-label>{% if check.state == 'ok' %}확인 완료{% elsif check.state == 'partial' %}일부 확인{% elsif check.state == 'failed' %}수집 실패{% else %}확인 대기{% endif %}</strong>
+    {% if check.checked_at %}<span class="check-time">마지막 확인 <time datetime="{{ check.checked_at | escape }}">{{ check.checked_at | slice: 0, 16 | replace: 'T', ' ' }}</time></span>{% endif %}
+    {% if check and check.state != 'failed' %}<span>이번 수집 신규 {{ check.added }}건</span>{% endif %}
+  </div>
+  {% if check.state == 'failed' %}<p class="check-problem">{{ check.attempted_at | slice: 5, 11 | replace: 'T', ' ' }} 수집에 실패해 이전 목록을 표시합니다.</p>{% endif %}
+  {% if check.missed.size > 0 %}<p class="check-problem">확인하지 못한 출처 · {{ check.missed | join: ', ' | escape }}</p>{% endif %}
+  {% if check.pending > 0 %}<p class="check-problem">한국어 요약 {{ check.pending }}건은 다음 수집 때 다시 시도합니다.</p>{% endif %}
+  <p class="check-note">{% if check.changed_at %}<span>최근 게시물 변경 <time datetime="{{ check.changed_at | escape }}">{{ check.changed_at | slice: 0, 16 | replace: 'T', ' ' }}</time></span> {% endif %}<span>매일 03:17 · 09:17 · 15:17 · 21:17 예정 (한국 시간)</span></p>
+  <p class="check-warning" role="status" hidden>마지막 확인 후 24시간이 지났습니다. 최신 글이 누락됐을 수 있어요.</p>
+</section>
+<script>
+(() => {
+  const card = document.querySelector('.notice-check');
+  const checked = Date.parse(card.dataset.checked);
+  if (!Number.isFinite(checked)) return;
+  const label = card.querySelector('[data-check-label]');
+  const original = label.textContent;
+  function updateAge() {
+    const stale = Date.now() - checked >= 86400000;
+    card.classList.toggle('is-stale', stale);
+    card.querySelector('.check-warning').hidden = !stale;
+    label.textContent = stale ? '확인 지연' : original;
+  }
+  updateAge();
+  setInterval(updateAge, 60000);
+  document.addEventListener('visibilitychange', updateAge);
+  window.addEventListener('pageshow', updateAge);
+})();
+</script>

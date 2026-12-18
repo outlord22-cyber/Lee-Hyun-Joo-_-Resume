@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 from lxml import etree, html
+from notice_http import retry_read
 
 KOSA = "https://www.sw.or.kr/site/sw/edu/"
 GSEEK = "https://www.gseek.kr/user/search?"
@@ -21,6 +22,7 @@ DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 ERRORS = (OSError, HTTPException, ValueError, etree.LxmlError)
 
 
+@retry_read
 def read(url):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; PublicNoticeReader/1.0)"})
     with urlopen(request, timeout=12) as response:
@@ -137,7 +139,7 @@ def expired(article, today):
     return bool(schedule and schedule[-1] < today)
 
 
-def update_ai_korea(data, today, fetch=read, detail_limit=10):
+def update_ai_korea(data, today, fetch=read, detail_limit=10, missed=None):
     """Merge independently so an outage never clears a different source."""
     day = today.isoformat()
     first = "ai_kr" not in data
@@ -157,6 +159,8 @@ def update_ai_korea(data, today, fetch=read, detail_limit=10):
             return doc
         except ERRORS as exc:
             failed.add(label)
+            if missed is not None:
+                missed.add({"교육": "기업마당 교육", "지원사업": "기업마당 지원사업"}.get(label, label))
             print(f"AI Korea / {label}: {type(exc).__name__} {exc}", file=sys.stderr)
             return None
 
