@@ -8,6 +8,13 @@
       "summary": "㈜원익머트리얼즈 · 충청북도 청주시 · 경력 · 대졸 이상 · 2026.12.31 마감"
     },
     {
+      "date": "2026-12-17",
+      "title": "[신입/경력] Metrology Defect Inspection Engineer for KTC R&D Center",
+      "url": "https://opportunities.lamresearch.com/job/Yongin-%EC%8B%A0%EC%9E%85%EA%B2%BD%EB%A0%A5-Metrology-Defect-Inspection-Engineer-for-KTC-R&D-Center-KR-Y/1441635600/",
+      "source": "Lam Research",
+      "summary": "Lam Research의 Yongin, KR-Yongin-03, KR 근무 공고입니다. 공고에서 다루는 업무·기술은 공정 개발·개선, 문제 진단, 계측입니다."
+    },
+    {
       "date": "2026-12-16",
       "title": "[석/박사 경력] Etch Process Engineer for KTC R&D Center",
       "url": "https://opportunities.lamresearch.com/job/Yongin-%EC%84%9D%EB%B0%95%EC%82%AC-%EA%B2%BD%EB%A0%A5-Etch-Process-Engineer-for-KTC-R&D-Center-KR-Y/1441141100/",
@@ -517,6 +524,76 @@
       "url": "https://news.skhynix.com/en/hbm-stco-in-iedm-2026/",
       "source": "SK하이닉스 뉴스룸",
       "summary": "이러한 추세에 발맞춰 SK하이닉스는 글로벌 연구팀과 협력하여 차세대 메모리의 물리적 특성과 AI 서버 성능 간의 관계를 분석하고 최적화하는 시스템-기술 공동 최적화(STCO) 플랫폼을 선보였습니다. 따라서 고대역폭 메모리(HBM)의 용량과 효율성을 지속적으로 개선하는 것이 필수적입니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "MediaTek Invests in TYLsemi to Support Next-Generation AI Infrastructure",
+      "url": "https://www.prnewswire.com/news-releases/mediatek-invests-in-tylsemi-to-support-next-generation-ai-infrastructure-302970887.html",
+      "source": "PR Newswire",
+      "summary": "이번 투자는 TYLsemi의 기술을 발전시키고, 칩렛이 맞춤형 AI 반도체 개발의 새로운 표준이 되어감에 따라 TYLsemi의 성장하는 생태계를 강화하는 데 기여할 것입니다. 맞춤형 반도체로 가는 가속화된 경로를 통해 다양한 칩렛 포트폴리오를 제공하는 반도체 회사인 TYLsemi™가 MediaTek으로부터 투자를 유치했다고 발표했습니다. MediaTek은 엣지부터 클라우드까지 AI를 뒷받침하는 반도체를 설계하며, 매년 20억 대 이상의 기기에 전력을 공급하고 세계 최대 규모의 AI 데이터 센터를 위한 맞춤형 AI 가속기를 설계합니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "High-NA EUV: Up In Stitches",
+      "url": "https://semiengineering.com/high-na-euv-up-in-stitches/",
+      "source": "Semiconductor Engineering",
+      "summary": "EUV 이중 패터닝에는 상당한 수의 추가적인 고비용 단계가 필요하며, 이는 제조 비용을 증가시키고 웨이퍼 처리량을 감소시킵니다. 다중 패터닝 제조 단계를 줄이기 위해 차세대 EUV 기술인 고개구수(high-NA) EUV가 도입되었습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Digital Genealogy Of A Semiconductor: From Wafer X,Y To Substrate Panel X,Y",
+      "url": "https://semiengineering.com/the-digital-genealogy-of-a-semiconductor-from-wafer-xy-to-substrate-panel-xy/",
+      "source": "Semiconductor Engineering",
+      "summary": "고유한 2D ID를 사용하여 완제품의 테스트 결과를 전체 제조 이력과 연결합니다. 1부와 2부에서 저는 기존의 실리콘 특성 평가를 PVT(공정, 전압, 온도)에서 PVTW(공정, 전압, 온도, 워크로드)로 확장하자는 아이디어를 소개했습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Breaking The Memory Wall: How HBM Powers AI Data Centers",
+      "url": "https://semiengineering.com/breaking-the-memory-wall-how-hbm-powers-ai-data-centers/",
+      "source": "Semiconductor Engineering",
+      "summary": "AI 워크로드는 시스템 성능 한계를 밀어붙이고 있어 메모리 대역폭이 병목 현상을 일으키고 있습니다. 기존 데이터 센터는 클라우드 컴퓨팅 및 엔터프라이즈 애플리케이션과 같은 워크로드를 위해 구축되었으며, 메모리 용량이 우선시되어 대용량 데이터 세트를 효율적으로 저장하고 액세스할 수 있었습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Does Photonics Have a Moore’s Law?",
+      "url": "https://semiengineering.com/does-photonics-have-a-moores-law/",
+      "source": "Semiconductor Engineering",
+      "summary": "전자공학은 소자 크기를 축소해 왔습니다. 무어의 법칙이 사람들이 그 법칙이 효력을 상실하고 있는지 의문을 제기하기 시작하기 전에 수십 년 동안 급성장하는 반도체 시장을 추적한 것처럼, 포토닉스에도 같은 유형의 예측이 가능할 수 있습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Sentaurus II: AI-Driven, Multi-Scale, Multi-Physics TCAD from Silicon to Systems",
+      "url": "https://semiengineering.com/sentaurus-ii-ai-driven-multi-scale-multi-physics-tcad-from-silicon-to-systems/",
+      "source": "Semiconductor Engineering",
+      "summary": "GPU 가속 TCAD 시뮬레이션, AI 기반 워크플로, 다중 스케일 다중 물성 분석을 결합하여 설계 공간 탐색을 확대하고, 공정 개발을 가속화하며, 디바이스 및 패키지 성능을 공동 최적화합니다. 이 백서는 업계 최초의 AI 기반 다중 스케일 다중 물리 TCAD 플랫폼인 Sentaurus II가 이러한 격차를 어떻게 해소하는지 보여줍니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Advanced Packaging Conference: How Power And Interconnects Are Driving AI System Performance",
+      "url": "https://semiengineering.com/advanced-packaging-conference-how-power-and-interconnects-are-driving-ai-system-performance/",
+      "source": "Semiconductor Engineering",
+      "summary": "중심축이 SoC에서 칩렛으로 이동했으며, 이제 문제는 산업적 규모로 어떻게 구축할 것인가입니다. 그는 또한 다른 Chips JU 파일럿 라인에 내장된 패키징 역량에 대해서도 언급했습니다. \"imec가 운영하는 2nm 미만 IC 기술용 NanoIC 파일럿 라인은 다이-투-웨이퍼 본딩과 첨단 전기 및 광학 상호 연결을 연구하고 있습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "High-NA EUV: The Next Generation Of AI Chipmaking Emerges",
+      "url": "https://semiengineering.com/high-na-euv-the-next-generation-of-ai-chipmaking-emerges/",
+      "source": "Semiconductor Engineering",
+      "summary": "삼성전자와 SK하이닉스도 고NA 시스템을 설치했으며, imec는 3월에 최신 세대 스캐너를 도입한 후 화학 증폭 레지스트를 사용하여 22nm 피치 패턴의 단일 노출 패터닝을 시연했습니다. 삼성은 2028년에 고NA DRAM 생산을 목표로 하고 있으며, TSMC는 2030년부터 대량 생산에 이 기술을 도입할 계획이라고 발표했습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Leading-Edge Processes For The AI Era",
+      "url": "https://semiengineering.com/leading-edge-processes-for-the-ai-era/",
+      "source": "Semiconductor Engineering",
+      "summary": "2026년에 독자들이 가장 많이 공유한 기사에서는 2nm 미만 디바이스, 광전자 통합, 구리-구리 하이브리드 본딩, 후면 전력 공급 등과 관련된 획기적인 변화를 확인할 수 있습니다. 적어도 초기에는 이 새로운 유형의 멀티 다이 어셈블리가 대규모 AI 데이터 센터와 스마트폰 및 PC 시장의 고급 제품을 위해 개발되고 있습니다."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "TCAD-Aware SPICE Model Extraction With Utmost IV: From Manufacturing to Surrogate Circuit Modeling",
+      "url": "https://semiengineering.com/tcad-aware-spice-model-extraction-with-utmost-iv-from-manufacturing-to-surrogate-circuit-modeling/",
+      "source": "Semiconductor Engineering",
+      "summary": "TCAD 시뮬레이션과 머신 러닝은 SPICE 모델 추출을 가속화하고, 프리실리콘 PDK 개발을 가능하게 하며, 회로 성능 최적화 및 수율 분석을 지원합니다. 주파수 서로게이트는 약 0.99의 R-제곱을 달성했으며, 실시간 탐색, 전력 제약 주파수 타겟팅 및 몬테카를로 수율 분석을 가능하게 했습니다."
     },
     {
       "date": "2026-12-16",
@@ -1171,6 +1248,166 @@
   ],
   "ai": [
     {
+      "date": "2026-12-18",
+      "published": "2026-12-18T12:15:07+09:00",
+      "title": "AI가 반도체 발열 예측하고 설계까지…호남권 첨단 패키징 기술 개발 추진",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218583",
+      "source": "AI타임스",
+      "summary": "AI로 반도체의 발열을 예측하고 패키지 설계 과정까지 자동화하는 기술이 호남권에서 개발된다. 공고 당시 제시된 연구 목표는 AI 에이전트를 활용한 설계 최적화와 고방열 소재, 액체냉각 기술을 결합해 고성능 반도체의 발열 문제를 해결하는 것이다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T12:10:02+09:00",
+      "title": "메타, 실시간 음성 API 공개...구글 최고 모델 비용 6분의 1",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218587",
+      "source": "AI타임스",
+      "summary": "메타가 개인용 AI 에이전트 '뮤즈(Muse)'에 적용해 온 실시간 음성 모델을 외부 기업과 개발자에게 유료로 제공하기 시작했다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T11:56:52+09:00",
+      "title": "산은·현대차, 국내 첫 2.2조 GPU 금융약정...\"사용료로 대출 상환\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218586",
+      "source": "AI타임스",
+      "summary": "한국산업은행이 현대차그룹의 피지컬 AI 인프라 구축에 필요한 2조2000억원 규모 GPU 금융을 주선하고 약정을 맺었다. GPU 사용료를 상환재원으로 하는 프로젝트파이낸싱(PF) 방식의 GPU 금융약정(파이낸싱)이 국내에서 실제로 체결된 것은 이번이 처음이다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T06:09:19+09:00",
+      "title": "클로드, PC 전반서 음성으로 글 작성·편집...범용 AI 음성 입력 도구로",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218582",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 컴퓨터의 각종 소프트웨어와 웹사이트에서 음성으로 글을 작성하고 편집할 수 있는 기능을 출시했다. 클로드 데스크톱 앱을 설치하거나 최신 버전으로 업데이트한 뒤 설정에서 기능을 활성화하면 이용할 수 있다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T06:00:00+09:00",
+      "title": "To adapt an AI model to a small device, keep its training notes concise",
+      "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+      "source": "MIT News",
+      "summary": "AI 모델은 학습 중에 모든 계산을 기록하는 경향이 있지만, 새로운 방법은 이러한 계산을 요약하여 컴퓨팅 성능이 제한된 하드웨어의 메모리를 절약하는 데 도움이 됩니다."
+    },
+    {
+      "date": "2026-12-18",
+      "published": "2026-12-18T02:00:00+09:00",
+      "title": "세계 각국의 선거 사후 분석 보고서",
+      "url": "https://openai.com/ko-KR/index/global-post-election-report",
+      "source": "OpenAI",
+      "summary": "2026년 유권자들이 신뢰할 수 있는 정보를 찾는 데 ChatGPT가 어떤 도움을 주었는지 OpenAI가 돌아봅니다. AI 악용을 억제하고 선거 시스템을 보호하기 위한 노력도 보고서에서 소개합니다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T18:23:59+09:00",
+      "title": "앤트로픽, 클로드 코드에 실시간 음성 대화 도입...개발자와 말로 협업",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218555",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 코딩 에이전트와의 상호작용을 텍스트 입력에서 실시간 음성 대화로 확장했다. 개발자가 자연어로 작업을 지시하면 AI가 이를 수행하고 음성으로 결과를 전달하는 방식으로, 개발 환경에서도 대화형 AI 에이전트 활용이 본격화하는 모습이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T18:08:27+09:00",
+      "title": "메타, 이미지·동영상 생성 모델 동시 출시...영상 생성 시간 3배로",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218551",
+      "source": "AI타임스",
+      "summary": "메타가 개인용 AI 서비스 '뮤즈(Muse)'에 새로운 이미지·동영상 생성 모델을 도입했다. 영상 생성 시간을 기존의 3배인 최대 30초로 늘리고, 여러 장면을 연결하거나 기존 영상을 정밀하게 편집할 수 있도록 했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T17:58:03+09:00",
+      "title": "구글, 보고 듣고 말하기 동시에 하는 AI 공개...대화 중 맞장구도",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218569",
+      "source": "AI타임스",
+      "summary": "구글이 보고 듣고 말하는 작업을 동시에 수행할 수 있는 AI 모델을 공개했다. 사용자의 말이 끝날 때까지 기다리지 않고 대화 도중에도 맞장구를 치거나 주변 상황에 따라 먼저 말을 건네는 등 사람처럼 자연스럽게 대화할 수 있다는 것이 특징이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:51:18+09:00",
+      "title": "국산 NPU 품은 AI CCTV 1만7000대...전국 산야·산단·도로 지킨다",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218576",
+      "source": "AI타임스",
+      "summary": "국산 AI 반도체가 공공 CCTV 1만7600여 대에 적용돼 재난·사고 관제에 투입됐다. 공공 영상관제 현장에 국산 신경망처리장치(NPU)를 대규모로 도입한 첫 사례이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:35:53+09:00",
+      "title": "AI가 풀어낸 수학 난제...MIT는 증명 검증·타오는 해설 논문 공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218577",
+      "source": "AI타임스",
+      "summary": "오픈AI와 앤트로픽이 잇달아 공개한 수학 난제 해결 성과에 대해 수학자들이 본격적인 검증에 나섰다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:25:00+09:00",
+      "title": "피지컬 인텔리전스, 작업 시간 10배 늘린 로봇 AI 공개...2조원 투자 유치",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218575",
+      "source": "AI타임스",
+      "summary": "로봇 AI 스타트업 피지컬 인텔리전스(Physical Intelligence)가 전작 대비 작업 지속 시간을 10배 이상 늘린 로봇 파운데이션 모델 '파이1(π1)'을 공개했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:20:00+09:00",
+      "title": "미 하원 민주당, 'AI 권리장전' 공개...안전성 검사 의무화·토큰 수수료 부과",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218580",
+      "source": "AI타임스",
+      "summary": "내년 1월 미국 하원 다수당이 되는 민주당이 AI 규제의 기본 방향을 담은 'AI 권리장전(AI Bill of Rights)'을 공개했다. 내년 1월 출범하는 새 의회에서 결의안으로 상정하고 이를 토대로 구체적인 규제 법안을 마련할 계획이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:18:21+09:00",
+      "title": "GPT-6.3 아스트라, 손가락 움직임 영상으로 스마트폰 비밀번호 추정",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218573",
+      "source": "AI타임스",
+      "summary": "오픈AI의 최신 AI 모델 'GPT-6.3 아스트라'가 스마트폰 화면이 보이지 않는 영상에서 사용자의 손가락 움직임을 분석해 비밀번호를 추정했다. 5건의 실험 중 4건에서 정답을 후보군에 포함했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:05:00+09:00",
+      "title": "[게시판] 일레븐랩스, 자체 에이전트에 메모리·루틴 기능 추가 등 단신",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218572",
+      "source": "AI타임스",
+      "summary": "고객과의 대화에서 얻은 정보를 기록해 다음 대화에 활용하는 메모리는 프라이빗 베타로, 대화 전후 업무를 자동으로 처리하는 루틴은 퍼블릭 베타로 제공된다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T16:02:27+09:00",
+      "title": "앤트로픽·Arm, AI 하드웨어 연결 표준 개발...로봇·공장 설비로 확대",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218571",
+      "source": "AI타임스",
+      "summary": "앤트로픽과 Arm이 AI 에이전트와 로봇, 공장 설비 등 물리적 장비를 연결하는 공통 표준 개발에 협력한다. 앤트로픽이 '모델 컨텍스트 프로토콜(MCP)'을 통해 AI와 소프트웨어의 연결을 표준화한 데 이어 물리적 장비에서도 공통 규격 마련에 나선 것이다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T15:57:28+09:00",
+      "title": "구글, 판단 전용 AI '제미나이 디시전 2' 공개...성능 높이고 가격 유지",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218570",
+      "source": "AI타임스",
+      "summary": "구글이 답변을 문장으로 생성하는 대신 정해진 질문에 대한 판단 결과를 확률이나 점수로 반환하는 AI 모델의 신제품을 공개했다. 일반적인 생성 AI와 달리 판단 전용 모델은 상품이나 문서, 이미지 등을 정해진 기준에 따라 빠르게 분류하고 평가하는 데 특화됐다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T15:28:48+09:00",
+      "title": "\"공격자는 AI 무기·방어자는 재래식...제2 LG엔솔 사태 막아야\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218560",
+      "source": "AI타임스",
+      "summary": "LG에너지솔루션 셧다운 사태와 같은 피해를 최소화하기 위해서는 AI 보안을 CEO의 경영 의제로 끌어 올리고, 나아가 국가 차원의 대응 체계로까지 확대해야 한다는 지적이 제기됐다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T15:26:49+09:00",
+      "title": "현대차그룹, 현대오토에버 수장에 SDS 출신 AI 전문가 신계영 부사장 영입",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218559",
+      "source": "AI타임스",
+      "summary": "현대자동차그룹이 그룹의 IT 사업을 맡은 현대오토에버의 새 대표로 삼성SDS 출신 생성형 AI 전문가를 영입했다. AX와 소프트웨어 중심 차량(SDV) 전환에 속도를 내기 위한 인사로 풀이된다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T15:09:44+09:00",
+      "title": "AI 활용도 인사고과에 반영하던 메타...내년부터 직원별 '토큰 예산제'",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218568",
+      "source": "AI타임스",
+      "summary": "메타가 내년 1월부터 직원별로 월간 AI 토큰 사용 예산을 책정한다. 올해 초만 해도 AI 활용도를 인사 평가에 반영하며 사용을 독려해 사내에 '토큰맥싱' 열풍까지 불었던 메타가 불과 1년 만에 비용 관리에 나섰다는 점에서 눈길을 끈다."
+    },
+    {
       "date": "2026-12-17",
       "published": "2026-12-17T14:53:33+09:00",
       "title": "구글, '제미나이 노트북'에 음악·효과음 추가...맞춤형 오디오 제작",
@@ -1329,6 +1566,14 @@
       "url": "https://blog.google/intl/ko-kr/company-news/technology/gemini-titanium-frontier-cyber-defense-kr/",
       "source": "구글코리아",
       "summary": "구글이 사이버 방어에 특화한 모델 제미나이 티타늄을 소개하고 보안 분야에서 자체 평가한 성능을 공개했다."
+    },
+    {
+      "date": "2026-12-17",
+      "published": "2026-12-17T09:00:00+09:00",
+      "title": "AI를 모두의 경쟁력으로 만드는 PerfectTed",
+      "url": "https://openai.com/ko-KR/business/customer-stories/perfectted",
+      "source": "OpenAI",
+      "summary": "PerfectTed가 ChatGPT, Codex, OpenAI API를 활용해 창의성을 발휘하고 업무 흐름을 자동화하며 직원들이 글로벌 말차 브랜드를 키워 나갈 수 있도록 지원하는 방법을 소개합니다."
     },
     {
       "date": "2026-12-17",
@@ -2000,8 +2245,8 @@
       "deadline": "2026-12-31",
       "date": "2026-12-17",
       "added": "2026-12-17",
-      "audience": "인천 관내 피지컬 AI 모사ㆍ가상환경 실증 수요기업",
       "summary": "모사환경 실증 지원, 가상환경 실증 지원, (공통) AI 모델 재학습 지원",
+      "audience": "인천 관내 피지컬 AI 모사ㆍ가상환경 실증 수요기업",
       "checked": "2026-12-17"
     },
     {
@@ -2015,10 +2260,10 @@
       "location": "경기",
       "date": "2026-12-17",
       "added": "2026-12-17",
-      "summary": "",
       "period": "~ 2026-12-28",
       "start": "",
       "deadline": "",
+      "summary": "",
       "checked": "2026-12-17"
     },
     {
@@ -2036,23 +2281,6 @@
       "start": "2026-12-10",
       "deadline": "2026-12-20",
       "summary": "경북대학교 첨단정보통신융합산업기술원에서 제조기업 재직자 등을 대상으로 '파이썬 AI 코딩 에이전트 기반 제조 AI 실무 교육'을 진행합니다.",
-      "checked": "2026-12-17"
-    },
-    {
-      "source": "기업마당",
-      "title": "[강원] 디지털 실무혁신을 위한 생성형 도구 활용 9차 교육 안내(기업 직무별 생성형 AI 활용 전략)",
-      "kind": "교육",
-      "url": "https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000069977",
-      "agency": "강원대학교 산학협력단",
-      "posted": "2026-12-11",
-      "schedule": "2026-12-17 ~ 2026-12-17",
-      "location": "강원",
-      "date": "2026-12-17",
-      "added": "2026-12-11",
-      "summary": "강원대학교 산학협력단에서 중소기업 임직원 등을 대상으로 기업 직무별 생성형 AI 활용 전략(디지털 실무 혁신을 위한 생성형 도구 활용 교육 9차)를 진행합니다.",
-      "period": "",
-      "start": "",
-      "deadline": "",
       "checked": "2026-12-17"
     },
     {
@@ -2098,7 +2326,11 @@
       "location": "대전",
       "date": "2026-12-17",
       "added": "2026-12-08",
-      "attempt": "2026-12-17"
+      "summary": "AI를 활용해 나만의 웹ㆍ앱 서비스를 직접 만들어 볼 예비창업자ㆍ초기창업자 및 소상공인을 모집합니다. 고객경험(CX) 기반 웹페이지 기획부터 UI 설계, AI 활용 서비스 구현, 데이터 연결 및 배포까지 실습 중심의 교육을 진행합니다.",
+      "period": "~ 2027-01-05",
+      "start": "",
+      "deadline": "",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2678,32 +2910,6 @@
     },
     {
       "source": "기업마당",
-      "title": "[전국] 생성형 AI 실무 활용 교육 2차 심화과정 안내",
-      "kind": "교육",
-      "url": "https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000069935",
-      "agency": "대한무역투자진흥공사",
-      "posted": "2026-12-02",
-      "schedule": "2026-12-17 ~ 2026-12-17",
-      "location": "경기",
-      "date": "2026-12-17",
-      "added": "2026-12-02",
-      "attempt": "2026-12-17"
-    },
-    {
-      "source": "기업마당",
-      "title": "[전국] 원전산업 실무자를 위한 AI업무 활용 심화과정 교육생 모집",
-      "kind": "교육",
-      "url": "https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000069891",
-      "agency": "한국원자력산업협회",
-      "posted": "2026-11-24",
-      "schedule": "2026-12-18 ~ 2026-12-18",
-      "location": "서울",
-      "date": "2026-12-17",
-      "added": "2026-11-24",
-      "attempt": "2026-12-17"
-    },
-    {
-      "source": "기업마당",
       "title": "AI융합 의료기기 신뢰성 강화 및 성능 평가ㆍ실증 통합지원 사업 재공고",
       "kind": "지원사업",
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128016",
@@ -2714,23 +2920,9 @@
       "deadline": "",
       "date": "2026-12-17",
       "added": "2026-11-19",
-      "attempt": "2026-12-17"
-    },
-    {
-      "source": "기업마당",
-      "title": "2026년 청년창업가 정주여건 지원 창업기업 모집 공고(대구 AI 활용 청년 기술창업 지원사업)",
-      "kind": "지원사업",
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000127965",
-      "agency": "대구창조경제혁신센터",
-      "posted": "2026-11-17",
-      "period": "2026-11-16 ~ 2026-12-17",
-      "start": "2026-11-16",
-      "deadline": "2026-12-17",
-      "date": "2026-12-17",
-      "added": "2026-11-17",
-      "summary": "주거, 사업장 임대료 지원",
-      "audience": "대구 청년창업기업에 재직 중인 역외 청년 근로자 및 1인 청년 창업자",
-      "checked": "2026-12-17"
+      "audience": "AI 융합 의료기기 제품 분야 제조 및 연구개발 중소기업",
+      "summary": "임상실증 지원",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2760,7 +2952,9 @@
       "deadline": "",
       "date": "2026-12-17",
       "added": "2026-10-21",
-      "attempt": "2026-12-17"
+      "audience": "시설농업AI로봇(본사, 공장, 연구소 등) 관련 기업 및 연관기업",
+      "summary": "지원 기관의 전문 인력을 통한 기술지도, 지원기관 방문 또는 기업 현장 방문을 통한 기술지도 지원",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2806,7 +3000,9 @@
       "deadline": "",
       "date": "2026-12-17",
       "added": "2026-09-30",
-      "attempt": "2026-12-17"
+      "audience": "관내 의료ㆍ바이오 산업을 영위하고 있는 기업 혹은 전환 예정 전ㆍ후방 기업",
+      "summary": "창원지능형 의료기기지원센터 활성화를 위한 3D프린터(금속, 복합재료) 활용 샘플 제작, 시험분석비, 시험인증비, 사용적합성평가비, 의료기기 전주기 멘토링 컨설팅 지원",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2820,7 +3016,9 @@
       "deadline": "",
       "date": "2026-12-17",
       "added": "2026-09-28",
-      "attempt": "2026-12-17"
+      "audience": "신청일 기준 전북지역에 소재 인공지능 기술을 적용하고 있거나 활용하고 있는 산업체",
+      "summary": "인공지능 분야 기술지도 지원",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2834,8 +3032,9 @@
       "deadline": "",
       "date": "2026-12-17",
       "added": "2026-09-23",
-      "attempt": "2026-12-17",
-      "absent": "2026-12-17"
+      "audience": "도내 아래 지역에 소재하고 있는 소상공인",
+      "summary": "업체별 사용료 지원교육 및 코칭 지원- (AI교육) 플랫폼 사용방법도구별 사용방법 교육 - (AI현장코칭) 전문가가 개별 업장을 방문하여 맞춤형 코칭 진행- (AI 에이전트 사용료 지원) 직접활용, API비용 지원",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2879,7 +3078,11 @@
       "location": "강원",
       "date": "2026-12-17",
       "added": "2026-08-18",
-      "attempt": "2026-12-17"
+      "summary": "강원대학교 산학협력단에서 강원 바이오ㆍ헬스케어 산업의 AI 대전환(AX)에 대응할 수 있는 실무형 AI 인재를 양성히ㅏ고, 청년 및 재직자의 AIㆍ데이터 활용 역량을 강화하고자 AI 인재양성 교육을 운영합니다.",
+      "period": "~ 2026-08-21",
+      "start": "",
+      "deadline": "",
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
@@ -2913,7 +3116,7 @@
       "period": "",
       "start": "",
       "deadline": "",
-      "checked": "2026-12-17"
+      "checked": "2026-12-18"
     },
     {
       "source": "기업마당",
