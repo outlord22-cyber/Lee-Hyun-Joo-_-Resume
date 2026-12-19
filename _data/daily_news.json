@@ -1,5 +1,5 @@
 {
-  "attempted_at": "2026-12-19T06:57:25+09:00",
+  "attempted_at": "2026-12-19T14:07:44+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
@@ -7,13 +7,47 @@
     "2026-12-19": {
       "stories": [
         {
-          "title": "李, 마러라고 도착⋯트럼프와 정상회담 시작",
-          "url": "https://www.kmib.co.kr/article/20261219500017",
-          "source": "국민일보",
-          "time": "05:38",
+          "title": "트럼프, 한·미 정상회담서 주한미군 철수 위협…안보·무역 연계해 압박",
+          "url": "https://www.segye.com/newsView/20261219504622",
+          "source": "세계일보",
+          "time": "13:19",
           "group": "정치",
-          "summary": "오후 4시쯤 마러라고에 모습을 드러낸 이 대통령은 현장에서 기자들과 질의응답을 나누며 기다리던 트럼프 대통령과 함께 회담장으로 이동했다.",
+          "summary": "도널드 트럼프 미국 대통령이 18일(현지시간) 한·미 정상회담에서 주한미군 철수를 위협했다.",
           "related": [
+            {
+              "title": "트럼프, 난데없는 ‘안보 청구서’⋯주한미군 철수 카드로 대미 투자, 방위비 압박",
+              "url": "https://www.kmib.co.kr/article/20261219500053",
+              "source": "국민일보",
+              "time": "10:19",
+              "group": "국제",
+              "summary": ""
+            },
+            {
+              "title": "트럼프, 李 만나자마자 '미군 철수' 압박…주한미군 숫자 또 틀려",
+              "url": "https://www.etnews.com/20261219000002",
+              "source": "전자신문",
+              "time": "08:27",
+              "group": "국제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "韓美정상회담 시작…李대통령-트럼프 네 번째 대좌",
+          "url": "https://www.mk.co.kr/news/politics/12238238",
+          "source": "매일경제",
+          "time": "06:21",
+          "group": "국제",
+          "summary": "이재명 대통령과 도널드 트럼프 미국 대통령의 네 번째 정상회담이 18일(현지시간) 플로리다주 팜비치에 있는 트럼프 대통령의 마러라고 별장에서 열렸다.",
+          "related": [
+            {
+              "title": "李, 마러라고 도착⋯트럼프와 정상회담 시작",
+              "url": "https://www.kmib.co.kr/article/20261219500017",
+              "source": "국민일보",
+              "time": "05:38",
+              "group": "정치",
+              "summary": ""
+            },
             {
               "title": "美마러라고서 한미정상회담 시작…李대통령-트럼프 네번째 대좌",
               "url": "https://www.yna.co.kr/view/AKR20261219005800001",
@@ -21,13 +55,59 @@
               "time": "06:23",
               "group": "정치",
               "summary": ""
-            },
+            }
+          ]
+        },
+        {
+          "title": "AI 투자 붐에 유탄…퀄컴, 글로벌 인력감축 공식화",
+          "url": "https://www.yna.co.kr/view/AKR20261219027500009",
+          "source": "연합뉴스",
+          "time": "09:48",
+          "group": "산업·과학",
+          "summary": "미국의 반도체 기업 퀄컴이 전 세계 인력 감축을 공식화했다.",
+          "related": [
             {
-              "title": "韓美정상회담 시작…李대통령-트럼프 네 번째 대좌",
-              "url": "https://www.mk.co.kr/news/politics/12238238",
-              "source": "매일경제",
-              "time": "06:21",
-              "group": "국제",
+              "title": "AI 투자 붐 직격탄 맞은 퀄컴, 글로벌 인력감축 나서",
+              "url": "https://www.kmib.co.kr/article/20261219500049",
+              "source": "국민일보",
+              "time": "10:12",
+              "group": "산업·과학",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "서울대 텝스 개인정보 유출…홈페이지 일시 폐쇄, 시험 접수 연장",
+          "url": "https://www.donga.com/news/Society/article/all/20261219/135230044/1",
+          "source": "동아일보",
+          "time": "12:38",
+          "group": "사회",
+          "summary": "서울대 주관 공인영어시험인 텝스(TEPS)가 개인정보 유출 사고를 인지하고 홈페이지를 일시적으로 폐쇄했다.",
+          "related": [
+            {
+              "title": "영어시험 텝스 홈페이지 회원 개인정보 유출",
+              "url": "https://www.yna.co.kr/view/AKR20261219036000004",
+              "source": "연합뉴스",
+              "time": "11:48",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "'어벤져스: 둠스데이' 개봉 4일 차 200만 돌파…올해 최단 기록",
+          "url": "https://www.yna.co.kr/view/AKR20261219038000005",
+          "source": "연합뉴스",
+          "time": "12:27",
+          "group": "생활·문화",
+          "summary": "영화 '어벤져스: 둠스데이'(이하 '둠스데이')가 개봉 4일째인 19일 관객 수 200만명을 넘어섰다.",
+          "related": [
+            {
+              "title": "‘어벤져스:둠스데이’, 3일 연속 1위…누적 147만",
+              "url": "https://www.donga.com/news/Culture/article/all/20261219/135229855/1",
+              "source": "동아일보",
+              "time": "09:50",
+              "group": "생활·문화",
               "summary": ""
             }
           ]
@@ -42,128 +122,127 @@
           "related": []
         },
         {
-          "title": "트럼프 “美 무역적자 논의할 것”…李 “경제-안보 협력”",
-          "url": "https://www.donga.com/news/Politics/article/all/20261219/135229322/1",
-          "source": "동아일보",
-          "time": "06:31",
-          "group": "국제",
-          "summary": "미국으로서는 대(對)한국 무역적자가 늘어난 만큼 미국산 제품 구매나 추가 대미 투자를 요구할 가능성이 커졌다는 시그널로 해석된다.",
-          "related": [
-            {
-              "title": "트럼프 \"미국, 한국서 무역적자…좋지만 불공정한 관계\"",
-              "url": "https://www.yna.co.kr/view/AKR20261219012800071",
-              "source": "연합뉴스",
-              "time": "06:40",
-              "group": "국제",
-              "summary": ""
-            },
-            {
-              "title": "이 대통령 “경제·안보 역할 같이 논의”…트럼프 “무역적자 논의”",
-              "url": "https://www.khan.co.kr/article/202612190639001/",
-              "source": "경향신문",
-              "time": "06:39",
-              "group": "정치",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "한겨울에도 아이스크림 케이크 인기…1만원대 제품 조기 완판",
-          "url": "https://www.yna.co.kr/view/AKR20261218123000030",
-          "source": "연합뉴스",
-          "time": "06:30",
-          "group": "사회",
-          "summary": "크리스마스를 앞둔 한겨울에도 아이스크림 케이크가 인기를 끌고 있다.",
-          "related": []
-        },
-        {
-          "title": "‘카카오의 아이돌’ 새 멤버 영입…DDP 라이트쇼에서 ‘라춘복즈’ 데뷔전",
-          "url": "https://www.mk.co.kr/news/business/12238229",
-          "source": "매일경제",
-          "time": "06:13",
-          "group": "산업·과학",
-          "summary": "카카오를 대표하는 아이돌이 등장하자 동대문디자인플라자(DDP)의 거대한 외벽이 케이팝 공연장으로 변했다.",
-          "related": []
-        },
-        {
-          "title": "베스티 ‘연애의 조건’, 13년 만의 역주행 기적…데뷔 첫 음방 1위",
-          "url": "https://www.donga.com/news/Culture/article/all/20261219/135229149/1",
-          "source": "동아일보",
-          "time": "00:01",
-          "group": "생활·문화",
-          "summary": "KBS는 18일 음악 프로그램 ‘뮤직뱅크’ 홈페이지를 통해 베스티의 ‘연애의 조건’이 코르티스의 ‘레드레드’(REDRED)를 제치고 1위를 기록했다고 밝혔다.",
-          "related": []
-        },
-        {
           "title": "李, 트럼프와 정상회담서 “우리 스스로 방어하겠다”",
           "url": "https://www.kmib.co.kr/article/20261219500030",
           "source": "국민일보",
           "time": "06:50",
           "group": "정치",
           "summary": "이재명 대통령이 도널드 트럼프 미국 대통령과의 정상회담에서 “우리 스스로 대한민국을 방어하겠다는 말씀을 드린다”고 밝혔다.",
-          "related": []
-        },
-        {
-          "title": "1시간 걸리던 ‘광주∼강진’ 이제 30분에 닿는다···고속도로 개통",
-          "url": "https://www.khan.co.kr/article/202612190600011/",
-          "source": "경향신문",
-          "time": "06:00",
-          "group": "사회",
-          "summary": "2017년 8월 착공, 광주권과 남부권 연결강진군 내달 3일까지 개통기념 각종 혜택전남광주시 강진~광주 고속도로가 개통을 앞두고 시원하게 뻗어있다.",
-          "related": []
-        },
-        {
-          "title": "트럼프 “김정은과의 관계 매우 좋다…한국에도 좋은 일”",
-          "url": "https://www.mk.co.kr/news/politics/12238235",
-          "source": "매일경제",
-          "time": "06:19",
-          "group": "국제",
-          "summary": "도널드 트럼프 미국 대통령은 18일(현지시간) 내년 중 김정은 북한 국무위원장과 만날 수 있다고 밝혔다.",
           "related": [
             {
-              "title": "트럼프, 李 만나 “김정은과 좋은 관계…韓에도 좋은 일”",
-              "url": "https://www.donga.com/news/Politics/article/all/20261219/135229309/1",
-              "source": "동아일보",
-              "time": "06:17",
-              "group": "국제",
+              "title": "트럼프 만난 李대통령 “우리 스스로 韓 방어…국방비 계속 증액”",
+              "url": "https://www.etnews.com/20261219000001",
+              "source": "전자신문",
+              "time": "08:05",
+              "group": "정치",
               "summary": ""
             },
             {
-              "title": "트럼프 \"김정은과 매우 좋은 관계…내년 중 회동 일정 잡힐수도\"",
-              "url": "https://www.yna.co.kr/view/AKR20261219012400071",
-              "source": "연합뉴스",
-              "time": "06:38",
+              "title": "트럼프 “무역적자 계속 땐 미군 철수”…李 “우리 스스로 방어”",
+              "url": "https://www.donga.com/news/Politics/article/all/20261219/135229374/1",
+              "source": "동아일보",
+              "time": "06:56",
               "group": "국제",
               "summary": ""
             }
           ]
         },
         {
-          "title": "국제 유가 하루만에 4% 넘게 치솟아… 이란의 유조선 8척 공격에 공급 우려",
-          "url": "https://www.donga.com/news/Economy/article/all/20261218/135228732/2",
-          "source": "동아일보",
-          "time": "01:40",
-          "group": "경제",
-          "summary": "중동에서 이란의 유조선 공격이 급증하면서 국제 유가가 하루 만에 4% 넘게 뛰었다.",
-          "related": []
-        },
-        {
-          "title": "고려대·서울대 이어 연세대도 '대법원장 탄핵규탄' 학생총회 연다",
-          "url": "https://www.yna.co.kr/view/AKR20261219001100004",
-          "source": "연합뉴스",
-          "time": "01:15",
+          "title": "고려대 이어 연세대도 ‘대법원장 탄핵소추 규탄’ 학생총회 개최키로",
+          "url": "https://www.khan.co.kr/article/202612190851001/",
+          "source": "경향신문",
+          "time": "08:51",
           "group": "정치",
-          "summary": "고려대 학생총회에서 조희대 대법원장 탄핵소추 규탄안이 의결된 데 이어 연세대에서도 학생총회가 열린다.",
+          "summary": "18일 새벽 서울 성북구 고려대학교에서 열린 조희대 대법원장 국회 탄핵소추 규탄 결의안 논의 관련 학생총회에서 학생들이 각 단과대 깃발을 흔들고 있다.",
+          "related": [
+            {
+              "title": "고려대·서울대 이어 연세대도 '대법원장 탄핵규탄' 학생총회 연다",
+              "url": "https://www.yna.co.kr/view/AKR20261219001100004",
+              "source": "연합뉴스",
+              "time": "01:15",
+              "group": "정치",
+              "summary": ""
+            },
+            {
+              "title": "고려대 이어 서울대·연세대도 학생총회 추진⋯‘曺탄핵 규탄’ 번지는 대학가",
+              "url": "https://www.kmib.co.kr/article/20261219500043",
+              "source": "국민일보",
+              "time": "09:41",
+              "group": "정치",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "아틀러스 ‘페르소나3 리로드’, 글로벌 400만 장 돌파",
+          "url": "https://zdnet.co.kr/view/?no=20261219010721",
+          "source": "지디넷코리아",
+          "time": "10:03",
+          "group": "산업·과학",
+          "summary": "세가 산하 아틀러스의 RPG ‘페르소나3 리로드’가 전 세계 누적 400만 장을 돌파했다고 해외 게임 전문매체 제마츠가 18일(현지시간) 보도했다.",
           "related": []
         },
         {
-          "title": "“사라져도 상관없는 문제가 아니다”…인류학자가 본 지역 힙합의 쇠퇴",
-          "url": "https://www.segye.com/newsView/20261219500610",
-          "source": "세계일보",
-          "time": "05:14",
+          "title": "대전 숙박시설 화재 50여분 만에 진화…1명 심정지·5명 중상",
+          "url": "https://www.kmib.co.kr/article/20261219500063",
+          "source": "국민일보",
+          "time": "11:03",
           "group": "사회",
-          "summary": "지역 힙합이 사라지면 무엇이 함께 사라질까. 서울대 인류학과 박사과정 송재홍(32)씨는 시민이 직접 예술을 해보는 경험, 그리고 그 자리에서 낯선 사람들과 어울리는 일을 꼽았다.",
-          "related": []
+          "summary": "19일 오전 8시 28분쯤 대전시 대덕구 중리동의 지하 1층, 지상 6층 규모 숙박시설에서 화재가 발생했다.",
+          "related": [
+            {
+              "title": "대전 숙박시설 화재로 1명 심정지·5명 중상",
+              "url": "https://www.khan.co.kr/article/202612191047001/",
+              "source": "경향신문",
+              "time": "10:47",
+              "group": "사회",
+              "summary": ""
+            },
+            {
+              "title": "6층 규모 대전 숙박시설 불…소방 \"1명 심정지·5명 중상\"",
+              "url": "https://www.yna.co.kr/view/AKR20261219027751063",
+              "source": "연합뉴스",
+              "time": "10:35",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "트럼프, 美中무역휴전 질문에 \"내가 몇가지 요구…지켜보자\"",
+          "url": "https://www.segye.com/newsView/20261219504226",
+          "source": "세계일보",
+          "time": "12:45",
+          "group": "국제",
+          "summary": "도널드 트럼프 미국 대통령이 18일(현지 시간) 미중 무역휴전 연장 여부와 관련해 중국에 몇 가지를 요구하고 있다며 확답을 피했다.",
+          "related": [
+            {
+              "title": "트럼프, 미중 무역휴전 연장 여부에 \"中에 몇가지 요구한 상태\"",
+              "url": "https://www.yna.co.kr/view/AKR20261219028100071",
+              "source": "연합뉴스",
+              "time": "10:24",
+              "group": "국제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "英 NME가 꼽은 2026년 최고의 앨범…방탄소년단 '아리랑'",
+          "url": "https://www.etnews.com/20261219000009",
+          "source": "전자신문",
+          "time": "10:05",
+          "group": "산업·과학",
+          "summary": "방탄소년단(BTS)의 '아리랑'이 영국 음악 매체 NME의 연말 결산에 이름을 올렸다.",
+          "related": [
+            {
+              "title": "방탄소년단 '아리랑', 英 NME '2026년 최고의 앨범' 34위",
+              "url": "https://www.yna.co.kr/view/AKR20261219033800005",
+              "source": "연합뉴스",
+              "time": "11:11",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
         }
       ],
       "weather": [
@@ -181,7 +260,7 @@
         },
         {
           "city": "대전",
-          "low": -6,
+          "low": -5,
           "high": 2,
           "code": 3
         },
@@ -192,8 +271,8 @@
           "code": 3
         }
       ],
-      "weather_at": "2026-12-19T06:57:25+09:00",
-      "checked_at": "2026-12-19T06:57:25+09:00"
+      "weather_at": "2026-12-19T14:07:44+09:00",
+      "checked_at": "2026-12-19T14:07:44+09:00"
     },
     "2026-12-18": {
       "stories": [
