@@ -1,54 +1,47 @@
 {
   "jobs": {
-    "state": "partial",
-    "attempted_at": "2026-12-20T02:08:13+09:00",
-    "checked_at": "2026-12-20T02:08:13+09:00",
+    "state": "ok",
+    "attempted_at": "2026-12-20T06:16:27+09:00",
+    "checked_at": "2026-12-20T06:16:27+09:00",
     "changed_at": "2026-12-19T21:01:25+09:00",
     "added": 0,
-    "missed": [
-      "잡코리아"
-    ],
+    "missed": [],
     "pending": 0
   },
   "training": {
     "state": "ok",
-    "attempted_at": "2026-12-20T02:08:13+09:00",
-    "checked_at": "2026-12-20T02:08:13+09:00",
+    "attempted_at": "2026-12-20T06:16:27+09:00",
+    "checked_at": "2026-12-20T06:16:27+09:00",
     "changed_at": "2026-12-16T04:35:33+09:00",
     "added": 0,
     "missed": [],
     "pending": 0
   },
   "tech": {
-    "state": "partial",
-    "attempted_at": "2026-12-20T02:08:13+09:00",
-    "checked_at": "2026-12-20T02:08:13+09:00",
+    "state": "ok",
+    "attempted_at": "2026-12-20T06:16:27+09:00",
+    "checked_at": "2026-12-20T06:16:27+09:00",
     "changed_at": "2026-12-19T14:09:08+09:00",
     "added": 0,
-    "missed": [
-      "PR Newswire"
-    ],
+    "missed": [],
     "pending": 0
   },
   "ai": {
     "state": "ok",
-    "attempted_at": "2026-12-20T02:08:13+09:00",
-    "checked_at": "2026-12-20T02:08:13+09:00",
+    "attempted_at": "2026-12-20T06:16:27+09:00",
+    "checked_at": "2026-12-20T06:16:27+09:00",
     "changed_at": "2026-12-19T21:01:25+09:00",
     "added": 0,
     "missed": [],
     "pending": 0
   },
   "ai_kr": {
-    "state": "partial",
-    "attempted_at": "2026-12-20T02:08:13+09:00",
-    "checked_at": "2026-12-20T02:08:13+09:00",
+    "state": "ok",
+    "attempted_at": "2026-12-20T06:16:27+09:00",
+    "checked_at": "2026-12-20T06:16:27+09:00",
     "changed_at": "2026-12-18T13:14:42+09:00",
     "added": 0,
-    "missed": [
-      "기업마당 교육",
-      "기업마당 지원사업"
-    ],
+    "missed": [],
     "pending": 0
   }
 }
