@@ -1,5 +1,5 @@
 {
-  "attempted_at": "2026-12-19T14:07:44+09:00",
+  "attempted_at": "2026-12-19T21:00:13+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
@@ -77,12 +77,12 @@
           ]
         },
         {
-          "title": "서울대 텝스 개인정보 유출…홈페이지 일시 폐쇄, 시험 접수 연장",
-          "url": "https://www.donga.com/news/Society/article/all/20261219/135230044/1",
-          "source": "동아일보",
-          "time": "12:38",
+          "title": "‘텝스’ 회원 개인정보 유출···최초 유출 87시간 만에 인지",
+          "url": "https://www.khan.co.kr/article/202612191418001/",
+          "source": "경향신문",
+          "time": "14:18",
           "group": "사회",
-          "summary": "서울대 주관 공인영어시험인 텝스(TEPS)가 개인정보 유출 사고를 인지하고 홈페이지를 일시적으로 폐쇄했다.",
+          "summary": "19일 현재 접속이 되지 않는 서울대학교 TEPS관리위원회 홈페이지서울대가 개발한 영어능력평가시험 텝스(TEPS) 홈페이지가 외부 공격을 받아 회원들의 개인정보가 유출됐다.",
           "related": [
             {
               "title": "영어시험 텝스 홈페이지 회원 개인정보 유출",
@@ -107,6 +107,14 @@
               "url": "https://www.donga.com/news/Culture/article/all/20261219/135229855/1",
               "source": "동아일보",
               "time": "09:50",
+              "group": "생활·문화",
+              "summary": ""
+            },
+            {
+              "title": "혹평·논란에도 ‘오디세이’ 보다 빠르다···‘어벤져스: 둠스데이’ 나흘 만에 관객 200만 돌파",
+              "url": "https://www.khan.co.kr/article/202612191451001/",
+              "source": "경향신문",
+              "time": "14:51",
               "group": "생활·문화",
               "summary": ""
             }
@@ -148,27 +156,54 @@
           ]
         },
         {
-          "title": "고려대 이어 연세대도 ‘대법원장 탄핵소추 규탄’ 학생총회 개최키로",
-          "url": "https://www.khan.co.kr/article/202612190851001/",
-          "source": "경향신문",
-          "time": "08:51",
-          "group": "정치",
-          "summary": "18일 새벽 서울 성북구 고려대학교에서 열린 조희대 대법원장 국회 탄핵소추 규탄 결의안 논의 관련 학생총회에서 학생들이 각 단과대 깃발을 흔들고 있다.",
+          "title": "연세대 편입시험서 부정행위 적발…20대 남녀 경찰 조사",
+          "url": "https://www.donga.com/news/Society/article/all/20261219/135230224/1",
+          "source": "동아일보",
+          "time": "15:05",
+          "group": "사회",
+          "summary": "연세대 편입학 시험 과정에서 초소형 카메라와 휴대전화를 이용한 부정행위 의심 사례가 적발돼 경찰이 조사에 나섰다.",
           "related": [
             {
-              "title": "고려대·서울대 이어 연세대도 '대법원장 탄핵규탄' 학생총회 연다",
-              "url": "https://www.yna.co.kr/view/AKR20261219001100004",
-              "source": "연합뉴스",
-              "time": "01:15",
-              "group": "정치",
+              "title": "연세대 편입시험서 부정행위 잇따라…20대 남녀 경찰 조사",
+              "url": "https://www.kmib.co.kr/article/20261219500068",
+              "source": "국민일보",
+              "time": "13:42",
+              "group": "사회",
               "summary": ""
             },
             {
-              "title": "고려대 이어 서울대·연세대도 학생총회 추진⋯‘曺탄핵 규탄’ 번지는 대학가",
-              "url": "https://www.kmib.co.kr/article/20261219500043",
-              "source": "국민일보",
-              "time": "09:41",
-              "group": "정치",
+              "title": "연세대 편입시험서 초소형 카메라·휴대전화 숨긴 2명 적발···경찰 조사",
+              "url": "https://www.khan.co.kr/article/202612191458001/",
+              "source": "경향신문",
+              "time": "14:58",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "美 백악관, 한미정상회담 앞두고 '알래스카 LNG' 또 언급",
+          "url": "https://www.etnews.com/20261219000003",
+          "source": "전자신문",
+          "time": "08:30",
+          "group": "정치",
+          "summary": "美 백악관, 한미정상회담 앞두고 '알래스카 LNG' 재차 언급했다.",
+          "related": []
+        },
+        {
+          "title": "집값 하락에도⋯ 서울·경기 토허구역 6개월 연장",
+          "url": "https://www.kmib.co.kr/article/20261218500519",
+          "source": "국민일보",
+          "time": "18:45",
+          "group": "경제",
+          "summary": "정부가 서울 전역과 경기 12개 지역의 토지거래허가구역(토허구역) 지정 기간을 6개월 연장한다.",
+          "related": [
+            {
+              "title": "서울 전역-경기 12곳 토허구역 6개월 연장",
+              "url": "https://www.donga.com/news/Economy/article/all/20261218/135228737/2",
+              "source": "동아일보",
+              "time": "01:40",
+              "group": "경제",
               "summary": ""
             }
           ]
@@ -181,32 +216,6 @@
           "group": "산업·과학",
           "summary": "세가 산하 아틀러스의 RPG ‘페르소나3 리로드’가 전 세계 누적 400만 장을 돌파했다고 해외 게임 전문매체 제마츠가 18일(현지시간) 보도했다.",
           "related": []
-        },
-        {
-          "title": "대전 숙박시설 화재 50여분 만에 진화…1명 심정지·5명 중상",
-          "url": "https://www.kmib.co.kr/article/20261219500063",
-          "source": "국민일보",
-          "time": "11:03",
-          "group": "사회",
-          "summary": "19일 오전 8시 28분쯤 대전시 대덕구 중리동의 지하 1층, 지상 6층 규모 숙박시설에서 화재가 발생했다.",
-          "related": [
-            {
-              "title": "대전 숙박시설 화재로 1명 심정지·5명 중상",
-              "url": "https://www.khan.co.kr/article/202612191047001/",
-              "source": "경향신문",
-              "time": "10:47",
-              "group": "사회",
-              "summary": ""
-            },
-            {
-              "title": "6층 규모 대전 숙박시설 불…소방 \"1명 심정지·5명 중상\"",
-              "url": "https://www.yna.co.kr/view/AKR20261219027751063",
-              "source": "연합뉴스",
-              "time": "10:35",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
         },
         {
           "title": "트럼프, 美中무역휴전 질문에 \"내가 몇가지 요구…지켜보자\"",
@@ -225,24 +234,6 @@
               "summary": ""
             }
           ]
-        },
-        {
-          "title": "英 NME가 꼽은 2026년 최고의 앨범…방탄소년단 '아리랑'",
-          "url": "https://www.etnews.com/20261219000009",
-          "source": "전자신문",
-          "time": "10:05",
-          "group": "산업·과학",
-          "summary": "방탄소년단(BTS)의 '아리랑'이 영국 음악 매체 NME의 연말 결산에 이름을 올렸다.",
-          "related": [
-            {
-              "title": "방탄소년단 '아리랑', 英 NME '2026년 최고의 앨범' 34위",
-              "url": "https://www.yna.co.kr/view/AKR20261219033800005",
-              "source": "연합뉴스",
-              "time": "11:11",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
         }
       ],
       "weather": [
@@ -250,13 +241,13 @@
           "city": "서울",
           "low": -5,
           "high": 1,
-          "code": 3
+          "code": 2
         },
         {
           "city": "수원",
           "low": -8,
-          "high": 0,
-          "code": 3
+          "high": 1,
+          "code": 2
         },
         {
           "city": "대전",
@@ -266,13 +257,13 @@
         },
         {
           "city": "부산",
-          "low": 1,
+          "low": 2,
           "high": 8,
           "code": 3
         }
       ],
-      "weather_at": "2026-12-19T14:07:44+09:00",
-      "checked_at": "2026-12-19T14:07:44+09:00"
+      "weather_at": "2026-12-19T21:00:13+09:00",
+      "checked_at": "2026-12-19T21:00:13+09:00"
     },
     "2026-12-18": {
       "stories": [
