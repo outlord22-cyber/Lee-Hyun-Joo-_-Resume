@@ -1,6 +1,9 @@
 {
-  "attempted_at": "2026-12-19T21:00:13+09:00",
-  "missing": [],
+  "attempted_at": "2026-12-20T02:01:56+09:00",
+  "missing": [
+    "동아일보",
+    "전자신문"
+  ],
   "available": true,
   "forecast_missing": false,
   "days": {
