@@ -32,24 +32,24 @@ layout: null
 <p class="role">Semiconductor Process Engineer</p>
 <p class="summary">{{ site.data.profile.summary | escape }}</p>
 {% include focus.html %}
-<section class="highlights" id="highlights" aria-labelledby="highlights-title">
+<section class="highlights" id="highlights" lang="en" aria-labelledby="highlights-title">
 <h2 id="highlights-title" lang="en">Key Achievements</h2>
 <ul>
 <li class="process-dry-cleaning"><a href="{{ '/projects/dry-cleaning.html' | relative_url }}#source-performance">
-  <strong>고객사 불량 대응</strong>
-  <span>S사에서 발생한 NF₃ 분해 성능 저하를 재현하고 코팅 개선 검증과 재납품까지 담당했습니다.</span>
+  <strong>Plasma Source Troubleshooting</strong>
+  <span>I reproduced the drop in NF₃ dissociation efficiency reported by Customer S, verified the improved coating and arranged redelivery.</span>
 </a></li>
 <li class="process-etching"><a href="{{ '/projects/etching.html' | relative_url }}#etch-evaluation">
-  <strong>식각 재현성 검증</strong>
-  <span>플라즈마 소스 3종으로 SiO₂ 식각을 총 100회 이상 평가하고, 웨이퍼 12개 지점의 식각 균일도와 반복 재현성을 확인했습니다.</span>
+  <strong>Etch Uniformity and Repeatability</strong>
+  <span>I ran 100+ SiO₂ etch tests across three plasma sources and measured 12 sites per wafer to verify uniformity and repeatability.</span>
 </a></li>
 <li class="process-etching"><a href="{{ '/projects/etching.html' | relative_url }}#tgv-etch-result">
-  <strong>Glass TGV 식각</strong>
-  <span>SEM으로 홀을 막은 입자를 확인하고 척 온도와 N₂ Blow를 조정해, 500&nbsp;μm 유리를 양면 관통했습니다.</span>
+  <strong>Through-Glass Via (TGV) Etching</strong>
+  <span>SEM revealed particles blocking the vias. I adjusted the chuck temperature and N₂ blow settings to etch through 500&nbsp;μm glass from both sides.</span>
 </a></li>
 <li class="process-deposition"><a href="{{ '/projects/deposition.html' | relative_url }}#growth-result">
-  <strong>Si 증착 제어</strong>
-  <span>H₂ 희석비와 압력을 조정해 CNT 표면에 약 2–3&nbsp;nm 크기의 Si 결절을 형성하고 TEM으로 확인했습니다.</span>
+  <strong>Silicon Deposition on CNTs</strong>
+  <span>I adjusted H₂ dilution and chamber pressure to grow silicon nodules on carbon nanotubes. TEM showed nodules about 2–3&nbsp;nm across.</span>
 </a></li>
 </ul>
 </section>
@@ -61,10 +61,10 @@ layout: null
 {% endfor %}
 </nav>
 </header>
-<section aria-labelledby="skills-title" class="section" id="skills">
+<section aria-labelledby="skills-title" class="section" id="skills" lang="en">
 <div class="section-title"><h2 id="skills-title" lang="en">Core Skills</h2></div>
 <div class="skill-columns">
-<div class="skill-panel"><h3>공정 / 장비</h3><ul class="skill-tags"><li>RPS Diagnosis</li>
+<div class="skill-panel"><h3>Process &amp; Equipment</h3><ul class="skill-tags"><li>RPS Diagnostics</li>
 <li>Plasma Dry Cleaning</li>
 <li>Deposition</li>
 <li>Radical-based Etching</li>
@@ -72,7 +72,7 @@ layout: null
 <li>13.56 MHz / 400 kHz Plasma Operation</li>
 <li>Vacuum Conductance / Gas Transport</li>
 <li>Pump / Scrubber / MFC</li></ul></div>
-<div class="skill-panel"><h3>계측 / 데이터</h3><ul class="skill-tags"><li>SEM/TEM Image Analysis</li>
+<div class="skill-panel"><h3>Metrology &amp; Data Analysis</h3><ul class="skill-tags"><li>SEM/TEM Image Analysis</li>
 <li>QMS (RGA)</li>
 <li>FTIR</li>
 <li>OES</li>
@@ -80,7 +80,7 @@ layout: null
 <li>Oscilloscope</li>
 <li>Octiv V/I Sensor</li>
 <li>He Leak Detector</li>
-<li>Python / Pandas</li>
+<li>Python / pandas</li>
 <li>COMSOL (Particle Flow)</li>
 <li>SolidWorks (3D Modeling)</li></ul></div>
 </div>
@@ -101,43 +101,43 @@ layout: null
 
 
 </section>
-<section aria-labelledby="subprojects-title" class="section" id="subprojects">
+<section aria-labelledby="subprojects-title" class="section" id="subprojects" lang="en">
 <div class="section-title"><h2 id="subprojects-title" lang="en">Additional Projects</h2></div>
 <div class="subproject-list">
 <article class="subproject-item">
-<h3 class="subproject-heading">1. S사 Plasma Source 분해 성능 저하 이슈 해결<span class="subproject-date">(2025.04.07 ~ 2025.09.01)</span></h3>
-<p>RF 전력 전달·코어 온도·코팅 상태를 비교해 NF₃ 분해 성능 저하의 원인을 내부 코팅으로 좁히고, 개선 검증과 재납품을 마쳤습니다.</p>
-<a class="case-link" href="{{ "/projects/dry-cleaning.html" | relative_url }}#source-performance">Dry Cleaning 사례 보기</a>
+<h3 class="subproject-heading">1. Restoring NF₃ Dissociation Efficiency for Customer S <span class="subproject-date">(2025.04.07&nbsp;–&nbsp;2025.09.01)</span></h3>
+<p>I compared RF power transfer, core temperature and coating condition. The results pointed to the internal coating as the likely cause of the efficiency loss. I verified the coating improvement and coordinated redelivery of the plasma source.</p>
+<a class="case-link" href="{{ "/projects/dry-cleaning.html" | relative_url }}#source-performance">View the dry cleaning case study</a>
 </article>
 <article class="subproject-item">
-<h3 class="subproject-heading">2. 제품·Recipe별 식각 재현성 검증 및 평가 표준화<span class="subproject-date">(2024.02.01 ~ 2024.03.02)</span></h3>
-<p>총 100회 이상의 평가에서 웨이퍼 12개 지점의 식각률을 비교했습니다. 동일 레시피에서 반복되는 위치별 편차를 기록하고 소스 간 평가 절차를 표준화했습니다.</p>
-<a class="case-link" href="{{ "/projects/etching.html" | relative_url }}#etch-evaluation">Etching 평가 상세 보기</a>
+<h3 class="subproject-heading">2. Standardizing Etch Repeatability Tests <span class="subproject-date">(2024.02.01&nbsp;–&nbsp;2024.03.02)</span></h3>
+<p>I compared etch rates at 12 sites per wafer across 100+ runs with different plasma sources and recipes. I documented which sites consistently etched faster or slower under the same recipe and standardized the test procedure across sources.</p>
+<a class="case-link" href="{{ "/projects/etching.html" | relative_url }}#etch-evaluation">View the etch evaluation</a>
 </article>
 <article class="subproject-item">
-<h3 class="subproject-heading">3. Vacuum Line Conductance 개선<span class="subproject-date">(2024.03.01 ~ 2024.04.01)</span></h3>
-<p>FTIR·QMS 샘플링 배관의 유동 저항을 줄여 두 계측 신호의 일관성과 반복 평가 재현성을 높였습니다.</p>
-<a class="case-link" href="{{ "/projects/dry-cleaning.html" | relative_url }}#vacuum-conductance">배관 개선 사례 보기</a>
+<h3 class="subproject-heading">3. Improving Vacuum Line Conductance <span class="subproject-date">(2024.03.01&nbsp;–&nbsp;2024.04.01)</span></h3>
+<p>I reduced flow resistance in the FTIR and QMS sampling lines, improving signal consistency and test repeatability for both instruments.</p>
+<a class="case-link" href="{{ "/projects/dry-cleaning.html" | relative_url }}#vacuum-conductance">View the sampling line improvements</a>
 </article>
 <article class="subproject-item">
-<h3 class="subproject-heading">4. Face-down Plasma Chamber의 입자 부착 연구<span class="subproject-date">(2026.04.01 ~ 진행 중)</span></h3>
-<p>가스 주입구와 배기구 위치를 고정한 상태에서 웨이퍼 공정면의 방향에 따라 입자 부착 양상이 달라지는지 비교할 계획입니다.</p>
-<details class="case-notes"><summary>실험 설계와 평가 계획</summary>
-<p>한양대학교 Plasma Electronics Lab · Particle Contamination 저감 연구 · 논문 작성 중</p>
+<h3 class="subproject-heading">4. Particle Adhesion on Face-Up and Face-Down Wafers <span class="subproject-date">(2026.04.01&nbsp;–&nbsp;Present)</span></h3>
+<p>I plan to compare particle adhesion on face-up and face-down wafers in a plasma chamber. The gas inlet and exhaust port will stay in fixed positions.</p>
+<details class="case-notes"><summary>Experimental design and evaluation plan</summary>
+<p>Plasma Electronics Lab, Hanyang University · Particle contamination reduction · Manuscript in preparation</p>
 <ul class="subproject-points">
-<li>실험 구성 · Particle Canister로 입자를 공급하고, 가스 공급량과 유효 배기 컨덕턴스를 조절해 Face-up과 Face-down의 비교 조건을 맞춥니다.</li>
-<li>Plasma 진단 · ICP 전력 100–300 W 범위에서 조건별로 임피던스 정합을 조정하고, 오실로스코프로 입자 주입 전후의 RF 반사전력 파형을 비교할 계획입니다.</li>
-<li>표면 분석 · 웨이퍼 공정면에서 레플리카 테이프로 입자를 포집한 뒤 SEM으로 두 배치의 입자 부착 양상을 비교할 계획입니다.</li>
-<li>해석 · COMSOL로 계산한 입자 이동 경로를 실험 결과와 대조해 전기장·중력·기류의 영향을 검토할 예정입니다.</li>
+<li>Experimental setup · I will use a particle canister to introduce particles and adjust gas flow and effective pumping conductance to match conditions for both wafer orientations.</li>
+<li>Plasma diagnostics · At each ICP power setting from 100 to 300&nbsp;W, I will tune the impedance match and use an oscilloscope to compare reflected RF power waveforms before and after particle injection.</li>
+<li>Surface analysis · I will collect particles from the process side of each wafer with replica tape and use SEM to compare adhesion patterns for the two orientations.</li>
+<li>Modeling · I will compare particle trajectories from COMSOL simulations with experimental observations to assess the effects of the electric field, gravity and gas flow.</li>
 </ul>
 </details>
-<a class="case-link" href="#particle-draft">연구 논문 초안 보기</a>
+<a class="case-link" href="#particle-draft">View the draft manuscript</a>
 </article>
 <article class="subproject-item">
-<h3 class="subproject-heading">5. Python/Pandas 공정 데이터 정리 자동화<span class="subproject-date">(2026.05.10 ~ 2026.05.13)</span></h3>
-<p>서로 다른 Excel 평가 양식을 Python/Pandas로 통합해 공정 조건 비교와 추세 그래프 생성을 자동화했습니다.</p>
-<details class="case-notes"><summary>자동화한 데이터 항목</summary>
-<p>부서별 Excel 공정 평가 양식의 차이로 발생하는 수작업 데이터 정리·비교 문제를 해결하기 위해 Python/Pandas 기반 자동화 도구를 구현했습니다. Power, Pressure, Gas Flow, NF₃ Dissociation Ratio 등 주요 Process Parameter를 양식별로 추출·정규화하고, 공통 항목으로 재구성해 평가 결과를 비교할 수 있게 했습니다. Parameter별 Trend Graph를 자동 생성하여 공정 조건 변화와 측정 결과를 일관된 방식으로 확인하도록 개선했습니다.</p>
+<h3 class="subproject-heading">5. Automating Process Data Analysis with Python and pandas <span class="subproject-date">(2026.05.10&nbsp;–&nbsp;2026.05.13)</span></h3>
+<p>I built a Python tool with pandas to combine data from different Excel templates, compare process conditions and generate trend charts automatically.</p>
+<details class="case-notes"><summary>Data fields and workflow</summary>
+<p>Each department used a different Excel template, so comparing test results required manual cleanup. The tool extracts and standardizes power, pressure, gas flow and NF₃ dissociation ratio from each template. It combines the data in a single table and plots trends for each parameter to show how measurements vary with process settings.</p>
 </details>
 </article>
 </div>
