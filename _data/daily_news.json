@@ -1,5 +1,5 @@
 {
-  "attempted_at": "2026-12-20T13:56:34+09:00",
+  "attempted_at": "2026-12-20T21:11:07+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
@@ -23,29 +23,55 @@
               "summary": ""
             },
             {
-              "title": "부산대도 21일 학생총회 소집…대법원장 탄핵소추 규탄 논의",
-              "url": "https://www.yna.co.kr/view/AKR20261220027900051",
+              "title": "'대법원장 탄핵소추 규탄' 대학 학생총회 전국 확산 조짐",
+              "url": "https://www.yna.co.kr/view/AKR20261220044800051",
               "source": "연합뉴스",
-              "time": "12:32",
+              "time": "17:31",
               "group": "정치",
               "summary": ""
             }
           ]
         },
         {
-          "title": "대전시민이 꼽은 올해 최고의 뉴스는 ‘온통대전 2.0’ 재개",
-          "url": "https://www.kmib.co.kr/article/20261220500438",
-          "source": "국민일보",
-          "time": "13:52",
+          "title": "준오헤어, 고객 개인정보 유출…이름·연락처·주소 등 포함",
+          "url": "https://www.yna.co.kr/view/AKR20261220033200030",
+          "source": "연합뉴스",
+          "time": "14:43",
           "group": "사회",
-          "summary": "대전시민들은 지역사랑상품권인 ‘온통대전’의 재운영을 올해 최고의 시정 뉴스로 꼽았다.",
+          "summary": "국내 대형 미용실 프랜차이즈 준오헤어에서 고객 연락처와 이름 등 개인정보가 유출된 것으로 20일 확인됐다.",
           "related": [
             {
-              "title": "대전시민이 뽑은 10대 뉴스 1위는 '온통대전' 재개",
-              "url": "https://www.yna.co.kr/view/AKR20261220028600063",
-              "source": "연합뉴스",
-              "time": "12:48",
+              "title": "준오헤어 고객정보 유출…이름·연락처·주문 내역 포함",
+              "url": "https://www.donga.com/news/Society/article/all/20261220/135231452/1",
+              "source": "동아일보",
+              "time": "11:58",
               "group": "사회",
+              "summary": ""
+            },
+            {
+              "title": "준오헤어 고객 이름·연락처·주소 유출⋯“준오앱 제외”",
+              "url": "https://www.kmib.co.kr/article/20261220500624",
+              "source": "국민일보",
+              "time": "15:05",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "스타벅스 신상 라떼, 출시 3일 만에 15만잔 팔렸다…일부 매장 품절",
+          "url": "https://zdnet.co.kr/view/?no=20261220125644",
+          "source": "지디넷코리아",
+          "time": "17:11",
+          "group": "산업·과학",
+          "summary": "스타벅스 코리아는 지난 17일 출시한 ‘스타벅스 리치 밀크 카페 라떼’가 출시 3일 만에 누적 판매량 15만잔을 돌파했다고 20일 밝혔다.",
+          "related": [
+            {
+              "title": "스타벅스 ‘리치 밀크 카페 라떼’ “출시 3일만에 15만잔 팔렸다”",
+              "url": "https://www.khan.co.kr/article/202612201519011/",
+              "source": "경향신문",
+              "time": "15:19",
+              "group": "경제",
               "summary": ""
             }
           ]
@@ -60,15 +86,6 @@
           "related": []
         },
         {
-          "title": "현대차그룹, 새만금 AI 데이터센터 구축 4조 투입…글로벌 빅테크 유치 추진",
-          "url": "https://www.segye.com/newsView/20261220503886",
-          "source": "세계일보",
-          "time": "11:07",
-          "group": "산업·과학",
-          "summary": "새만금에 200㎿급 인공지능(AI) 데이터센터와 200㎿ 규모의 태양광 발전시설이 들어선다.",
-          "related": []
-        },
-        {
           "title": "하루 2420억원 ‘어벤져스:둠스데이’ 역대 최고 기록 세웠다",
           "url": "https://www.donga.com/news/Culture/article/all/20261220/135230559/1",
           "source": "동아일보",
@@ -78,22 +95,39 @@
           "related": []
         },
         {
-          "title": "안보 협상 물꼬 튼 李…트럼프發 '통상 압박' 고차방정식 안고 귀국길",
-          "url": "https://www.etnews.com/20261220000066",
-          "source": "전자신문",
-          "time": "13:04",
+          "title": "유엔 사무총장 선출 실패…65년 만에 대행체제",
+          "url": "https://www.mk.co.kr/news/world/12238737",
+          "source": "매일경제",
+          "time": "17:30",
           "group": "국제",
-          "summary": "이재명 대통령이 도널드 트럼프 미국 대통령과의 네 번째 정상회담을 끝으로 귀국길에 올랐다.",
-          "related": []
+          "summary": "유엔 안전보장이사회가 상임이사국 간 이견으로 차기 사무총장 선출에 실패하면서 유엔이 65년 만에 임시 대행체제를 맞게 됐다.",
+          "related": [
+            {
+              "title": "유엔 차기 사무총장 선출 실패…임시 수장에 폴라드",
+              "url": "https://www.donga.com/news/Inter/article/all/20261220/135232720/1",
+              "source": "동아일보",
+              "time": "18:05",
+              "group": "국제",
+              "summary": ""
+            }
+          ]
         },
         {
-          "title": "‘조희대 탄핵심판’ 국회 법률대리인단...한동수·서상범 등 9인",
-          "url": "https://www.kmib.co.kr/article/20261220500163",
-          "source": "국민일보",
-          "time": "10:37",
+          "title": "‘조희대 탄핵’ 국회 대리인단에 한동수·서상범·이금규 등 9명",
+          "url": "https://www.khan.co.kr/article/202612201049011/",
+          "source": "경향신문",
+          "time": "10:49",
           "group": "정치",
-          "summary": "조희대 대법원장 탄핵 심판에서 국회 측을 대리할 법률대리인단이 한동수 전 대검찰청 감찰부장 등 9명으로 꾸려졌다.",
+          "summary": "더불어민주당을 비롯한 범여권 5당이 조희대 대법원장 탄핵심판에서 국회 측을 대리할 법률대리인단을 20일 발표했다.",
           "related": [
+            {
+              "title": "‘조희대 탄핵심판’ 국회 법률대리인단...한동수·서상범 등 9인",
+              "url": "https://www.kmib.co.kr/article/20261220500163",
+              "source": "국민일보",
+              "time": "10:37",
+              "group": "정치",
+              "summary": ""
+            },
             {
               "title": "曺 탄핵 국회 대리인단 발표…한동수·서상범·이금규 등 9인",
               "url": "https://www.donga.com/news/Politics/article/all/20261220/135231154/1",
@@ -101,95 +135,70 @@
               "time": "10:37",
               "group": "정치",
               "summary": ""
-            },
-            {
-              "title": "'曺 탄핵심판' 국회 대리인단에 한동수 등 9명…\"전관보다 실력\"",
-              "url": "https://www.yna.co.kr/view/AKR20261220022351001",
-              "source": "연합뉴스",
-              "time": "12:34",
-              "group": "정치",
-              "summary": ""
             }
           ]
         },
         {
-          "title": "LG전자, 990g 초경량 16인치 'LG 그램 프로' CES서 공개",
-          "url": "https://zdnet.co.kr/view/?no=20261220112849",
-          "source": "지디넷코리아",
-          "time": "12:08",
-          "group": "산업·과학",
-          "summary": "LG전자가 새해 1월 미국에서 열리는 'CES 2027'에서 16인치 노트북 최초로 무게를 1kg 아래로 낮춘 2027년형 'LG 그램 프로'를 공개한다.",
-          "related": [
-            {
-              "title": "LG전자, CES서 990g 노트북 '그램 프로' 공개…“전작보다 209g 경량화”",
-              "url": "https://www.etnews.com/20261220000028",
-              "source": "전자신문",
-              "time": "10:00",
-              "group": "산업·과학",
-              "summary": ""
-            },
-            {
-              "title": "LG전자, 990g '그램 프로' 공개…16형 중 국내 최초 1kg 미만",
-              "url": "https://www.yna.co.kr/view/AKR20261220024900017",
-              "source": "연합뉴스",
-              "time": "11:43",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "초진 처방은 사는 시도 의원서 최대 7일치까지만···비대면진료 24일 정식 시행",
-          "url": "https://www.khan.co.kr/article/202612201200021/",
-          "source": "경향신문",
-          "time": "12:00",
+          "title": "5년간 10조 적자 쌓인 실손보험⋯내년 보험료 최대 9% 인상 전망",
+          "url": "https://www.kmib.co.kr/article/20261220500089",
+          "source": "국민일보",
+          "time": "09:53",
           "group": "사회",
-          "summary": "서울 한 의료기관에서 의사가 전화로 비대면진료를 하고 있다.",
+          "summary": "내년 실손의료보험료가 올해보다 평균 8~9% 오를 것으로 예상된다.",
           "related": [
             {
-              "title": "비대면 진료 24일 정식 시행…초진 처방 7일·연 1회 최대 30일",
-              "url": "https://www.yna.co.kr/view/AKR20261217185700530",
-              "source": "연합뉴스",
-              "time": "12:00",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "고금리에 얼어붙은 회사채 시장…기업 60% \"발행여건 어려워져\"",
-          "url": "https://www.yna.co.kr/view/AKR20261220013400003",
-          "source": "연합뉴스",
-          "time": "12:00",
-          "group": "경제",
-          "summary": "시장금리 상승 여파로 기업 10곳 중 6곳은 1년 전보다 회사채 발행 여건 악화를 겪는 것으로 나타났다.",
-          "related": [
-            {
-              "title": "고금리에 회사채 시장 위축…기업 60% “발행 여건 악화”",
-              "url": "https://www.mk.co.kr/news/stock/12238504",
+              "title": "5년간 적자 10조 … 내년 실손보험료 8~9% 오를 듯",
+              "url": "https://www.mk.co.kr/news/economy/12238744",
               "source": "매일경제",
-              "time": "12:00",
+              "time": "17:30",
               "group": "경제",
               "summary": ""
             }
           ]
         },
         {
-          "title": "민주, 국힘 한미 정상회담 비판에 “정쟁 아닌 국익 중심 평가해야”",
-          "url": "https://www.donga.com/news/Politics/article/all/20261220/135231106/1",
+          "title": "내년 실손보험료 뛴다…‘1조 적자’ 보험사들 8~9% 인상 수순",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135231839/1",
           "source": "동아일보",
-          "time": "10:23",
-          "group": "정치",
-          "summary": "전은수 민주당 원내대변인은 이날 서면 브리핑에서 “국민의힘이 이번 한미 정상회담을 정쟁의 도구로 삼고 있다”며 이같이 밝혔다.",
+          "time": "15:11",
+          "group": "경제",
+          "summary": "직장인 김유리 씨(가명·40)는 본인을 포함해 세 명의 가족 실손보험료로 매년 312만 원, 자동차보험료로 52만 원을 내고 있다.",
+          "related": [
+            {
+              "title": "내년 실손보험료 8~9% 오를 듯…자동차보험료 인상도 검토",
+              "url": "https://www.khan.co.kr/article/202612201431001/",
+              "source": "경향신문",
+              "time": "14:31",
+              "group": "경제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "현대차그룹, 새만금 AI 데이터센터 구축 4조 투입…글로벌 빅테크 유치 추진",
+          "url": "https://www.segye.com/newsView/20261220503886",
+          "source": "세계일보",
+          "time": "11:07",
+          "group": "산업·과학",
+          "summary": "새만금에 200㎿급 인공지능(AI) 데이터센터와 200㎿ 규모의 태양광 발전시설이 들어선다.",
           "related": []
         },
         {
-          "title": "전국 자사고 지원자 10년새 최저…13곳은 정원도 못 채워",
-          "url": "https://www.yna.co.kr/view/AKR20261220018900530",
-          "source": "연합뉴스",
-          "time": "10:13",
+          "title": "트럼프 만나려 사흘 더 기다린 밀레이, G20 정상회담 한 건도 못했다",
+          "url": "https://www.kmib.co.kr/article/20261220500714",
+          "source": "국민일보",
+          "time": "15:34",
+          "group": "정치",
+          "summary": "미국과의 긴밀한 관계를 외교정책의 핵심 축으로 삼아온 밀레이 정부는 G20을 계기로 아르헨티나를 에너지·핵심광물 공급국으로 부각시키려 했던 것으로 알려졌다.",
+          "related": []
+        },
+        {
+          "title": "한수원 임직원 1만7000명 개인정보 유출…7명은 개인 전화번호도",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135233968/1",
+          "source": "동아일보",
+          "time": "20:31",
           "group": "사회",
-          "summary": "2027학년도 전국 자율형사립고(자사고) 지원자 수가 최근 10년 중 가장 적은 것으로 나타났다.",
+          "summary": "한국수력원자력이 사이버 공격을 받아 임직원 1만7000여 명의 개인정보가 유출됐다.",
           "related": []
         }
       ],
@@ -209,18 +218,18 @@
         {
           "city": "대전",
           "low": -6,
-          "high": 3,
+          "high": 2,
           "code": 3
         },
         {
           "city": "부산",
-          "low": 1,
+          "low": 2,
           "high": 6,
-          "code": 63
+          "code": 51
         }
       ],
-      "weather_at": "2026-12-20T13:56:34+09:00",
-      "checked_at": "2026-12-20T13:56:34+09:00"
+      "weather_at": "2026-12-20T21:11:07+09:00",
+      "checked_at": "2026-12-20T21:11:07+09:00"
     },
     "2026-12-19": {
       "stories": [
