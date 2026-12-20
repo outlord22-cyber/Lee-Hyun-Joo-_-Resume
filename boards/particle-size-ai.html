@@ -1,0 +1,162 @@
+---
+layout: board
+title: Particle Size AI
+size_ai: true
+---
+<div id="vm">
+  <section class="vm-head">
+    <div>
+      <p class="vm-tag">Ar/O₂ PLASMA &nbsp; / &nbsp; VIRTUAL METROLOGY</p>
+      <h2>Carbon Particle 입경 등급 추정</h2>
+      <p>한 번의 주입으로 얻은 OES와 증착막 프로브 신호에서 입자 크기에 따른 차이를 찾습니다. 공급량과 실험일이 달라져도 구분할 수 있는지 확인해 보세요.</p>
+      <div class="vm-actions"><button id="demo" class="vm-primary">예시 데이터로 체험하기</button><button data-view="guide">연구 설계 읽기</button></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 312 124" role="img" aria-label="비교를 계획한 세 크기 등급의 상대 직경 예시">
+        <defs><pattern id="vmGrid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#ceded4" stroke-width="0.85"/></pattern></defs>
+        <rect width="312" height="124" rx="8" fill="url(#vmGrid)"/>
+        <path d="M8 87H304" stroke="#80a094"/>
+        <g fill-opacity=".15" stroke-width="1.7">
+          <circle cx="48" cy="77" r="10" stroke="#227660" fill="#227660"/>
+          <circle cx="140" cy="67" r="20" stroke="#336caa" fill="#336caa"/>
+          <circle cx="252" cy="52" r="35" stroke="#ae5826" fill="#cc713f"/>
+        </g>
+        <g stroke-width="1.4"><path d="M38 77h20" stroke="#227660"/><path d="M120 67h40" stroke="#336caa"/><path d="M217 52h70" stroke="#ae5826"/></g>
+        <g font-size="14" font-weight="600" text-anchor="middle"><text x="48" y="110" fill="#166750">S · 5 µm</text><text x="140" y="110" fill="#28598d">M · 10 µm</text><text x="252" y="110" fill="#91451e">L · 15–20 µm</text></g>
+      </svg>
+      <figcaption>연구용 목표 등급 예시 · 실제 경계는 실측 분포로 결정</figcaption>
+    </figure>
+  </section>
+  <div class="vm-bar" id="vm-bar">
+    <div class="vm-mode" id="vm-mode" role="status">실측 데이터 대기 중</div>
+    <div class="vm-actions"><button id="clear" hidden>불러온 데이터 비우기</button><a href="{{ '/boards/particle-process-test.html' | relative_url }}">주입 시뮬레이션 ↗</a></div>
+  </div>
+  <nav class="vm-nav" aria-label="입경 분석 메뉴" id="vm-nav">
+    <button data-view="input" aria-current="page">데이터 입력</button><button data-view="signal">신호 분석</button><button data-view="model">AI 추정·검증</button><button data-view="guide">연구 설명</button>
+  </nav>
+  <noscript><p>CSV 읽기와 계산에는 JavaScript가 필요합니다. 아래에서 입력 안내와 연구 설명을 읽을 수 있습니다.</p></noscript>
+  <div id="vm-message" role="alert" hidden></div>
+  <section class="vm-view" id="vm-input">
+    <div class="vm-title"><div><h2>실험 파일 불러오기</h2><p>두 파일의 <code>run_id</code>가 같으면 한 회차로 연결합니다. 여러 회차를 한 쌍의 파일에 모아 주세요.</p></div><a href="#vm-schema">입력 항목 전체 보기 ↓</a></div>
+    <div class="vm-grid">
+      <section class="vm-card">
+        <header><h3><em>01</em> 실험 조건</h3><button id="runs-template">조건 양식 ↓</button></header>
+        <p>실험 1회당 한 행입니다. 날짜, 주입량, 밸브 시점과 확인한 입경을 기록하세요.</p>
+        <label class="vm-file"><span>실험 조건 CSV 선택</span><input type="file" id="runs-file" accept=".csv,text/csv"></label>
+        <details><summary>CSV 텍스트로 입력</summary><textarea id="runs-text" aria-label="실험 조건 CSV 텍스트" placeholder="run_id,date,kind,dose_group,…" spellcheck="false"></textarea></details>
+      </section>
+      <section class="vm-card">
+        <header><h3><em>02</em> 시간별 계측 신호</h3><button id="signals-template">신호 양식 ↓</button></header>
+        <p>측정 시점당 한 행입니다. OES 두 파장은 필수이며 증착막 프로브 값은 함께 넣을 수 있습니다.</p>
+        <label class="vm-file"><span>시간별 신호 CSV 선택</span><input type="file" id="signals-file" accept=".csv,text/csv"></label>
+        <details><summary>CSV 텍스트로 입력</summary><textarea id="signals-text" aria-label="시간별 계측 신호 CSV 텍스트" placeholder="run_id,time_s,ar750,ar811,probe,…" spellcheck="false"></textarea></details>
+      </section>
+    </div>
+    <div class="vm-actions vm-submit"><button class="vm-primary" id="import">실측 파일 검사·분석</button><button id="sample-format">작성 예시 보기</button><span id="input-state" role="status"></span></div>
+    <div id="sample-box" class="vm-note" hidden>
+      <h3>작성 예시 · 가상값</h3>
+      <p>이 예시는 입력 형식 확인용입니다. 헤더가 포함된 전체 CSV를 내려받아 내용을 살펴보세요. 가상 예시는 상단의 체험 버튼으로만 분석할 수 있습니다.</p>
+      <pre id="sample-runs"></pre><pre id="sample-signals"></pre>
+      <div class="vm-actions"><button id="runs-demo">예시 조건 CSV ↓</button><button id="signals-demo">예시 신호 CSV ↓</button></div>
+    </div>
+    <p class="vm-note"><b>이 브라우저에서만 분석합니다.</b> 파일과 결과는 서버로 전송하거나 게시하지 않습니다. 새로고침하거나 창을 닫으면 분석 내용이 사라지므로 원본과 결과 CSV는 따로 보관하세요. 새 파일 한 쌍을 읽으면 현재 분석을 교체합니다.</p>
+    <div id="vm-schema" class="vm-guide">
+      <h2>무엇을 기록해야 할까요?</h2>
+      <p>첫날에는 <b>무분말 대조와 공급량별 실험</b>부터 기록하세요. 입도 측정 전에는 <code>size_class</code>를 비워도 파형과 특징을 볼 수 있습니다. 이후 독립적으로 확인한 입경과 등급을 같은 실험 ID에 추가하면 학습할 수 있습니다.</p>
+      <details open><summary>실험 조건 파일 · 한 회차에 한 행</summary>
+        <div class="vm-scroll"><table><thead><tr><th>열 이름</th><th>입력 기준</th><th>기록할 내용</th></tr></thead><tbody>
+          <tr><td>run_id</td><td>필수</td><td>중복 없는 실험 ID. 두 파일에 똑같이 입력합니다. 예시 R001</td></tr>
+          <tr><td>date</td><td>필수</td><td>실험 날짜 YYYY-MM-DD. 같은 날의 데이터는 검증 때 함께 묶습니다.</td></tr>
+          <tr><td>kind</td><td>필수</td><td><code>blank</code> 분말 없는 대조군 · <code>sample</code> 분석용 시료 · <code>unknown</code> AI가 판정할 미지 시료</td></tr>
+          <tr><td>dose_group</td><td>필수</td><td>공급량 조건 low / medium / high. 무분말은 blank. 입경 S/M/L과 별개입니다.</td></tr>
+          <tr><td>start_s, stop_s</td><td>필수</td><td>신호와 같은 시간 기준으로 주입 명령 시작·종료를 초 단위로 기록합니다. 대조군도 같은 밸브 조작 시점을 씁니다.</td></tr>
+          <tr><td>mass_mg</td><td>sample 필수</td><td>한 회차의 실제 공급 질량(mg). 계량 위치를 note에 적고 대조군은 0, 미지 시료는 모르면 비웁니다.</td></tr>
+          <tr><td>size_class</td><td>학습용</td><td>독립 측정으로 확인한 S / M / L. 예시 목표는 각각 5, 10, 15–20 µm급입니다. 미확인·미지·대조는 비웁니다.</td></tr>
+          <tr><td>d50_um, size_method</td><td>등급 입력 시 필수</td><td>실측 중앙 입경(µm)과 측정 방법. 예를 들어 이송관 출구 SEM의 개수 기준 투영면적 등가직경. 구매처 표기만으로 정답을 만들지 않습니다.</td></tr>
+          <tr><td>d10_um, d90_um</td><td>권장</td><td>같은 기준으로 구한 누적분포의 10%, 90% 지점(µm). 분포가 겹치는지 확인합니다.</td></tr>
+          <tr><td>rf_w, reflected_w</td><td>권장</td><td>RF 순방향 및 반사 전력(W). 비교하는 모든 회차에서 같은 시간 구간의 대표값을 사용합니다.</td></tr>
+          <tr><td>pressure_mtorr</td><td>권장</td><td>공정 압력(mTorr). 0.025 Torr는 25로 입력합니다.</td></tr>
+          <tr><td>ar_sccm, o2_sccm, carrier_sccm</td><td>권장</td><td>Ar, O₂, 이송 가스 유량(sccm). 이송 가스 종류와 Ar 중복 집계 여부도 메모에 남깁니다.</td></tr>
+          <tr><td>material, lot, humidity_pct</td><td>권장</td><td>탄소 시료명·형상, 제조 로트, 보관 환경의 상대습도(%). 수분 함량과 구분하세요.</td></tr>
+          <tr><td>probe_unit, note</td><td>권장</td><td>프로브 원신호 단위와 교정 방법, 센서 위치, 광학창·챔버 세정 이력, 펄스 반복, 시료 건조 상태, 주입 위치나 이상 사항.</td></tr>
+          <tr><td>data_kind</td><td>선택</td><td>실측은 빈칸 또는 measured. 예시용 표시와 주입 시뮬레이션 CSV는 실측 학습에서 제외합니다.</td></tr>
+        </tbody></table></div>
+      </details>
+      <details open><summary>계측 신호 파일 · 같은 시각의 신호를 한 행에</summary>
+        <div class="vm-scroll"><table><thead><tr><th>열 이름</th><th>입력 기준</th><th>기록할 내용</th></tr></thead><tbody>
+          <tr><td>run_id, time_s</td><td>필수</td><td>실험 ID와 경과시간(s). 각 회차 안에서 중복 시각 없이 기록합니다.</td></tr>
+          <tr><td>ar750, ar811</td><td>필수</td><td>Ar I 750.4, 811.5 nm 강도. 파장별 배경을 보정하고 주입 전 평균이 양수인지 확인하세요.</td></tr>
+          <tr><td>probe</td><td>복합 분석 시 필수</td><td>각 시각의 프로브 원신호. 회차 안에서 전부 기록하거나 전부 비웁니다. 단위·부호·교정이 동일한 회차끼리 비교하세요.</td></tr>
+          <tr><td>ar751, ar763</td><td>선택</td><td>Ar I 751.5, 763.5 nm 강도. 인접선 분리 가능 여부를 확인합니다.</td></tr>
+          <tr><td>o777, o844</td><td>선택</td><td>O I 777 nm 부근, 844.6 nm 부근 강도. 모든 회차에 동일한 파장 구간을 씁니다.</td></tr>
+          <tr><td>data_kind</td><td>선택</td><td>실측은 빈칸 또는 measured. 시간에 따라 바뀌지 않는 값입니다.</td></tr>
+        </tbody></table></div>
+        <p>장비별 시계를 주입 명령에 맞춘 뒤 같은 시각으로 정렬하세요. 주입 전, 주입 중(시작 포함·종료 제외), 종료 이후에 각각 최소 3개 시점이 필요합니다. 실제 실험에서는 기준선과 회복을 충분히 관찰하세요.</p>
+      </details>
+      <details><summary>실험 전 기록 체크리스트와 파일 작성 팁</summary>
+        <ul><li>스펙트럼 원본, RF·압력·가스 로그, 주입 명령 시각, 프로브 원본, SEM 이미지 및 입도표를 실험 ID별로 보관합니다. 이 페이지에는 요약 조건과 시간에 맞춘 발광선·프로브 데이터만 읽어옵니다.</li>
+        <li>광섬유 위치·각도, 적분 시간, 평균 횟수, 배경 보정, 샘플링 간격, 포화 유무, 필터, 프로브 종류·감도·영점, 포집 위치와 입자 수를 기록하세요. 회차마다 기준이 바뀌면 같은 학습 묶음으로 사용하기 어렵습니다.</li>
+        <li>동일한 시료 계열에서 등급 기준을 실험 전에 정하고 측정한 D50과 분포 폭을 확인합니다. 기준이 다른 시료나 분포가 겹쳐 애매한 시료는 등급을 비우세요. 시스템은 D50으로 등급을 자동 부여하지 않습니다.</li>
+        <li>양식의 영문 열 이름을 유지하고 숫자에는 단위를 붙이지 않습니다. 결측값은 빈칸으로 남기고 한글은 CSV UTF-8로 저장하세요. 날짜는 연·월·일이 모두 보이도록 저장합니다.</li></ul>
+      </details>
+    </div>
+  </section>
+  <section class="vm-view" id="vm-signal" hidden>
+    <div class="vm-empty"><h2>분석할 회차를 선택하려면 데이터를 먼저 불러오세요.</h2><p>정답을 모르는 시료나 무분말 대조 한 회차만 있어도 신호를 분석할 수 있습니다.</p><button data-view="input">파일 입력으로 이동</button></div>
+    <div class="vm-filled" hidden>
+      <div class="vm-title"><div><h2>회차별 신호 비교</h2><p>주입 전 평균을 기준으로 각 발광선의 변화를 비교합니다.</p></div><button id="features-out">전체 특징 CSV ↓</button></div>
+      <div class="vm-grid vm-selectors"><label>분석할 회차<select id="run"></select></label><label>겹쳐 볼 회차<select id="compare"></select></label></div>
+      <p id="run-info" class="vm-sub"></p>
+      <div id="vm-metrics" class="vm-metrics"></div>
+      <div id="plots"></div>
+      <details class="vm-fold" open><summary>선택한 회차의 특징과 차이</summary><div class="vm-scroll" id="features"></div></details>
+      <details class="vm-fold"><summary>전체 실험 목록과 입도 확인 상태</summary><div class="vm-scroll" id="runs"></div></details>
+      <details class="vm-fold"><summary>기준선·변화율·회복시간 계산 방법</summary>
+        <p>주입 전 평균을 I₀로 놓고 100 × (I/I₀ − 1)을 계산합니다. 최대 변화는 주입 명령 구간에서 절댓값이 가장 큰 지점의 부호를 유지합니다. 선비는 750.4/811.5 nm를 주입 전 두 평균의 비로 정규화합니다.</p>
+        <p>초기 기울기는 주입 구간 첫 ⅓의 선형회귀 기울기입니다. 해당 구간에 두 점이 없으면 주입 중 첫 두 점을 씁니다. 면적은 경계값을 선형 보간한 뒤 부호를 보존해 사다리꼴 적분합니다. 지연은 명령 시작부터 같은 방향으로 연속 두 점이 기준선 변동의 3표준편차를 초과한 최초 시점까지입니다. 750.4 nm에는 최소 1% 기준도 적용합니다.</p>
+        <p>회복시간은 주입 종료 후 마지막 이탈을 지나 관찰 종료까지 기준 범위에 머문 첫 시점까지의 경과시간입니다. 유효한 응답이 없거나 마지막 두 점이 범위 안에 없으면 미확인으로 둡니다. 응답 지연은 실제 입자 도달 시각과 다를 수 있습니다.</p>
+        <p>프로브 변화량은 마지막 값에서 기준 평균을, 잔류 변화는 마지막 값에서 종료 시점 값을 뺍니다. 시차는 프로브 지연에서 OES 지연을 뺀 값이며 상관계수는 전체 관측창의 두 원신호로 계산합니다. 대시는 누락 또는 판정 불가를 의미합니다.</p>
+      </details>
+      <div class="vm-actions vm-submit"><button class="vm-primary" data-view="model">AI 추정·검증으로 이동 →</button><button data-view="input">다른 데이터 입력</button></div>
+    </div>
+  </section>
+  <section class="vm-view" id="vm-model" hidden>
+    <div class="vm-empty"><h2>실측 입경이 확인된 실험을 모아 분류기를 학습합니다.</h2><p>S·M·L 각 등급을 서로 다른 실험일 또는 공급량 조건에 2회 이상 배치하세요. 미지 시료는 별도 회차로 넣습니다. 위의 체험 버튼으로 전체 과정을 먼저 확인할 수 있습니다.</p><button data-view="input">입력 양식 보기</button></div>
+    <div class="vm-filled" hidden>
+      <div class="vm-title"><div><h2>입경 등급 분류와 교차검증</h2><p>한 그룹을 통째로 빼고 나머지 회차로 학습한 후, 빼둔 그룹의 S·M·L 등급을 예측합니다.</p></div><button id="validation-out" disabled>검증 결과 CSV ↓</button></div>
+      <div id="coverage" class="vm-metrics"></div>
+      <div class="vm-actions vm-controls">
+        <label>검증 기준<select id="split"><option value="date">실험일별 분리</option><option value="dose_group">공급량별 분리</option></select></label>
+        <label class="vm-check"><input type="checkbox" id="common"> 네 모델 공통 회차만 비교</label>
+        <button class="vm-primary" id="train">학습·검증 실행</button>
+      </div>
+      <p class="vm-note" id="train-notice" role="status">학습 전입니다. 기준을 선택하고 실행하세요. 등급 확인용 SEM 결과와 실험 ID는 모델 입력에서 제외합니다.</p>
+      <div id="results" hidden>
+        <div class="vm-scroll" id="model-table"></div>
+        <p class="vm-sub">정확도·Macro F1·혼동행렬은 모든 검증 회차의 최다 득표 등급을 사용합니다. 보류 기준에 걸린 비율을 별도로 표시합니다. 모델별로 평가 회차가 다르면 공통 회차만 비교하세요.</p>
+        <div class="vm-title"><h3>모델별 상세 결과</h3><label>표시할 모델<select id="focus-model"></select></label></div>
+        <div class="vm-grid">
+          <section class="vm-card"><h3>실측 등급과 예측 등급</h3><p>행은 실제 등급, 열은 예측 등급입니다. 대각선은 맞힌 회차 수입니다.</p><div id="matrix" class="vm-matrix"></div></section>
+          <section class="vm-card"><h3>특징별 등급 분리도</h3><p>학습 데이터에서 등급 간 차이가 큰 특징의 상대 비중입니다. 인과관계를 나타내지 않습니다.</p><div id="importance"></div></section>
+        </div>
+        <details class="vm-fold"><summary>실측 D50과 회차별 검증 결과 비교</summary><div id="grade-plot"></div><div id="fold-rows" class="vm-scroll"></div></details>
+        <section class="vm-predict">
+          <div class="vm-title"><div><h2>미지 시료 판정</h2><p>검증에 사용한 모델을 전체 학습용 회차에 다시 맞추고, 등급을 비워 둔 unknown 회차만 판정합니다.</p></div></div>
+          <div class="vm-actions vm-controls"><label>미지 시료<select id="target"></select></label><button id="predict" class="vm-primary">등급 추정</button><button id="prediction-out" hidden>추정 결과 CSV ↓</button></div>
+          <div id="predictions" aria-live="polite"></div>
+        </section>
+      </div>
+      <details class="vm-fold"><summary>학습 기준과 판정 보류 조건</summary>
+        <p>분류기는 가장 가까운 세 실험을 찾는 거리 가중 k-최근접 이웃(3-NN)입니다. 각 학습 묶음의 표준편차로 차이를 나누고 특징별 제곱 차의 평균에 제곱근을 취합니다. 표준편차가 없거나 학습 자료에 결측이 있는 열을 제외하며, 평가 회차에서 관측된 특징만 비교합니다.</p>
+        <p>거리의 역수를 가중치로 사용합니다. 3위 동점은 모두 포함하고 거리가 0이면 일치하는 이웃끼리만 투표합니다. 가장 가까운 표준화 거리가 2를 넘거나 상위 두 등급의 득표 차가 15%p 미만이면 미지 시료 판정을 보류합니다. 이 기준은 탐색용이므로 독립 실험으로 조정해야 합니다.</p>
+        <p>분리도는 특징별 총 변동 중 등급 간 변동의 비율(η²)을 학습 묶음별로 계산해 합산한 뒤 전체 특징 합이 100%가 되도록 표시합니다. 실제 분류 기여율과 구분하세요. 공정 로그 모델은 공급 조건만으로 등급이 드러나는지 확인하는 대조군입니다.</p>
+        <p>충분한 수의 독립 실험이 있어야 성능을 판단할 수 있습니다. S·M·L 모두 선택한 기준에서 서로 다른 그룹에 걸쳐 있어야 검증됩니다. 공정 중 실시간 추정은 이 분석의 범위 밖입니다.</p>
+      </details>
+    </div>
+  </section>
+  <section class="vm-view vm-guide" id="vm-guide">
+    {% include particle-size-guide.html %}
+  </section>
+  <footer>Carbon Particle · Ar/O₂ &nbsp; / &nbsp; 실험 종료 후 한 회차의 대표 입경 등급을 비교하는 연구 도구입니다.</footer>
+</div>
+<script type="module" src="{{ '/assets/particle-size/app.mjs' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>

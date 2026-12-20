@@ -1,0 +1,95 @@
+<h2>연구 설계와 결과 해석</h2>
+<p><strong>공급량이 달라도 발광 파형으로 입자 크기를 구분할 수 있을까?</strong> 이 연구는 Ar/O₂ 플라즈마에 Carbon Particle을 측면 주입하고, 한 번의 주입에서 관측한 신호로 입자 집단의 대표 크기 등급을 추정하는 가상 계측(Virtual Metrology)을 검토합니다. 입자 한 개씩의 지름이나 혼합물의 전체 입도 분포는 이 분류기의 추정 범위에 포함되지 않습니다.</p>
+
+<details open>
+  <summary>01　두 논문의 연구 질문과 실험 순서</summary>
+  <h3>논문 1 · 공급량에 따른 플라즈마 응답과 표면 부착</h3>
+  <p lang="en">Time-Resolved Optical Emission and Surface Deposition Responses to Controlled Carbon Particle Injection in Ar/O₂ Plasmas</p>
+  <p>보유한 동일 로트의 시료로 시작합니다. 무분말 조건에서도 같은 캐리어 가스와 밸브 동작을 적용해 압력 변화만으로 생기는 발광 신호를 확인합니다. 분말을 넣은 뒤 두 계측 신호가 대조군과 구분되고 반복 측정에서도 경향이 유지되는지 봅니다.</p>
+  <h3>논문 2 · 공급량이 달라질 때의 입자 크기 분류</h3>
+  <p lang="en">Machine Learning-Assisted Classification of Carbon Particle Size Using Time-Resolved Optical Emission and Deposition Probe Signals in Ar/O₂ Plasmas</p>
+  <p>같은 재질과 유사한 형상의 시료를 입도별로 준비합니다. 같은 질량에서 크기만 바꿔 본 뒤, 각 크기에 대해 공급량도 바꿉니다. 별도로 측정한 입도와 예측을 대조해 OES 단독 판정이 가능한지, 프로브를 더하면 개선되는지 평가합니다.</p>
+  <div class="vm-scroll">
+    <table>
+      <thead><tr><th scope="col">예비 실험</th><th scope="col">비교 조건</th><th scope="col">독립 실험 횟수</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1단계</th><td>무분말 대조 및 저·중·고 공급률</td><td>4조건 × 3회 = 12회</td></tr>
+        <tr><th scope="row">2단계</th><td>입도 3등급 × 공급률 3수준</td><td>9조건 × 3일 = 27회 + 날짜별 무분말 대조</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>주입 시간과 가스 조성, 압력, RF 설정, 관측 위치를 고정합니다. 매일 각 조건을 한 번씩 순서를 섞어 실행하고, 다음 주입 전 기준선과 배관 잔류를 확인합니다. 시료가 부족하면 가장 작은 등급과 큰 등급부터 비교해 신호가 분리되는지 확인합니다. 위 횟수는 실험 가능성을 살펴보는 출발점입니다.</p>
+</details>
+
+<details>
+  <summary>02　크기와 공급량이 비슷한 신호를 만드는 이유</summary>
+  <p>밀도 ρ가 같은 구형 입자에 한정하면, 직경을 d, 총질량을 M으로 둘 때 입자 수는 <strong>N = 6M/(ρπd³)</strong>, 총 기하학적 표면적은 <strong>A = 6M/(ρd)</strong>입니다.</p>
+  <div class="vm-scroll">
+    <table>
+      <thead><tr><th scope="col">같은 질량에서의 직경</th><th scope="col">상대 입자 수</th><th scope="col">상대 총표면적</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">5 µm</th><td>64배</td><td>4배</td></tr>
+        <tr><th scope="row">10 µm</th><td>8배</td><td>2배</td></tr>
+        <tr><th scope="row">20 µm</th><td>기준</td><td>기준</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이 가정에서 5 µm 입자 1 mg과 20 µm 입자 4 mg의 총표면적은 같습니다. 두 조건에서 Ar 발광 변화폭이 겹친다면, 주입 직후의 기울기와 공급 종료 후 회복시간, 프로브 응답 시차까지 비교합니다. 이 질량은 계산 예시이며 실제 장비의 권장 투입량을 뜻하지 않습니다.</p>
+  <p>실제 전자 포집에는 입자 전위와 주변 플라즈마 상태도 관여합니다. 다공성·비구형 응집체는 위 구형 계산에서 벗어날 수 있어 형상과 응집 상태를 함께 기록합니다.</p>
+</details>
+
+<details>
+  <summary>03　학습에 사용할 실제 입도와 시료 확인 방법</summary>
+  <ol>
+    <li><strong>등급을 먼저 정의합니다.</strong> S·M·L에 각각 5 µm급, 10 µm급, 15~20 µm급을 대응시키는 계획이라면 측정 방법, 허용 범위, 분포가 겹칠 때의 제외 기준을 실험 전에 정합니다. 공급사 표기와 독립 측정 결과를 구분합니다.</li>
+    <li><strong>입경의 의미를 통일합니다.</strong> 불규칙한 응집체는 SEM 영상에서 같은 투영면적 A를 갖는 원의 지름 <strong>d<sub>eq</sub> = 2√(A/π)</strong>으로 비교할 수 있습니다. 여러 시야에서 개별 입자를 측정하고, 시야 수·입자 수·형상비와 개수 기준 D10·D50·D90을 기록합니다. 질량·부피 기준과 섞어 쓰지 않습니다.</li>
+    <li><strong>채취 위치를 명시합니다.</strong> 공급 전 분말, 이송관 출구, 챔버 내부 포집판의 입도는 달라질 수 있습니다. 포집판에서만 확인했다면 추정 대상은 포집된 입자의 크기 등급입니다. 플라즈마 속 부유 입경까지 주장하려면 관측 부근의 별도 입도 진단이 필요합니다.</li>
+    <li><strong>정답은 독립적으로 확보합니다.</strong> 입도를 모르는 실험은 미지 시료로 남깁니다. 가상 파형이나 모델의 예측 등급을 실측 정답으로 다시 학습시키지 않습니다.</li>
+  </ol>
+</details>
+
+<details>
+  <summary>04　OES와 증착막 프로브에서 읽을 물리적 변화</summary>
+  <p>입자가 전자와 이온을 포집하면 전하 균형과 전자 에너지 분포가 달라질 수 있습니다. 직접 여기가 지배적인 조건에서 Ar 발광은 간단히 <strong>I<sub>λ</sub> ∝ ∫ n<sub>e</sub> n<sub>Ar</sub> k<sub>exc,λ</sub>(f<sub>e</sub>) dl</strong>로 표현할 수 있습니다. 관측 경로를 따라 전자밀도, Ar 중성종 밀도, 전자 에너지 분포에 따른 여기 반응률이 함께 반영됩니다.</p>
+  <p>준안정종을 통한 단계적 여기와 소광도 영향을 줍니다. 쉬스와 플라즈마 중심에서 발광 변화 방향이 다를 수 있으므로 광섬유의 높이·각도와 노출 조건을 고정합니다. 발광 감소만으로 전자밀도 감소나 특정 입경을 확정하기 어렵습니다.</p>
+  <ul>
+    <li><strong>Ar I 750.4·811.5 nm</strong>의 주입 전 대비 변화율, 강도비 변화, 초기 기울기, 변화 면적, 응답 지연과 회복시간을 비교합니다. Ar I 751.5·763.5 nm도 측정하면 다른 발광선과 일관되는지 확인할 수 있습니다.</li>
+    <li><strong>O I 777·844.6 nm 부근</strong>의 발광은 산소계 반응을 살펴볼 보조 신호입니다. 가까운 발광선이 장비에서 겹치는지 확인하고, 구분되지 않으면 적분 파장 범위를 기록합니다.</li>
+    <li><strong>증착막 프로브</strong>는 원신호 변화량과 기울기, OES와의 응답 시차, 공급 중단 후 잔류 변화를 비교합니다. 센서의 응답 지연, 탄소 부착과 산화·제거가 겹칠 수 있어 측정 원리와 교정을 확인한 뒤 물리량으로 환산합니다.</li>
+    <li><strong>공정 로그</strong>로 RF 순방향·반사 전력, 압력과 유량 변화가 주입과 동시에 발생했는지 확인합니다. 회복이 관측창 안에 끝나지 않으면 해당 시간을 미확인으로 남깁니다.</li>
+  </ul>
+  <p>입경에 따른 회복시간의 순서는 실험으로 검증합니다. 중력, 전기력, 기체와 이온의 항력, 챔버 벽면 손실이 함께 작용할 수 있습니다.</p>
+</details>
+
+<details>
+  <summary>05　모델 검증과 그래프 해석</summary>
+  <p>현재 분류기는 측정 특징을 표준화한 뒤 가장 가까운 학습 실험 세 건을 찾고, 거리가 가까울수록 더 큰 가중치를 주어 등급을 결정합니다. 이웃의 가중 투표 비율은 보정된 정답 확률과 다릅니다. 낯선 조건이거나 등급 간 구분이 모호하면 판정을 보류합니다.</p>
+  <div class="vm-scroll">
+    <table>
+      <thead><tr><th scope="col">입력 조합</th><th scope="col">검증할 질문</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">OES 단독</th><td>발광 신호만으로도 새 실험의 크기 등급이 구분되는가?</td></tr>
+        <tr><th scope="row">프로브 단독</th><td>표면 부착 관련 신호에 어떤 크기 정보가 남는가?</td></tr>
+        <tr><th scope="row">OES + 프로브</th><td>두 신호가 서로의 오분류를 줄여 주는가?</td></tr>
+        <tr><th scope="row">공급량·공정 로그</th><td>실험 조건 자체가 특정 등급과 맞물려 정답을 알려 주는가?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>한 번의 주입이 하나의 실험입니다.</strong> 60초 동안 0.1초 간격으로 기록한 601개 시점은 한 실험에 속합니다. 날짜 하나를 통째로 제외해 다른 날에도 성능이 유지되는지 보고, 공급률 한 수준을 제외해 새 공급 조건도 평가합니다. 모델별 유효 실험 수가 다르면 공통 실험만으로 다시 비교합니다.</p>
+  <p>입도별 Ar 변화율과 회복시간은 공급률별로 나눠 보고, OES 변화량과 프로브 변화량의 산점도에서는 등급 간 겹침을 살핍니다. 혼동행렬에서 어떤 등급끼리 틀리는지 확인하고, 전체 정확도와 등급별 F1의 평균인 Macro F1을 함께 읽습니다. 특징별 등급 분리도는 원인 규명을 위한 실험 후보를 고르는 데 활용합니다.</p>
+  <p><strong>후속 검증.</strong> 지금은 주입 종료 후의 회복까지 활용하는 사후 분석입니다. 공정 중 판정에는 판정 시점까지 관측한 데이터만 사용해 다시 검증합니다. 독립 실험을 늘리면 로지스틱 회귀·SVM·Random Forest·XGBoost를 비교하고, PCA로 분포를 살피거나 SHAP으로 모델의 판단 근거를 분석할 수 있습니다. 충분한 입도 범위에서 연속적인 D50 회귀를 검증할 때는 실측값과 예측값의 일치선 및 평균절대오차(MAE, µm)를 함께 보고합니다.</p>
+</details>
+
+<details>
+  <summary>06　선행연구와 적용 범위</summary>
+  <p>아래 연구들은 발광 관측, 독립적인 입도 진단, 기계학습 방법을 선택한 근거입니다. 각 연구의 측정 조건과 시료가 달라 이 장비의 분류 성능은 별도 실험으로 검증해야 합니다.</p>
+  <ul>
+    <li><a href="https://doi.org/10.1103/PhysRevLett.102.215001" target="_blank" rel="noopener noreferrer">Hübner &amp; Melzer · Physical Review Letters (2009)</a> — Ar 방전의 쉬스 팽창 구간에서 2~3 µm 입자와 10~12 µm 입자의 발광 변화 방향이 달랐습니다. RF 위상과 위치를 분해한 결과입니다.</li>
+    <li><a href="https://doi.org/10.1103/PhysRevE.83.036411" target="_blank" rel="noopener noreferrer">Melzer 외 · Physical Review E (2011)</a> — 플라즈마 중심과 쉬스의 응답 차이를 보여 주어 광학 관측 위치를 고정할 근거가 됩니다.</li>
+    <li><a href="https://infoscience.epfl.ch/entities/publication/f6daad8c-a3e7-49b4-948f-855aa91b4237" target="_blank" rel="noopener noreferrer">Strahm 외 · SiH₄/H₂ 분말 생성 진단 (2009)</a> — 시간 분해 OES로 분말의 생성·성장·배출 단계를 구분했습니다.</li>
+    <li><a href="https://doi.org/10.1038/s41598-023-49818-3" target="_blank" rel="noopener noreferrer">Scientific Reports (2024)</a> 및 <a href="https://doi.org/10.1088/1361-6595/ad7c79" target="_blank" rel="noopener noreferrer">Peláez 외 · Plasma Sources Science and Technology (2024)</a> — Ar/C₂H₂에서 발광·광산란·소광과 현미경 관찰을 병행해 입자 거동을 분석했습니다.</li>
+    <li><a href="https://doi.org/10.3390/coatings11101221" target="_blank" rel="noopener noreferrer">Park 외 · Coatings (2021)</a> — 질소 플라즈마에서 OES와 독립 진단 데이터를 연결해 전자밀도와 전자온도를 추정한 가상 계측 사례입니다.</li>
+    <li><a href="https://arxiv.org/abs/2510.02088" target="_blank" rel="noopener noreferrer">Schmitz 외 · arXiv 사전 공개 논문 (2025)</a> — 신경망을 이용한 나노입자 크기 진단 연구로, 입력은 레이저 Mie 산란 편광 데이터입니다.</li>
+    <li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/argontable2.htm" target="_blank" rel="noopener noreferrer">NIST · Ar 발광선</a> 및 <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/oxygentable3.htm" target="_blank" rel="noopener noreferrer">NIST · O I 발광선</a> — 관측 파장과 인접 전이 확인용 자료입니다.</li>
+  </ul>
+</details>

@@ -7,8 +7,9 @@ particle_test: true
 <div class="particle-process" id="particle-process-app" data-particle-app>
   <div class="pp-introduction">
     <span class="pp-model-badge">개념 시뮬레이션 · 실측 보정 전</span>
-    <p>CNT 공급 조건을 바꾸며 <strong>OES의 순간 응답</strong>과 <strong>표면 부착의 누적</strong>을 같은 시간축에서 살펴봅니다.</p>
+    <p>Carbon Particle 공급 조건을 바꾸며 <strong>OES의 순간 응답</strong>과 <strong>표면 부착의 누적</strong>을 같은 시간축에서 살펴봅니다.</p>
     <p class="pp-muted">사진을 참고한 장비 구성과 설명용 파형입니다. 정밀 내부도·치수·센서 위치는 미확인 상태이며, CFD나 실제 공정의 예측 결과가 아닙니다.</p>
+    <a href="{{ '/boards/particle-size-ai.html' | relative_url }}" style="font-size:14px;font-weight:600;color:#285640">실측 데이터 분석과 입경 등급 추정 · Particle Size AI →</a>
   </div>
 
   <div class="pp-workbench">
@@ -19,7 +20,7 @@ particle_test: true
       </div>
       <figure class="pp-chamber-figure">
         <svg id="pp-chamber" viewBox="0 0 840 420" role="img" aria-labelledby="pp-chamber-title pp-chamber-desc">
-          <title id="pp-chamber-title">미니 플라즈마 장비 외형을 참고한 CNT 공급·OES·표면 프로브 개념도</title>
+          <title id="pp-chamber-title">미니 플라즈마 장비 외형을 참고한 Carbon Particle 공급·OES·표면 프로브 개념도</title>
           <desc id="pp-chamber-desc">오른쪽 캐니스터의 분말이 관을 지나 챔버로 들어옵니다. 왼쪽 OES는 발광을 보고, 아래쪽 가정 위치의 프로브는 표면 부착을 봅니다. 남은 경로는 배기로 이어집니다. 점의 크기·개수·움직임은 설명용입니다.</desc>
           <defs>
             <marker id="pp-arrow-gas" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="none" stroke="#668b91" stroke-width="1.5"/></marker>
@@ -30,7 +31,7 @@ particle_test: true
           <path d="M198 289 H606 M213 347 H591" stroke="#bec9bc" stroke-width="2"/>
           <path d="M213 371 H591 V397 H213 Z" fill="#e1e7dd" stroke="#a2b1a5" stroke-width="2"/>
           <g fill="#9aa99c"><circle cx="220" cy="306" r="3"/><circle cx="585" cy="306" r="3"/><circle cx="222" cy="359" r="3"/><circle cx="584" cy="359" r="3"/></g>
-          <text x="397" y="118" text-anchor="middle" class="pp-svg-label pp-svg-case-label">miniPlasma Station · 단면 개념</text>
+          <text x="370" y="118" text-anchor="start" class="pp-svg-label pp-svg-case-label">miniPlasma Station</text>
           <rect x="262" y="135" width="266" height="188" rx="51" fill="#dce2dc" stroke="#829489" stroke-width="2"/>
           <rect x="270" y="143" width="250" height="172" rx="45" fill="#f6f8f6"/>
           <g clip-path="url(#pp-vessel-clip)">
@@ -58,8 +59,8 @@ particle_test: true
           <rect x="731" y="91" width="39" height="12" rx="3" fill="#778b7b"/>
           <path d="M630 192 H551" fill="none" stroke="#718176" stroke-width="1.5" marker-end="url(#pp-arrow-flow)"/>
           <g id="pp-feed-particles" aria-hidden="true"></g>
-          <text x="751" y="60" text-anchor="middle" class="pp-svg-label">CNT 캐니스터</text>
-          <text x="751" y="80" text-anchor="middle" class="pp-svg-small">정량 공급 장치 구상</text>
+          <text x="751" y="60" text-anchor="middle" class="pp-svg-label">Carbon Particle</text>
+          <text x="751" y="80" text-anchor="middle" class="pp-svg-small">정량 공급 캐니스터</text>
           <text x="645" y="225" text-anchor="middle" class="pp-svg-small">측면 주입</text>
 
           <path d="M275 212 H179" stroke="#9eafa5" stroke-width="16"/>
@@ -100,7 +101,7 @@ particle_test: true
         <figcaption class="pp-diagram-caption">점은 공급·잔류·배기 경로를 보여 주는 표시입니다. 실제 입자 크기나 개수를 나타내지 않습니다.</figcaption>
       </figure>
       <ol class="pp-diagram-key">
-        <li><span>1</span><div><strong>CNT 측면 공급</strong><small>캐니스터 → 이송관 → 챔버</small></div></li>
+        <li><span>1</span><div><strong>Carbon Particle 측면 공급</strong><small>캐니스터 → 이송관 → 챔버</small></div></li>
         <li><span>2</span><div><strong>OES 관측</strong><small>발광창 → 광섬유 → 상대강도</small></div></li>
         <li><span>3</span><div><strong>표면 프로브</strong><small>위치·측정 원리 확인 전</small></div></li>
         <li><span>4</span><div><strong>배기·표면 부착</strong><small>가정한 경로로 분배</small></div></li>
@@ -121,7 +122,7 @@ particle_test: true
       <label class="pp-control" for="pp-delay"><span>챔버 도달 지연 가정</span><output id="pp-delay-output" for="pp-delay">1.5 s</output><input id="pp-delay" type="range" min="0" max="5" step="0.1" value="1.5"></label>
       <label class="pp-select" for="pp-response">OES 응답 방향 가정<select id="pp-response"><option value="decrease">두 발광선 감소형</option><option value="increase">두 발광선 증가형</option><option value="mixed">750.4 증가 · 811.5 감소</option></select></label>
       <label class="pp-blank"><input type="checkbox" id="pp-blank"><span><strong>무분말 대조</strong><small>같은 시간창에서 분말 공급을 0으로 설정</small></span></label>
-      <p class="pp-control-note">L/M/H는 상대값입니다. 실제 mg/min, CNT 입경 또는 HMI의 숫자로 보정하지 않았습니다.</p>
+      <p class="pp-control-note">L/M/H는 상대값입니다. 실제 mg/min, Carbon Particle 입경 또는 HMI의 숫자로 보정하지 않았습니다.</p>
     </section>
   </div>
 
@@ -163,7 +164,7 @@ particle_test: true
       <dl class="pp-equations">
         <div><dt>챔버 내 잔류</dt><dd><code>dC/dt = q(t − δ) − C/τ</code><p>C는 상대 잔류 지표, q는 상대 공급률, δ는 도달 지연입니다. τ는 입자 잔류량 감소를 하나의 시간상수로 모은 가정이며, 실측값이나 가스 체류시간이 아닙니다.</p></dd></div>
         <div><dt>표면 부착</dt><dd><code>dP/dt = 0.12 × C/τ</code><p>제거량을 프로브 12%·벽면 28%·배기 60%로 나눕니다. 프로브 표시는 응답 시간상수 2초를 가정한 누적 지표입니다. 표면 순누적을 가정하며 O₂ 산화·재비산은 생략했습니다.</p></dd></div>
-        <div><dt>OES 상대강도</dt><dd><code>Iλ / Iλ,0 = 1 + aλ × C/(C + 4)</code><p>750.4 / 811.5 nm의 계수는 감소형 −0.25 / −0.16, 증가형 +0.22 / +0.13, 혼합형 +0.18 / −0.12입니다. 방향과 크기를 선택하는 설명용 계수이며, 전자밀도나 CNT 입경으로 환산하지 않습니다.</p></dd></div>
+        <div><dt>OES 상대강도</dt><dd><code>Iλ / Iλ,0 = 1 + aλ × C/(C + 4)</code><p>750.4 / 811.5 nm의 계수는 감소형 −0.25 / −0.16, 증가형 +0.22 / +0.13, 혼합형 +0.18 / −0.12입니다. 방향과 크기를 선택하는 설명용 계수이며, 전자밀도나 Carbon Particle 입경으로 환산하지 않습니다.</p></dd></div>
       </dl>
       <p class="pp-model-assumption">무분말 대조는 분말 입력을 0으로 놓고 캐리어 과도응답을 생략한 평탄 기준입니다. 실제 무분말 대조가 항상 평탄하다는 의미는 아닙니다. 애니메이션은 입자의 힘·충돌·실제 궤적을 계산하지 않습니다.</p>
     </div>
@@ -176,7 +177,7 @@ particle_test: true
 
   <section class="pp-references" aria-labelledby="pp-references-title">
     <h2 id="pp-references-title">파장과 해석의 참고문헌</h2>
-    <ul><li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/argontable2.htm" target="_blank" rel="noopener noreferrer">NIST · Strong Lines of Argon ↗</a><p>Ar I 750.4 / 811.5 nm의 파장 확인에 사용했습니다. 그래프의 강도와 모델 계수를 가져온 자료는 아닙니다.</p></li><li><a href="https://doi.org/10.1103/PhysRevLett.102.215001" target="_blank" rel="noopener noreferrer">Hübner &amp; Melzer (2009) · Dust-Induced Modulation of the Atomic Emission in a Dusty Argon Discharge ↗</a><p>입자 조건에 따라 Ar 발광이 증가하거나 감소할 수 있다는 배경 자료입니다. CNT·Ar/O₂ 장비의 정량 응답 계수로 적용하지 않았습니다.</p></li></ul>
+    <ul><li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/argontable2.htm" target="_blank" rel="noopener noreferrer">NIST · Strong Lines of Argon ↗</a><p>Ar I 750.4 / 811.5 nm의 파장 확인에 사용했습니다. 그래프의 강도와 모델 계수를 가져온 자료는 아닙니다.</p></li><li><a href="https://doi.org/10.1103/PhysRevLett.102.215001" target="_blank" rel="noopener noreferrer">Hübner &amp; Melzer (2009) · Dust-Induced Modulation of the Atomic Emission in a Dusty Argon Discharge ↗</a><p>입자 조건에 따라 Ar 발광이 증가하거나 감소할 수 있다는 배경 자료입니다. Carbon Particle·Ar/O₂ 장비의 정량 응답 계수로 적용하지 않았습니다.</p></li></ul>
   </section>
 </div>
 <script type="module" src="{{ '/assets/particle-process/particle-simulator.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>
