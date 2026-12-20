@@ -1,9 +1,104 @@
 {
-  "attempted_at": "2026-12-20T21:11:07+09:00",
+  "attempted_at": "2026-12-21T02:19:45+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
   "days": {
+    "2026-12-21": {
+      "stories": [
+        {
+          "title": "반도체 등 대형주 주춤한 사이 금융-전력 등 중소형주 약진",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135234092/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "산업·과학",
+          "summary": "인공지능(AI) 투자 과잉 우려에 이번 달 국내 증시에서 지수와 대형주들이 하락하는 동안 금융 및 전력 등을 중심으로 한 중소형주가 상승하며 순환매 장세가 나타났다.",
+          "related": []
+        },
+        {
+          "title": "75조원 차세대 구축함 사업… 加, HD현대重에 참여 요청",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135234167/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "경제",
+          "summary": "캐나다 국방부가 총 75조 원 규모의 자국 차세대 구축함 도입 사업에 HD현대중공업의 참여를 요청한 것으로 알려졌다.",
+          "related": []
+        },
+        {
+          "title": "“저비용 드론 공격, 싸게 막아라”… K방산 ‘가성비 무기’ 속속 개발",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135233598/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "정치",
+          "summary": "이달 경기 고양시 킨텍스에서 진행된 국제지상군방위산업전(K-DEX)에서도 이 같은 저비용 드론 요격 체계와 관련해 글로벌 방산 기업 간 기술 협약이 다수 맺어졌다.",
+          "related": []
+        },
+        {
+          "title": "‘AI 비서’ 빅뱅… 한컴도 내달 국내 출시",
+          "url": "https://www.donga.com/news/Physical AI/article/all/20261220/135234115/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "산업·과학",
+          "summary": "한컴이 인공지능(AI) 플랫폼 ‘노마디안’을 내년 1월 베타(시험) 버전으로 국내에 선보인다.",
+          "related": []
+        },
+        {
+          "title": "스포티지, 美판매 쾌속질주… 기아 단일차종 첫 연간 20만대 눈앞",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135234182/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "경제",
+          "summary": "기아의 준중형 스포츠유틸리티차량(SUV) 스포티지가 올해 미국 시장에서 연간 20만 대 판매 달성을 앞두고 있다.",
+          "related": []
+        },
+        {
+          "title": "구글, 사무 업무 특화된 AI ‘제미나이 헬륨’ 공개",
+          "url": "https://www.donga.com/news/Physical AI/article/all/20261220/135233580/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "산업·과학",
+          "summary": "구글이 전작 대비 코딩 비용은 최대 30% 줄이고 작업 속도는 최대 2배로 높인 인공지능(AI) 모델 ‘제미나이 헬륨’을 공개했다.",
+          "related": []
+        },
+        {
+          "title": "새해 은행 대출 숨통 트일 듯… 올해 한도 남고 내년 재설정",
+          "url": "https://www.donga.com/news/Economy/article/all/20261220/135234098/2",
+          "source": "동아일보",
+          "time": "00:30",
+          "group": "경제",
+          "summary": "금융당국이 연 단위로 정하는 은행별 가계대출 한도가 내년 초 다시 시작되면서 은행들이 대출 여력을 확보할 것으로 보인다.",
+          "related": []
+        }
+      ],
+      "weather": [
+        {
+          "city": "서울",
+          "low": -5,
+          "high": 3,
+          "code": 3
+        },
+        {
+          "city": "수원",
+          "low": -9,
+          "high": 3,
+          "code": 3
+        },
+        {
+          "city": "대전",
+          "low": -7,
+          "high": 5,
+          "code": 1
+        },
+        {
+          "city": "부산",
+          "low": 1,
+          "high": 7,
+          "code": 53
+        }
+      ],
+      "weather_at": "2026-12-21T02:19:45+09:00",
+      "checked_at": "2026-12-21T02:19:45+09:00"
+    },
     "2026-12-20": {
       "stories": [
         {
