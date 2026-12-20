@@ -7,8 +7,9 @@
   <title>{{ page.title | escape }} | 이현주 · Semiconductor Process Engineer</title>
   <link rel="stylesheet" href="{{ '/resume.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">
   {% if page.daily %}<link rel="stylesheet" href="{{ '/assets/daily/today.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">{% endif %}
+  {% if page.particle_test %}<meta name="description" content="연구용 미니챔버의 측면 CNT 주입과 OES·증착막 프로브 동시 계측을 살펴보는 개념 시뮬레이션. 실측 데이터로 보정되지 않은 실험 구성 설명용 모델입니다."><link rel="stylesheet" href="{{ '/assets/particle-process/particle-process.css' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}">{% endif %}
 </head>
-<body>
+<body{% if page.particle_test %} class="particle-test-page"{% endif %}>
 <div class="layout">
   {% include sidebar.html %}
   <main class="main board-page">
@@ -19,3 +20,4 @@
 </div>
 </body>
 </html>
+

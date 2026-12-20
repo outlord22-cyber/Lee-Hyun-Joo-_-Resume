@@ -1,0 +1,182 @@
+---
+layout: board
+title: Particle Process Test
+particle_test: true
+---
+
+<div class="particle-process" id="particle-process-app" data-particle-app>
+  <div class="pp-introduction">
+    <span class="pp-model-badge">개념 시뮬레이션 · 실측 보정 전</span>
+    <p>CNT 공급 조건을 바꾸며 <strong>OES의 순간 응답</strong>과 <strong>표면 부착의 누적</strong>을 같은 시간축에서 살펴봅니다.</p>
+    <p class="pp-muted">사진을 참고한 장비 구성과 설명용 파형입니다. 정밀 내부도·치수·센서 위치는 미확인 상태이며, CFD나 실제 공정의 예측 결과가 아닙니다.</p>
+  </div>
+
+  <div class="pp-workbench">
+    <section class="pp-instrument" aria-labelledby="pp-instrument-title">
+      <div class="pp-panel-heading">
+        <div><span class="pp-eyebrow">PROCESS VIEW</span><h2 id="pp-instrument-title">측면 공급과 두 계측 경로</h2></div>
+        <span class="pp-phase" id="pp-phase">기준 상태</span>
+      </div>
+      <figure class="pp-chamber-figure">
+        <svg id="pp-chamber" viewBox="0 0 840 420" role="img" aria-labelledby="pp-chamber-title pp-chamber-desc">
+          <title id="pp-chamber-title">미니 플라즈마 장비 외형을 참고한 CNT 공급·OES·표면 프로브 개념도</title>
+          <desc id="pp-chamber-desc">오른쪽 캐니스터의 분말이 관을 지나 챔버로 들어옵니다. 왼쪽 OES는 발광을 보고, 아래쪽 가정 위치의 프로브는 표면 부착을 봅니다. 남은 경로는 배기로 이어집니다. 점의 크기·개수·움직임은 설명용입니다.</desc>
+          <defs>
+            <marker id="pp-arrow-gas" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="none" stroke="#668b91" stroke-width="1.5"/></marker>
+            <marker id="pp-arrow-flow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="none" stroke="#718176" stroke-width="1.5"/></marker>
+            <clipPath id="pp-vessel-clip"><rect x="270" y="143" width="250" height="172" rx="45"/></clipPath>
+          </defs>
+          <rect x="198" y="88" width="408" height="284" rx="30" fill="#edf0e9" stroke="#a2b1a5" stroke-width="2"/>
+          <path d="M198 289 H606 M213 347 H591" stroke="#bec9bc" stroke-width="2"/>
+          <path d="M213 371 H591 V397 H213 Z" fill="#e1e7dd" stroke="#a2b1a5" stroke-width="2"/>
+          <g fill="#9aa99c"><circle cx="220" cy="306" r="3"/><circle cx="585" cy="306" r="3"/><circle cx="222" cy="359" r="3"/><circle cx="584" cy="359" r="3"/></g>
+          <text x="397" y="118" text-anchor="middle" class="pp-svg-label pp-svg-case-label">miniPlasma Station · 단면 개념</text>
+          <rect x="262" y="135" width="266" height="188" rx="51" fill="#dce2dc" stroke="#829489" stroke-width="2"/>
+          <rect x="270" y="143" width="250" height="172" rx="45" fill="#f6f8f6"/>
+          <g clip-path="url(#pp-vessel-clip)">
+            <ellipse id="pp-plasma-glow" cx="395" cy="224" rx="112" ry="68" fill="#bbacd9" opacity=".26"/>
+            <ellipse cx="395" cy="224" rx="82" ry="49" fill="#c1bbdf" opacity=".28"/>
+            <path d="M310 213 Q392 166 482 211 M309 247 Q392 291 482 248" fill="none" stroke="#b8aad0" stroke-width="1.2" opacity=".6"/>
+            <g id="pp-chamber-particles" aria-hidden="true"></g>
+          </g>
+          <text x="395" y="222" text-anchor="middle" class="pp-svg-label pp-svg-plasma-label">Ar / O₂</text>
+          <text x="395" y="243" text-anchor="middle" class="pp-svg-small">플라즈마</text>
+
+          <path d="M349 46 V136" fill="none" stroke="#87a6aa" stroke-width="10"/>
+          <path d="M349 46 V131" fill="none" stroke="#e9f0ed" stroke-width="5"/>
+          <path d="M349 67 V119" fill="none" stroke="#668b91" stroke-width="2" marker-end="url(#pp-arrow-gas)"/>
+          <text x="371" y="63" class="pp-svg-label">Ar / O₂</text>
+          <text x="371" y="83" class="pp-svg-small">운전 가스</text>
+
+          <path d="M735 176 H656 V192 H518" fill="none" stroke="#8c9c90" stroke-width="16" stroke-linejoin="round"/>
+          <path d="M735 176 H656 V192 H518" fill="none" stroke="#f6f8f3" stroke-width="9" stroke-linejoin="round"/>
+          <rect x="593" y="179" width="12" height="26" rx="2" fill="#c9d1c6" stroke="#829489"/>
+          <rect x="720" y="108" width="61" height="74" fill="#d8dfd4" stroke="#809285" stroke-width="2"/>
+          <ellipse cx="750.5" cy="108" rx="30.5" ry="10" fill="#eef2e9" stroke="#809285" stroke-width="2"/>
+          <path d="M720 176 Q750.5 194 781 176" fill="#c5cec0" stroke="#809285" stroke-width="2"/>
+          <path d="M725 151 Q747 146 776 153 V173 Q751 185 725 173 Z" fill="#526257" opacity=".7"/>
+          <rect x="731" y="91" width="39" height="12" rx="3" fill="#778b7b"/>
+          <path d="M630 192 H551" fill="none" stroke="#718176" stroke-width="1.5" marker-end="url(#pp-arrow-flow)"/>
+          <g id="pp-feed-particles" aria-hidden="true"></g>
+          <text x="751" y="60" text-anchor="middle" class="pp-svg-label">CNT 캐니스터</text>
+          <text x="751" y="80" text-anchor="middle" class="pp-svg-small">정량 공급 장치 구상</text>
+          <text x="645" y="225" text-anchor="middle" class="pp-svg-small">측면 주입</text>
+
+          <path d="M275 212 H179" stroke="#9eafa5" stroke-width="16"/>
+          <rect x="174" y="197" width="16" height="30" rx="3" fill="#d2e7e5" stroke="#5e8e97" stroke-width="2"/>
+          <path d="M177 212 C143 212 145 185 115 183" fill="none" stroke="#527e96" stroke-width="4"/>
+          <path d="M389 213 H189" fill="none" stroke="#5799b0" stroke-width="1.5" stroke-dasharray="5 6" opacity=".65"/>
+          <rect x="21" y="147" width="95" height="68" rx="7" fill="#e4eef1" stroke="#7397a1" stroke-width="2"/>
+          <text x="68" y="172" text-anchor="middle" class="pp-svg-label">OES</text>
+          <path d="M34 196 H44 L50 184 L56 196 H68 L73 180 L80 196 H103" fill="none" stroke="#3a6d92" stroke-width="2"/>
+          <text x="94" y="246" text-anchor="middle" class="pp-svg-small">발광창 · 광섬유</text>
+
+          <rect x="426" y="289" width="56" height="9" rx="3" fill="#739384"/>
+          <rect id="pp-probe-film" x="429" y="285" width="50" height="4" rx="2" fill="#9b7352" opacity="0"/>
+          <path d="M454 298 V337 H641" fill="none" stroke="#8c765d" stroke-width="4"/>
+          <circle cx="454" cy="308" r="5" fill="#e7dfd0" stroke="#8c765d" stroke-width="2"/>
+          <text x="644" y="331" class="pp-svg-label">표면 프로브</text>
+          <text x="644" y="352" class="pp-svg-small">위치 가정</text>
+
+          <path d="M516 271 H625 V382 H725" fill="none" stroke="#a6b2a9" stroke-width="17" stroke-linejoin="round"/>
+          <path d="M516 271 H625 V382 H725" fill="none" stroke="#f5f7f3" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M625 290 V316" fill="none" stroke="#718176" stroke-width="1.5" marker-end="url(#pp-arrow-flow)"/>
+          <g id="pp-exhaust-particles" aria-hidden="true"></g>
+          <rect x="724" y="366" width="59" height="33" rx="6" fill="#dae2d9" stroke="#7e9282" stroke-width="2"/>
+          <circle cx="741" cy="382" r="8" fill="#9eb0a0"/>
+          <text x="752" y="412" text-anchor="middle" class="pp-svg-small">배기</text>
+
+          <path d="M110 290 H187 L169 339 H92 Z" fill="#d9e1d8" stroke="#9aaa9b" stroke-width="2"/>
+          <path d="M118 299 H176 L165 329 H107 Z" fill="#314e45"/>
+          <path d="M121 308 H151 M117 317 H160" stroke="#a8c6b7" stroke-width="2"/>
+          <text x="137" y="362" text-anchor="middle" class="pp-svg-small">조작 패널</text>
+          <g class="pp-diagram-numbers" font-size="18" font-weight="700" text-anchor="middle">
+            <circle cx="804" cy="136" r="16" fill="#eef2e9" stroke="#778d78"/><text x="804" y="142" fill="#385441">1</text>
+            <circle cx="33" cy="125" r="16" fill="#e9f1f7" stroke="#6a91ab"/><text x="33" y="131" fill="#3a6d92">2</text>
+            <circle cx="407" cy="300" r="16" fill="#f4eee6" stroke="#a98a69"/><text x="407" y="306" fill="#8c6545">3</text>
+            <circle cx="688" cy="383" r="16" fill="#eef2e9" stroke="#778d78"/><text x="688" y="389" fill="#385441">4</text>
+          </g>
+        </svg>
+        <figcaption class="pp-diagram-caption">점은 공급·잔류·배기 경로를 보여 주는 표시입니다. 실제 입자 크기나 개수를 나타내지 않습니다.</figcaption>
+      </figure>
+      <ol class="pp-diagram-key">
+        <li><span>1</span><div><strong>CNT 측면 공급</strong><small>캐니스터 → 이송관 → 챔버</small></div></li>
+        <li><span>2</span><div><strong>OES 관측</strong><small>발광창 → 광섬유 → 상대강도</small></div></li>
+        <li><span>3</span><div><strong>표면 프로브</strong><small>위치·측정 원리 확인 전</small></div></li>
+        <li><span>4</span><div><strong>배기·표면 부착</strong><small>가정한 경로로 분배</small></div></li>
+      </ol>
+      <div class="pp-inventory"><span>챔버 내 잔류 지표</span><strong id="pp-read-inventory">0.00 <small>a.u.</small></strong></div>
+    </section>
+
+    <section class="pp-controls" aria-labelledby="pp-controls-title">
+      <div class="pp-panel-heading"><div><span class="pp-eyebrow">SCENARIO</span><h2 id="pp-controls-title">공급 조건 가정</h2></div></div>
+      <div class="pp-presets" aria-label="상대 공급률 프리셋">
+        <button type="button" data-pp-dose="0.5" aria-pressed="false">L <span>0.5</span></button>
+        <button type="button" data-pp-dose="1" aria-pressed="true">M <span>1.0</span></button>
+        <button type="button" data-pp-dose="2" aria-pressed="false">H <span>2.0</span></button>
+      </div>
+      <label class="pp-control" for="pp-dose"><span>상대 공급률 <small>a.u./s</small></span><output id="pp-dose-output" for="pp-dose">1.0</output><input id="pp-dose" type="range" min="0" max="3" step="0.1" value="1"></label>
+      <label class="pp-control" for="pp-pulse"><span>주입 명령 지속시간</span><output id="pp-pulse-output" for="pp-pulse">12 s</output><input id="pp-pulse" type="range" min="3" max="30" step="1" value="12"></label>
+      <label class="pp-control" for="pp-tau"><span>입자 잔류 감소 시간상수 <small>가정 τ</small></span><output id="pp-tau-output" for="pp-tau">6.0 s</output><input id="pp-tau" type="range" min="2" max="12" step="0.5" value="6"></label>
+      <label class="pp-control" for="pp-delay"><span>챔버 도달 지연 가정</span><output id="pp-delay-output" for="pp-delay">1.5 s</output><input id="pp-delay" type="range" min="0" max="5" step="0.1" value="1.5"></label>
+      <label class="pp-select" for="pp-response">OES 응답 방향 가정<select id="pp-response"><option value="decrease">두 발광선 감소형</option><option value="increase">두 발광선 증가형</option><option value="mixed">750.4 증가 · 811.5 감소</option></select></label>
+      <label class="pp-blank"><input type="checkbox" id="pp-blank"><span><strong>무분말 대조</strong><small>같은 시간창에서 분말 공급을 0으로 설정</small></span></label>
+      <p class="pp-control-note">L/M/H는 상대값입니다. 실제 mg/min, CNT 입경 또는 HMI의 숫자로 보정하지 않았습니다.</p>
+    </section>
+  </div>
+
+  <section class="pp-signals" aria-labelledby="pp-signals-title">
+    <div class="pp-panel-heading pp-signal-heading"><div><span class="pp-eyebrow">SYNCHRONIZED SIGNALS</span><h2 id="pp-signals-title">두 신호, 같은 시간</h2></div><span class="pp-clock"><span id="pp-time-value">0.0</span><small>/ 60 s</small></span></div>
+    <div class="pp-transport">
+      <div class="pp-playback"><button type="button" class="pp-primary" id="pp-play" disabled>재생</button><button type="button" id="pp-pause" disabled>일시정지</button><button type="button" id="pp-reset" disabled>처음으로</button></div>
+      <label class="pp-time-label" for="pp-time">시간 이동<input id="pp-time" type="range" min="0" max="60" step="0.1" value="0" disabled></label>
+    </div>
+    <p class="pp-window-note" id="pp-window-note">주입 명령 8.0–20.0 s · 챔버 도달 가정 9.5–21.5 s</p>
+    <p class="pp-motion-note" id="pp-motion-note" hidden>동작 줄이기 설정이 켜져 있습니다. 시간 슬라이더로 원하는 시점을 직접 확인할 수 있습니다.</p>
+    <div class="pp-chart-panel">
+      <div class="pp-chart-header"><h3><span>01</span> OES 상대강도 <small>I / I₀</small></h3><div class="pp-channel-values"><span class="pp-channel pp-750">Ar I 750.4 nm <strong id="pp-read-750">1.000</strong></span><span class="pp-channel pp-811">Ar I 811.5 nm <strong id="pp-read-811">1.000</strong></span></div></div>
+      <svg id="pp-oes-chart" class="pp-chart" role="img" aria-label="가정한 Ar I 750.4와 811.5 나노미터 상대강도의 0초부터 60초 시간응답"></svg>
+      <p class="pp-chart-description">잔류 지표에 따라 상대강도가 변하고, 잔류가 줄면 기준선 1에 가까워지는 예시입니다.</p>
+    </div>
+    <div class="pp-chart-panel">
+      <div class="pp-chart-header"><h3><span>02</span> 누적 표면 부착 지표 <small>a.u. · 예시</small></h3><span class="pp-channel pp-probe">증착막 프로브 관측 예시 <strong id="pp-read-probe">0.000</strong></span></div>
+      <svg id="pp-probe-chart" class="pp-chart" role="img" aria-label="가정한 누적 표면 부착 지표의 0초부터 60초 변화. 주입 중단 뒤에도 0으로 되돌아가지 않습니다."></svg>
+      <p class="pp-chart-description">주입을 멈춰도 남은 입자의 부착이 이어져 일정값에 접근합니다. 측정 원리가 미확인된 프로브의 실제 원신호·막 두께로 해석하지 않습니다.</p>
+    </div>
+    <div class="pp-chart-key"><span><i class="pp-band-key"></i>도달 가정 시간창</span><span><i class="pp-cursor-key"></i>공통 시간 커서</span><span>곡선 전체: 현재 조건의 60초 시나리오</span></div>
+    <div class="pp-export"><button type="button" id="pp-download-csv" disabled>가상 파형 CSV 받기</button><a id="pp-download-link" hidden>CSV 파일 직접 받기</a><p id="pp-status" role="status" aria-live="polite">개념 모델을 준비하고 있습니다.</p></div>
+    <noscript><p class="pp-script-message">시뮬레이션 조작과 그래프에는 JavaScript가 필요합니다. 장비 구성과 아래의 모델 설명은 그대로 읽을 수 있습니다.</p></noscript>
+  </section>
+
+  <section class="pp-hardware" aria-labelledby="pp-hardware-title">
+    <h2 id="pp-hardware-title">외형을 참고한 실제 장비</h2>
+    <div class="pp-photo-grid">
+      <figure><a href="{{ '/media/particle-process/chamber.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/media/particle-process/chamber.jpg' | relative_url }}" width="1152" height="1536" alt="외부 포트와 측면 배관이 보이는 연구실 miniPlasma Station 전체 사진" loading="lazy"></a><figcaption><strong>miniPlasma Station</strong><p>장비 외함·외부 포트·측면 배관을 참고했습니다. 단면 내부와 계측 위치는 설명을 위한 가정입니다.</p><a href="{{ '/media/particle-process/chamber.jpg' | relative_url }}" target="_blank" rel="noopener">원본 사진 보기 ↗</a></figcaption></figure>
+      <figure><a href="{{ '/media/particle-process/control-panel.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/media/particle-process/control-panel.jpg' | relative_url }}" width="1152" height="1536" alt="miniPlasma Station의 가스·진공 계통이 표시된 HMI 조작 패널 사진" loading="lazy"></a><figcaption><strong>HMI 조작 패널</strong><p>가스·진공 계통을 이해하기 위한 원본 자료입니다. 화면에 찍힌 수치는 모델의 운전 조건이나 보정값으로 사용하지 않았습니다.</p><a href="{{ '/media/particle-process/control-panel.jpg' | relative_url }}" target="_blank" rel="noopener">원본 사진 보기 ↗</a></figcaption></figure>
+    </div>
+  </section>
+
+  <details class="pp-model-details" id="pp-model-details">
+    <summary>계산식과 가정 확인</summary>
+    <div class="pp-model-body">
+      <p>아래 식은 공급·잔류·관측의 관계를 설명하기 위한 단순 모델입니다. 계수는 문헌에서 추출하거나 이 장비의 실측으로 맞춘 값이 아닙니다.</p>
+      <dl class="pp-equations">
+        <div><dt>챔버 내 잔류</dt><dd><code>dC/dt = q(t − δ) − C/τ</code><p>C는 상대 잔류 지표, q는 상대 공급률, δ는 도달 지연입니다. τ는 입자 잔류량 감소를 하나의 시간상수로 모은 가정이며, 실측값이나 가스 체류시간이 아닙니다.</p></dd></div>
+        <div><dt>표면 부착</dt><dd><code>dP/dt = 0.12 × C/τ</code><p>제거량을 프로브 12%·벽면 28%·배기 60%로 나눕니다. 프로브 표시는 응답 시간상수 2초를 가정한 누적 지표입니다. 표면 순누적을 가정하며 O₂ 산화·재비산은 생략했습니다.</p></dd></div>
+        <div><dt>OES 상대강도</dt><dd><code>Iλ / Iλ,0 = 1 + aλ × C/(C + 4)</code><p>750.4 / 811.5 nm의 계수는 감소형 −0.25 / −0.16, 증가형 +0.22 / +0.13, 혼합형 +0.18 / −0.12입니다. 방향과 크기를 선택하는 설명용 계수이며, 전자밀도나 CNT 입경으로 환산하지 않습니다.</p></dd></div>
+      </dl>
+      <p class="pp-model-assumption">무분말 대조는 분말 입력을 0으로 놓고 캐리어 과도응답을 생략한 평탄 기준입니다. 실제 무분말 대조가 항상 평탄하다는 의미는 아닙니다. 애니메이션은 입자의 힘·충돌·실제 궤적을 계산하지 않습니다.</p>
+    </div>
+  </details>
+
+  <section class="pp-validation" aria-labelledby="pp-validation-title">
+    <h2 id="pp-validation-title">실제 평가에서는 이렇게 확인합니다</h2>
+    <ol><li><strong>무분말 대조</strong><span>같은 캐리어·밸브 동작의 OES·RF·압력 기준선을 기록합니다.</span></li><li><strong>정량 주입</strong><span>공급률·총질량·시간을 교정하고, 주입 명령과 실제 도달 시점을 구분합니다.</span></li><li><strong>중단·회복 관측</strong><span>OES의 변화와 프로브의 누적 신호를 같은 시각으로 맞춰 봅니다.</span></li><li><strong>교차 확인</strong><span>프로브 원리·교정을 확인하고 공급·포집 SEM, 공정 로그, 독립 반복과 함께 해석합니다.</span></li></ol>
+  </section>
+
+  <section class="pp-references" aria-labelledby="pp-references-title">
+    <h2 id="pp-references-title">파장과 해석의 참고문헌</h2>
+    <ul><li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/argontable2.htm" target="_blank" rel="noopener noreferrer">NIST · Strong Lines of Argon ↗</a><p>Ar I 750.4 / 811.5 nm의 파장 확인에 사용했습니다. 그래프의 강도와 모델 계수를 가져온 자료는 아닙니다.</p></li><li><a href="https://doi.org/10.1103/PhysRevLett.102.215001" target="_blank" rel="noopener noreferrer">Hübner &amp; Melzer (2009) · Dust-Induced Modulation of the Atomic Emission in a Dusty Argon Discharge ↗</a><p>입자 조건에 따라 Ar 발광이 증가하거나 감소할 수 있다는 배경 자료입니다. CNT·Ar/O₂ 장비의 정량 응답 계수로 적용하지 않았습니다.</p></li></ul>
+  </section>
+</div>
+<script type="module" src="{{ '/assets/particle-process/particle-simulator.js' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>

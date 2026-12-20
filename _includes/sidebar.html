@@ -22,6 +22,8 @@
 <a href="{{ '/boards/certificates.html' | relative_url }}"{% if page.url == '/boards/certificates.html' %} aria-current="page"{% elsif page.url == '/boards/idec-memory.html' %} aria-current="location"{% endif %}>수료증 및 활동 증빙</a>
 <a href="{{ "/" | relative_url }}#education">학력 및 연락처</a>
 </nav>
+<div class="side-label">공개 연구 게시판</div>
+<nav class="nav boards" aria-label="공개 연구 게시판"><a href="{{ '/boards/particle-process-test.html' | relative_url }}"{% if page.url == '/boards/particle-process-test.html' %} aria-current="page"{% endif %}>Particle Process Test</a></nav>
 <div class="side-label">알림 게시판</div><nav class="nav boards" aria-label="알림 게시판">
 <a href="{{ '/boards/today.html' | relative_url }}"{% if page.url == '/boards/today.html' %} aria-current="page"{% endif %}>오늘의 뉴스</a>
 <a href="{{ '/boards/jobs.html' | relative_url }}"{% if page.url == '/boards/jobs.html' %} aria-current="page"{% endif %}>반도체 공정기술 채용</a><a href="{{ '/boards/training.html' | relative_url }}"{% if page.url == '/boards/training.html' %} aria-current="page"{% endif %}>공정·장비 교육</a><a href="{{ '/boards/tech.html' | relative_url }}"{% if page.url == '/boards/tech.html' %} aria-current="page"{% endif %}>TechInsights 기술 알림</a>
@@ -94,3 +96,4 @@
   });
 })();
 </script>
+
