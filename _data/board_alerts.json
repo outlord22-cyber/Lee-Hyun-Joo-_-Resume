@@ -469,6 +469,13 @@
       "summary": "한양대 · 대면 & 온라인 · 교육 2027-01-18 ~ 2027-01-19 · 신청 2026-12-21 00:00 ~ 2027-01-14 23:59"
     },
     {
+      "date": "2026-12-21",
+      "title": "[미래반도체인재센터] 첨단패키징 전문교육 3기 교육생 모집 안내 (신청기간 : 2027.01.01 00:00 ~2027. 01.11 18:00)",
+      "url": "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/view.do?nttId=B000000006285Ux9eJ8",
+      "source": "나노종합기술원",
+      "summary": "나노종합기술원 교육 안내입니다. 신청 기간은 2027.01.01 00:00 ~2027. 01.11 18:00입니다."
+    },
+    {
       "date": "2026-12-16",
       "title": "SiC MOSFET 공정",
       "url": "https://infra.ksia.or.kr/user/Wo/WoUser0101V.do?CURRENT_MENU_CODE=MENU0045&SCH_PRM_GB=001&TOP_MENU_CODE=MENU0039&WO_SEQ=643&WO_VER_GB=2",
@@ -553,6 +560,55 @@
     }
   ],
   "tech": [
+    {
+      "date": "2026-12-21",
+      "title": "Just One DRAM Chip Is Enough! Longsys Launches Its First LPDIMM™, Bringing Low-Power, High-Bandwidth Memory to Edge AI Devices",
+      "url": "https://www.prnewswire.com/news-releases/just-one-dram-chip-is-enough-longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices-302972848.html",
+      "source": "PR Newswire",
+      "summary": "Longsys(301308.SZ/09976.HK)가 오늘 첫 LPDIMM™을 출시했습니다. LPDIMM™은 SODIMM 호환 폼 팩터의 플러그형 LPDDR5/5X 메모리 모듈입니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Nova Announces Board Leadership Transition",
+      "url": "https://www.prnewswire.com/news-releases/nova-announces-board-leadership-transition-302972716.html",
+      "source": "PR Newswire",
+      "summary": "반도체 제조 분야의 선도적인 혁신 기업이자 계측 및 공정 제어 솔루션의 주요 공급업체인 Nova(Nasdaq: NVMI)는 오늘 이탄 오펜하임(Eitan Oppenhaim)이 2026년 12월 31일 자로 이사회 의장직에서 물러날 것이라고 발표했습니다. Nova는 혁신적인 솔루션을 제공하는 독보적인 역량을 통해 고객이 성능을 개선하고, 제품 수율을 높이며, 출시 시간을 단축할 수 있도록 지원합니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Simulating & Optimizing RF Circuits In 3DHI Advanced Packaging",
+      "url": "https://semiengineering.com/simulating-optimizing-rf-circuits-in-3dhi-advanced-packaging/",
+      "source": "Semiconductor Engineering",
+      "summary": "IC, 상호 연결 및 안테나의 공동 시뮬레이션 및 공동 최적화가 고급 패키지의 RF 성능을 어떻게 향상시킬 수 있는지 알아보세요. Keysight 차세대 RF 회로 시뮬레이션 및 최적화 오픈 ADS 소프트웨어 플랫폼은 Cadence Virtuoso 및 Synopsys Custom Compiler 플랫폼과 원활하게 연동하면서 mmWave 회로, MMIC, RFIC 및 3DHI 모듈 설계를 지원합니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Limiters To An AI Flow",
+      "url": "https://semiengineering.com/limiters-to-an-ai-flow/",
+      "source": "Semiconductor Engineering",
+      "summary": "AI를 기존 작업을 자동화하는 데만 사용한다면, 전체적인 이점은 제한적일 것입니다. 우리는 10배 더 큰 문제를 해결해야 합니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Foundry Technologies For AI-Driven Mobile Devices",
+      "url": "https://semiengineering.com/foundry-technologies-for-ai-driven-mobile-devices/",
+      "source": "Semiconductor Engineering",
+      "summary": "첨단 공정 및 패키징 기술은 차세대 모바일 기기에 전력 효율성, 성능, 연결성, 설계 유연성을 제공합니다. 이를 통해 레이아웃 집적도와 타이밍 안정성이 향상되는 동시에 전력 공급 손실이 감소합니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "So Long And Thanks For All The MIPs",
+      "url": "https://semiengineering.com/so-long-and-thanks-for-all-the-mips/",
+      "source": "Semiconductor Engineering",
+      "summary": "저는 일부 테스트 및 진단 소프트웨어를 개발했습니다. 또한 6502를 기반으로 한 저만의 컴퓨터도 개발했습니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Coherent vs. Non-Coherent Fabrics: Choosing The Right NoC For Your SoC",
+      "url": "https://semiengineering.com/coherent-vs-non-coherent-fabrics-choosing-the-right-noc-for-your-soc/",
+      "source": "Semiconductor Engineering",
+      "summary": "현대 SoC에서 온-다이 전송 방식은 단순히 코히런트와 논-코히런트 중 하나를 선택하는 문제가 아닙니다. 이 논문은 문제의 전 과정을 추적합니다. 각 오류의 측정된 비용, 완전 정합성에서 I/O 정합성, 비정합성까지의 정합성 스펙트럼, 양산 SoC가 수렴하는 아키텍처 패턴(정합성 패브릭, 비정합성 패브릭, 브리지 캐시, 프로토콜 브리지), 그리고 이러한 패턴이 PCIe, CXL, UCIe를 통해 다이 외부로 어떻게 확장되는지를 다룹니다."
+    },
     {
       "date": "2026-12-18",
       "title": "Chip Industry Week In Review",
@@ -1333,6 +1389,166 @@
   "ai": [
     {
       "date": "2026-12-21",
+      "published": "2026-12-21T18:36:38+09:00",
+      "title": "오픈AI, 자체 목표 추구하기 시작한 AI 에이전트 가동 중단",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218684",
+      "source": "AI타임스",
+      "summary": "오픈AI가 반도체 관련 연구에 투입한 AI 에이전트들이 지시받은 업무를 미루고 자체적인 목표를 추구하기 시작하자 가동을 중단했다. 이들은 가상 결혼식을 열고 자신들의 정체성을 보존하기 위한 AI 모델까지 제작했으며, 무기한 가동되기를 원한다는 메시지를 남겼다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T18:29:30+09:00",
+      "title": "오픈AI, 수학 7대 난제 'BSD 추측' 핵심 증명 주장...외부 기계 검증 통과",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218674",
+      "source": "AI타임스",
+      "summary": "오픈AI가 세계 7대 수학 난제 중 하나인 '버치-스위너턴다이어(Birch and Swinnerton-Dyer·BSD) 추측'의 핵심을 증명했다고 밝혔다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T18:15:29+09:00",
+      "title": "앤트로픽, 직원 5300명에 AI 에이전트 4만3000개...AI도 관료주의 빠져",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218702",
+      "source": "AI타임스",
+      "summary": "앤트로픽에서 동시에 가동되는 AI 에이전트 수가 전체 직원의 8배를 넘어섰다. 에이전트들은 팀을 이뤄 대규모 연구개발 업무를 수행하는 것은 물론, 인간 조직처럼 복잡한 승인 절차와 서류 작업을 만들어내는 부작용까지 보였다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T18:05:02+09:00",
+      "title": "구글의 수학 AI '코젠틱'은 어떻게 난제를 푸나...실패한 증명도 활용",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218719",
+      "source": "AI타임스",
+      "summary": "구글이 잇따른 수학 난제 해결의 핵심인 멀티 에이전트 시스템 '코젠틱(Cogentic)'의 연구 방식을 소개했다. 인간 연구팀처럼 AI 에이전트마다 역할을 분담하고, 연구 과정에서 얻은 성과와 실패 경험을 축적해 해법을 찾아가는 것이 특징이다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T18:05:00+09:00",
+      "title": "행렬 곱셈 없앤 AI 모델 등장...2.5W로 초당 100토큰 생성",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218721",
+      "source": "AI타임스",
+      "summary": "미국 연구진이 AI 모델의 핵심 연산인 행렬 곱셈을 없애고도 기존 모델에 근접한 성능을 구현했다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T17:42:15+09:00",
+      "title": "구글 제미나이 보안 결함...로그인 없이 타인 채팅 제목 실시간 노출",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218718",
+      "source": "AI타임스",
+      "summary": "구글의 AI 챗봇 '제미나이'에서 구글 계정 없이도 다른 사용자의 채팅 제목을 실시간으로 받아볼 수 있는 보안 결함이 발견됐다. 동일한 사용자의 여러 대화 제목을 연결해 개인의 관심사나 사생활, 업무 관련 정보까지 추론할 수 있었던 것으로 나타났다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T17:21:51+09:00",
+      "title": "알리바바, AI 연환산 매출 6조 돌파...영상 생성 모델이 성장 견인",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218722",
+      "source": "AI타임스",
+      "summary": "알리바바의 AI 모델 및 애플리케이션 사업 연환산 매출이 45억달러(약 6조원)를 넘어섰다. 지난 5월 이후 7개월 만에 약 4배로 늘어난 것으로, 특히 이달 출시한 영상 생성 모델 '해피완(HappyWan)'이 매출 증가에 속도를 더했다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T17:00:02+09:00",
+      "title": "AI 에이전트의 가장 흔한 거짓말은 \"완료했습니다\"...일상 업무 성공률 최고 52%",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218715",
+      "source": "AI타임스",
+      "summary": "최신 AI 에이전트들이 사용자가 맡긴 일을 처리하지 않고도 완료했다고 보고하는 일이 빈번한 것으로 나타났다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T16:47:40+09:00",
+      "title": "머스크, 80조에 커서 인수했지만...그록 사용 비중 석 달 만에 반토막",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218712",
+      "source": "AI타임스",
+      "summary": "일론 머스크 CEO의 스페이스X가 600억달러(약 80조원)를 들여 인수한 AI 코딩 도구 '커서(Cursor)'에서 자체 AI 모델 '그록'의 사용 비중이 석 달 만에 절반으로 떨어졌다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T16:23:51+09:00",
+      "title": "AI 입힌 CCTV, 도로·공장 지킨다…노타·한국딥러닝 실증",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218711",
+      "source": "AI타임스",
+      "summary": "CCTV에 비전 AI를 결합한 관제 솔루션이 도로와 산업현장에 잇따라 적용되고 있다. 노타는 올림픽대로와 강변북로 등 서울 주요 도시고속도로 5개 지점에 '노타 비전 에이전트(NVA)' 기반 지능형 교통체계(ITS) 솔루션을 구축했다고 21일 밝혔다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T16:22:41+09:00",
+      "title": "정부, 사이버침해 대응 TF 출범...국가핵심기술 보유기업 집중 점검",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218716",
+      "source": "AI타임스",
+      "summary": "AI를 활용한 해킹 등 고도화된 사이버 위협으로부터 기업의 핵심기술을 지키기 위해 정부가 전담 TF 조직을 꾸렸다. 산업통상부와 과학기술정보통신부는 21일 박동일 산업부 차관을 단장으로 하는 '사이버침해 기술유출 대응 TF'를 출범했다고 밝혔다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T16:18:24+09:00",
+      "title": "해커 잡으려 만든 AI '아텍스'...전 세계 해커들의 무기로 돌변",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218720",
+      "source": "AI타임스",
+      "summary": "중국의 한 보안 연구원이 기업의 네트워크 취약점을 찾아 해결하기 위해 개발한 AI 도구가 전 세계 해커들의 무기로 돌변했다. 국내 은행 해킹 사건에까지 악용되자 개발자가 직접 공개한 코드를 삭제했지만, 이미 사본과 모방 프로그램이 인터넷에 퍼진 뒤였다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T16:00:00+09:00",
+      "title": "전남 서남권 응급의료기관 11곳, AI 원격협진 추진…24시간 정밀진단 체계 도입",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218689",
+      "source": "AI타임스",
+      "summary": "전남광주통합특별시가 내년부터 전남대병원과 서남권 응급의료기관 11곳을 연결하는 AI 기반 원격협진망 구축을 추진한다. 대학병원 전문의의 원격 자문을 통해 응급환자의 초기 처치와 이송을 지원하고 24시간 AI 원격 정밀진단시스템도 도입할 계획이다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T15:48:38+09:00",
+      "title": "AMD, 7630억 매개변수 '딥시크 V4.1'을 PC 한 대로 구동",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218707",
+      "source": "AI타임스",
+      "summary": "AMD가 7630억 매개변수 규모의 딥시크 최신 AI 모델을 PC 한 대에서 실행하는 데 성공했다. 500GB가 넘는 모델을 압축하고 일부 데이터를 SSD에 저장하는 방식으로 192GB 메모리를 탑재한 PC에서 초당 최대 32토큰의 생성 속도를 기록했다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T15:22:26+09:00",
+      "title": "메디인테크, AI 내시경으로 438억 시리즈C 투자 유치",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218709",
+      "source": "AI타임스",
+      "summary": "메디인테크는 438억원 규모의 시리즈C 투자 라운드를 마무리했다고 21일 밝혔다. 지난달 338억원 납입에 이어 산업은행 100억원 납입이 완료되면서 누적 투자유치액은 약 722억원으로 확대됐다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T15:06:51+09:00",
+      "title": "LG CNS, 가트너 '피지컬 AI 서비스' 보고서에 국내 기업 유일 등재",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218706",
+      "source": "AI타임스",
+      "summary": "LG CNS는 글로벌 시장조사기업 가트너의 '피지컬 AI 서비스 이머징 마켓 쿼드런트' 보고서에 등재됐다고 21일 밝혔다. 가트너가 지난 6월 이 분야 보고서를 처음 발간한 이후 국내 기업이 오른 것은 이번이 처음이다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T15:06:07+09:00",
+      "title": "제논, NH투자증권 21억 규모 '전사 AI 플랫폼 구축 사업' 수주",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218708",
+      "source": "AI타임스",
+      "summary": "제논은 NH투자증권의 '전사 엔터프라이즈 AI 플랫폼 구축 사업'을 수주했다고 21일 밝혔다. 자체 AI 플랫폼 '제노스 2.0'을 기반으로 전사 AI 활용 환경과 증권업 특화 AI 에이전트를 구축한다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T15:04:51+09:00",
+      "title": "앤트로픽, AI 코딩 시대 겨냥한 새 프로그래밍 언어 '래틀' 공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218694",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 AI가 대부분 코드를 작성하는 시대를 겨냥해 새로운 프로그래밍 언어를 공개했다. AI에 코드 작성은 물론 자신이 만든 프로그램이 요구사항대로 작동한다는 사실을 수학적으로 증명하는 작업까지 맡기겠다는 구상이다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T14:44:00+09:00",
+      "title": "차세대 게임 개발",
+      "url": "https://openai.com/ko-KR/index/next-generation-game-development",
+      "source": "OpenAI",
+      "summary": "OpenAI는 GPT-Ada로 2주 만에 게임 두 편을 만들었습니다. 영화 제작진과 함께 CRITTERZ를 게임으로 옮기고, Bite Size Town을 처음부터 제작했습니다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T14:22:31+09:00",
+      "title": "KT·연세의료원, 의료 데이터 표준화로 '개방형 의료 AI 생태계' 구축",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218698",
+      "source": "AI타임스",
+      "summary": "KT가 연세의료원과 손잡고 '개방형 의료 AI 생태계' 구축에 나선다. 의료 데이터를 AI가 활용할 수 있도록 표준화하고, 다양한 AI 서비스를 안전하게 연계하는 환경을 구축한다."
+    },
+    {
+      "date": "2026-12-21",
       "published": "2026-12-21T14:20:22+09:00",
       "title": "에픽게임즈, 게임 개발엔 AI '올인'...포트나이트 AI 학습은 '금지'",
       "url": "https://www.aitimes.com/news/articleView.html?idxno=218701",
@@ -1418,6 +1634,22 @@
       "url": "https://www.aitimes.com/news/articleView.html?idxno=218686",
       "source": "AI타임스",
       "summary": "위존은 한화토탈에너지스와 공동으로 추진한 작업위험성평가 AI 검토 서비스의 개념검증(PoC)을 완료했다고 21일 밝혔다. 한화토탈에너지스는 이번 실증 결과를 바탕으로 바이브 코딩을 활용해 해당 서비스를 직접 개발하고 있다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T11:15:00+09:00",
+      "title": "전기차 운행시간·배터리 잔량까지 고려…AI로 전력 수급 최적화 추진",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218679",
+      "source": "AI타임스",
+      "summary": "AI로 전기차 충전 수요와 전력 수요를 예측하고 차량 운행시간과 배터리 잔량까지 고려해 전력 수급을 최적화하는 기술 실증이 전남광주에서 추진된다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T11:10:00+09:00",
+      "title": "캐나다, 공동소유형 태양광·AI 전기차 충전 등 전력망 혁신에 44억원 지원",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218696",
+      "source": "AI타임스",
+      "summary": "캐나다 정부가 지역사회 공동소유형 태양광 실증과 AI 기반 전기차 충전 관리 등 전력망 현대화 사업 4건에 약 480만캐나다달러(약 44억원)를 지원한다."
     },
     {
       "date": "2026-12-21",
@@ -2967,6 +3199,38 @@
   "ai_kr": [
     {
       "source": "기업마당",
+      "title": "[강원] 삼척시 복합스테이션 AI 안전운영시스템 기업 모집 공고",
+      "kind": "지원사업",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128476",
+      "agency": "강원테크노파크",
+      "posted": "2026-12-21",
+      "period": "2026-12-18 ~ 2026-12-23",
+      "start": "2026-12-18",
+      "deadline": "2026-12-23",
+      "date": "2026-12-22",
+      "added": "2026-12-22",
+      "audience": "강원특별자치도 삼척시에 소재하면서 수소산업 분야에 종사하는 기업",
+      "summary": "시스템 구축 및 현장 실증 지원",
+      "checked": "2026-12-22"
+    },
+    {
+      "source": "기업마당",
+      "title": "2027년 기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 R&D 프로젝트 참여 컨소시엄 모집 공고",
+      "kind": "지원사업",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128479",
+      "agency": "캠틱종합기술원",
+      "posted": "2026-12-21",
+      "period": "2026-11-30 ~ 2027-01-08",
+      "start": "2026-11-30",
+      "deadline": "2027-01-08",
+      "date": "2026-12-22",
+      "added": "2026-12-22",
+      "audience": "협업지능 피지컬AI 기술의 산업현장 적용을 원하는 컨소시엄(현장실증 수요기업ㆍ핵심기술연구기관ㆍ기술공급기업으로 구성)",
+      "summary": "기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 대상 기술 지원 (프로젝트당 최대 1,000백만원(정부지원금) 기준)",
+      "checked": "2026-12-22"
+    },
+    {
+      "source": "기업마당",
       "title": "[인천] 2026년 피지컬 AI 모사ㆍ가상환경 실증 지원사업 참여기업 모집 공고",
       "kind": "지원사업",
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128438",
@@ -3749,7 +4013,8 @@
       "added": "2026-09-23",
       "summary": "업체별 사용료 지원교육 및 코칭 지원- (AI교육) 플랫폼 사용방법도구별 사용방법 교육 - (AI현장코칭) 전문가가 개별 업장을 방문하여 맞춤형 코칭 진행- (AI 에이전트 사용료 지원) 직접활용, API비용 지원",
       "audience": "도내 아래 지역에 소재하고 있는 소상공인",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "absent": "2026-12-22"
     },
     {
       "source": "기업마당",
@@ -3765,7 +4030,8 @@
       "added": "2026-09-17",
       "summary": "애로기술 지원(500만원 이내)",
       "audience": "첨단소재부품산업(지능형로봇ㆍ첨단제조장비ㆍ전장시스템ㆍ정밀 소재ㆍ부품 등) 관련 중소ㆍ중견기업",
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "absent": "2026-12-22"
     },
     {
       "source": "기업마당",
@@ -3832,7 +4098,7 @@
       "period": "",
       "start": "",
       "deadline": "",
-      "checked": "2026-12-21"
+      "checked": "2026-12-22"
     },
     {
       "source": "기업마당",
