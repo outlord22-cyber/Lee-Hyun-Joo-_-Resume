@@ -1,50 +1,54 @@
 {
   "jobs": {
-    "state": "ok",
-    "attempted_at": "2026-12-22T23:02:30+09:00",
-    "checked_at": "2026-12-22T23:02:30+09:00",
+    "state": "partial",
+    "attempted_at": "2026-12-23T08:06:42+09:00",
+    "checked_at": "2026-12-23T08:06:42+09:00",
     "changed_at": "2026-12-22T23:02:30+09:00",
-    "added": 1,
-    "missed": [],
+    "added": 0,
+    "missed": [
+      "Applied Materials",
+      "잡코리아"
+    ],
     "pending": 0
   },
   "training": {
-    "state": "ok",
-    "attempted_at": "2026-12-22T23:02:30+09:00",
-    "checked_at": "2026-12-22T23:02:30+09:00",
+    "state": "partial",
+    "attempted_at": "2026-12-23T08:06:42+09:00",
+    "checked_at": "2026-12-23T08:06:42+09:00",
     "changed_at": "2026-12-22T00:15:32+09:00",
     "added": 0,
-    "missed": [],
+    "missed": [
+      "IDEC 반도체설계교육센터"
+    ],
     "pending": 0
   },
   "tech": {
-    "state": "ok",
-    "attempted_at": "2026-12-22T23:02:30+09:00",
-    "checked_at": "2026-12-22T23:02:30+09:00",
+    "state": "partial",
+    "attempted_at": "2026-12-23T08:06:42+09:00",
+    "checked_at": "2026-12-23T08:06:42+09:00",
     "changed_at": "2026-12-22T23:02:30+09:00",
-    "added": 6,
-    "missed": [],
+    "added": 0,
+    "missed": [
+      "PR Newswire"
+    ],
     "pending": 0
   },
   "ai": {
     "state": "ok",
-    "attempted_at": "2026-12-22T23:02:30+09:00",
-    "checked_at": "2026-12-22T23:02:30+09:00",
-    "changed_at": "2026-12-22T23:02:30+09:00",
-    "added": 36,
+    "attempted_at": "2026-12-23T08:06:42+09:00",
+    "checked_at": "2026-12-23T08:06:42+09:00",
+    "changed_at": "2026-12-23T08:06:42+09:00",
+    "added": 3,
     "missed": [],
     "pending": 0
   },
   "ai_kr": {
-    "state": "partial",
-    "attempted_at": "2026-12-22T23:02:30+09:00",
-    "checked_at": "2026-12-22T23:02:30+09:00",
-    "changed_at": "2026-12-22T00:15:32+09:00",
-    "added": 0,
-    "missed": [
-      "기업마당 교육",
-      "기업마당 지원사업"
-    ],
+    "state": "ok",
+    "attempted_at": "2026-12-23T08:06:42+09:00",
+    "checked_at": "2026-12-23T08:06:42+09:00",
+    "changed_at": "2026-12-23T08:06:42+09:00",
+    "added": 1,
+    "missed": [],
     "pending": 0
   }
 }

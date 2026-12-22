@@ -1458,6 +1458,14 @@
   ],
   "ai": [
     {
+      "date": "2026-12-23",
+      "published": "2026-12-23T04:00:00+09:00",
+      "title": "GPT-6.3 Astra로 더 똑똑해진 새로운 금융 서비스용 ChatGPT",
+      "url": "https://openai.com/ko-KR/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "summary": "GPT-6.3 Astra로 새로워진 금융 서비스용 ChatGPT를 만나보세요."
+    },
+    {
       "date": "2026-12-22",
       "published": "2026-12-22T19:00:00+09:00",
       "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
@@ -1728,6 +1736,14 @@
       "url": "https://www.aitimes.com/news/articleView.html?idxno=218739",
       "source": "AI타임스",
       "summary": "영국 에너지 기술 스타트업 스카이(SKAIY)가 인공지능(AI) 기반 태양광 발전량 예측 기술의 사업화를 위해 240만파운드(약 41억원) 규모의 투자를 유치했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T09:00:00+09:00",
+      "title": "OpenAI 캐나다 사무소 개설",
+      "url": "https://openai.com/ko-KR/index/opening-an-openai-office-in-canada",
+      "source": "OpenAI",
+      "summary": "OpenAI가 토론토에 사무소를 열고 현지 인재를 채용합니다."
     },
     {
       "date": "2026-12-22",
@@ -2032,6 +2048,14 @@
       "url": "https://openai.com/ko-KR/index/introducing-gpt-6-2-cyber",
       "source": "OpenAI",
       "summary": "취약점 연구와 바이너리 리버스 엔지니어링을 위한 OpenAI의 최신 사이버 보안 모델 GPT-6.2 Cyber를 만나보세요. Daybreak Red를 통해 먼저 이용할 수 있습니다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T09:00:00+09:00",
+      "title": "GPT-6.3로 정답을 찾는 데 필요한 단계를 40% 줄인 Hebbia",
+      "url": "https://openai.com/ko-KR/business/customer-stories/hebbia-gpt-6-3-astra",
+      "source": "OpenAI",
+      "summary": "Hebbia는 GPT-6.3 Astra를 활용해 거래 담당팀이 수치를 취합하는 시간을 줄이고 그 의미를 판단하는 데 더 많은 시간을 쓸 수 있도록 돕습니다."
     },
     {
       "date": "2026-12-20",
@@ -3581,6 +3605,23 @@
   "ai_kr": [
     {
       "source": "기업마당",
+      "title": "[전국] 인천디자인교육센터 1월 AI 기반 디자인 전략 기획 실무 교육생 모집 안내",
+      "kind": "교육",
+      "url": "https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000070001",
+      "agency": "인천테크노파크",
+      "posted": "2026-12-22",
+      "schedule": "2027-01-12 ~ 2027-01-12",
+      "location": "인천",
+      "date": "2026-12-23",
+      "added": "2026-12-23",
+      "summary": "인천디자인교육센터에서 디자인 산업군 종사자들의 직무능력 향상을 위해 1월 AI 기반 디자인 전략 기획 실무 교육의 교육생 모집합니다.",
+      "period": "2026-12-22 ~ 2027-01-08",
+      "start": "2026-12-22",
+      "deadline": "2027-01-08",
+      "checked": "2026-12-23"
+    },
+    {
+      "source": "기업마당",
       "title": "[강원] 삼척시 복합스테이션 AI 안전운영시스템 기업 모집 공고",
       "kind": "지원사업",
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128476",
@@ -4480,7 +4521,7 @@
       "period": "",
       "start": "",
       "deadline": "",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
     },
     {
       "source": "기업마당",
