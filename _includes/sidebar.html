@@ -1,3 +1,4 @@
+<a class="skip-link" href="#main-content">본문 바로가기</a>
 <aside aria-label="포트폴리오 메뉴" class="sidebar">
 <div class="nav-bar">
 <a class="identity" href="{{ "/" | relative_url }}#overview"><strong>이현주</strong><span>Semiconductor Process Engineer</span></a>
@@ -59,7 +60,8 @@
       button.focus();
     }
   });
-  mobile.addEventListener('change', () => setOpen(false));
+  if (mobile.addEventListener) mobile.addEventListener('change', () => setOpen(false));
+  else mobile.addListener(() => setOpen(false));
   window.addEventListener('pageshow', () => setOpen(false));
 
   document.addEventListener('DOMContentLoaded', () => {

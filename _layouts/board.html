@@ -13,7 +13,7 @@
 <body{% if page.particle_test %} class="particle-test-page"{% endif %}{% if page.size_ai %} class="size-ai-page"{% endif %}>
 <div class="layout">
   {% include sidebar.html %}
-  <main class="main board-page">
+  <main id="main-content" tabindex="-1" class="main board-page{% if page.alert_board %} notice-page{% endif %}">
     {% unless page.daily %}<header class="intro"><h1>{{ page.title | escape }}</h1></header>{% endunless %}
     {% if page.alert_board %}{% include board-check.html %}{% endif %}
     {{ content }}

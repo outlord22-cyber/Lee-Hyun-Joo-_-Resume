@@ -20,7 +20,7 @@ layout: null
 <body>
 <div class="layout">
 {% include sidebar.html %}
-<main class="main">
+<main id="main-content" tabindex="-1" class="main">
 <header class="intro" id="overview">
 <div class="focus-top"><div class="eyebrow">ENGINEERING PORTFOLIO</div>
 <div class="intro-links">
@@ -28,8 +28,31 @@ layout: null
   <a href="{{ '/en.html' | relative_url }}" lang="en" hreflang="en">English ↗</a>
 </div></div>
 <div role="status" class="focus-feedback"></div>
-<h1>이현주</h1>
-<p class="role">Semiconductor Process Engineer</p>
+<div class="profile-heading">
+<div><h1>이현주</h1>
+<p class="role">Semiconductor Process Engineer</p></div>
+<svg class="wafer" aria-hidden="true" viewBox="0 0 180 110" fill="none">
+  <defs>
+    <linearGradient id="silicon" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#173d37"/><stop offset=".38" stop-color="#418479"/>
+      <stop offset=".58" stop-color="#b0d9c9"/><stop offset=".8" stop-color="#52818e"/><stop offset="1" stop-color="#234642"/>
+    </linearGradient>
+    <pattern id="dies" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <path d="M0 12V0H12" stroke="#fcfcfa" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <g stroke="#98b5ab" stroke-width=".8">
+    <ellipse cx="90" cy="58" rx="87" ry="45" stroke-dasharray="2 4"/>
+    <path d="M0 58h180M90 3v105"/>
+  </g>
+  <g transform="translate(90 51) scale(1 .55)">
+    <circle r="73" cy="11" fill="#1b453d"/>
+    <circle r="73" cy="6" fill="#78a399" stroke="#fcfcfa" stroke-width="2"/>
+    <circle r="73" fill="url(#silicon)"/>
+    <circle r="72" fill="url(#dies)" stroke="#215449" stroke-width="2"/>
+  </g>
+</svg>
+</div>
 <p class="summary">{{ site.data.profile.summary | escape }}</p>
 {% include focus.html %}
 <section class="highlights" id="highlights" aria-labelledby="highlights-title">

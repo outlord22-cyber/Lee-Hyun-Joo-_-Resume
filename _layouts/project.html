@@ -10,7 +10,7 @@
 <body>
 <div class="layout">
 {% include sidebar.html %}
-<main class="main project-content process-{{ page.url | split: '/' | last | remove: '.html' | escape }}">
+<main id="main-content" tabindex="-1" class="main project-content process-{{ page.url | split: '/' | last | remove: '.html' | escape }}">
 <a class="back" href="../index.html#career">주요 경력으로 돌아가기</a>
 <header><h1>{{ page.display_title | default: page.title | escape }}</h1><p class="gas">{{ page.gas | escape }}</p><time>{{ page.period | escape }}</time></header>
 {% include case-summary.html %}
