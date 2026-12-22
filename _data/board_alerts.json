@@ -1,6 +1,13 @@
 {
   "jobs": [
     {
+      "date": "2026-12-22",
+      "title": "Process Engineer for KTC R&D Center [Inclusive Hiring]",
+      "url": "https://opportunities.lamresearch.com/job/Yongin-Process-Engineer-for-KTC-R&D-Center-Inclusive-Hiring-KR-Y/1460563800/",
+      "source": "Lam Research",
+      "summary": "Lam Research의 Yongin, KR-Yongin-03, KR 근무 공고입니다. 공고에서 다루는 업무·기술은 공정 개발·개선, 데이터 분석, 고객 데모 평가입니다."
+    },
+    {
       "date": "2026-12-19",
       "title": "Field Process Engineer 4",
       "url": "https://opportunities.lamresearch.com/job/Icheon-Field-Process-Engineer-4-KR-I/1452481400/",
@@ -608,6 +615,20 @@
       "url": "https://semiengineering.com/coherent-vs-non-coherent-fabrics-choosing-the-right-noc-for-your-soc/",
       "source": "Semiconductor Engineering",
       "summary": "현대 SoC에서 온-다이 전송 방식은 단순히 코히런트와 논-코히런트 중 하나를 선택하는 문제가 아닙니다. 이 논문은 문제의 전 과정을 추적합니다. 각 오류의 측정된 비용, 완전 정합성에서 I/O 정합성, 비정합성까지의 정합성 스펙트럼, 양산 SoC가 수렴하는 아키텍처 패턴(정합성 패브릭, 비정합성 패브릭, 브리지 캐시, 프로토콜 브리지), 그리고 이러한 패턴이 PCIe, CXL, UCIe를 통해 다이 외부로 어떻게 확장되는지를 다룹니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Just One DRAM Chip Is Enough! Longsys Launches Its First LPDIMM™, Bringing Low-Power, High-Bandwidth Memory to Edge AI Devices",
+      "url": "https://www.prnewswire.com/news-releases/just-one-dram-chip-is-enough-longsys-launches-its-first-lpdimm-bringing-low-power-high-bandwidth-memory-to-edge-ai-devices-302972860.html",
+      "source": "PR Newswire",
+      "summary": "Longsys(301308.SZ/09976.HK)가 오늘 SODIMM 호환 폼 팩터의 플러그형 LPDDR5/5X 메모리 모듈인 첫 번째 LPDIMM™을 출시했습니다."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Energy-Reliability Tradeoffs In Ultra-Low-Voltage CMOS Circuits For AI Inference (MIT)",
+      "url": "https://semiengineering.com/energy-reliability-tradeoffs-in-ultra-low-voltage-cmos-circuits-for-ai-inference-mit/",
+      "source": "Semiconductor Engineering",
+      "summary": "AI 모델은 초저전압, 신뢰할 수 없을 정도로 불안정한 디지털 프로세서로 인해 발생하는 오류를 효율적으로 보정할 수 있습니다. 이 연구는 이 새로운 유형의 하드웨어에 내재된 에너지-신뢰성 트레이드오프에 대한 완전한 물리적 이론을 개발하여 시스템 설계의 문을 열어줍니다. CMOS 전압 스케일링의 한계에서 에너지-신뢰성 간의 상충 관계.\" arXiv 프리프린트 arXiv:2612.29625 (2026). https://doi.org/10.48550/arXiv.2612.29625."
     },
     {
       "date": "2026-12-18",
@@ -1387,6 +1408,30 @@
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T06:52:30+09:00",
+      "title": "오픈AI, 미공개 내부 모델 'GPT-에이다' 기업에 제한 개방",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218727",
+      "source": "AI타임스",
+      "summary": "오픈AI가 반도체 설계와 로봇 제어, 게임 개발, 과학 연구 능력을 대폭 강화한 최고 성능 모델 'GPT-에이다(GPT-Ada)'를 선보였다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T05:56:20+09:00",
+      "title": "앤트로픽, '오퍼스·소네트 5.6' 출시...성능 높이고 가격은 그대로",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218726",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 코딩과 과학 연구 능력을 크게 강화한 최신 AI 모델 2종을 출시, 자사의 최상위 모델인 '페이블 5.2'를 넘어서는 성능을 구현했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T04:42:21+09:00",
+      "title": "AI 시대 국내 일자리 명암...수혜 직종도 20대 후반 고용 10% 감소",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218725",
+      "source": "AI타임스",
+      "summary": "국내에서 AI와 함께 성장할 것으로 예상되는 직업군에서도 20대 후반 고용이 감소한 것으로 나타났다. 한국지능정보사회진흥원(NIA)은 21일 이 같은 내용의 '생성형 AI 이용 데이터 및 직업 유형별 고용 추이 분석' 보고서를 공개했다."
+    },
     {
       "date": "2026-12-21",
       "published": "2026-12-21T18:36:38+09:00",
@@ -3209,8 +3254,8 @@
       "deadline": "2026-12-23",
       "date": "2026-12-22",
       "added": "2026-12-22",
-      "audience": "강원특별자치도 삼척시에 소재하면서 수소산업 분야에 종사하는 기업",
       "summary": "시스템 구축 및 현장 실증 지원",
+      "audience": "강원특별자치도 삼척시에 소재하면서 수소산업 분야에 종사하는 기업",
       "checked": "2026-12-22"
     },
     {
@@ -3225,8 +3270,8 @@
       "deadline": "2027-01-08",
       "date": "2026-12-22",
       "added": "2026-12-22",
-      "audience": "협업지능 피지컬AI 기술의 산업현장 적용을 원하는 컨소시엄(현장실증 수요기업ㆍ핵심기술연구기관ㆍ기술공급기업으로 구성)",
       "summary": "기술확산형 협업지능 피지컬AI 연구개발사업 현장실증 대상 기술 지원 (프로젝트당 최대 1,000백만원(정부지원금) 기준)",
+      "audience": "협업지능 피지컬AI 기술의 산업현장 적용을 원하는 컨소시엄(현장실증 수요기업ㆍ핵심기술연구기관ㆍ기술공급기업으로 구성)",
       "checked": "2026-12-22"
     },
     {
