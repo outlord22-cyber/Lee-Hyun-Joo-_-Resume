@@ -8,6 +8,13 @@
       "summary": "Lam Research의 Yongin, KR-Yongin-03, KR 근무 공고입니다. 공고에서 다루는 업무·기술은 공정 개발·개선, 데이터 분석, 고객 데모 평가입니다."
     },
     {
+      "date": "2026-12-22",
+      "title": "[ASE Cheonan] 반도체 후공정 Process Engineer 채용",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50579205",
+      "source": "잡코리아",
+      "summary": "에이에스이천안 주식회사 · 충남 천안시 · 경력 · 대졸 이상 · 2027.01.22 마감"
+    },
+    {
       "date": "2026-12-19",
       "title": "Field Process Engineer 4",
       "url": "https://opportunities.lamresearch.com/job/Icheon-Field-Process-Engineer-4-KR-I/1452481400/",
@@ -567,6 +574,48 @@
     }
   ],
   "tech": [
+    {
+      "date": "2026-12-22",
+      "title": "Monotonic Machine Learning Improves Full-Chip Inverse Lithography",
+      "url": "https://semiengineering.com/monotonic-machine-learning-improves-full-chip-inverse-lithography/",
+      "source": "Semiconductor Engineering",
+      "summary": "이 기술은 웨이퍼 결과를 개선할 수 있지만, 전체 칩에서 실행하려면 상당한 계산이 필요합니다. 리타기팅은 리소그래피 및 에칭 후의 결과물을 보정하기 위해 의도된 설계 형상을 조정하며, 전통적으로 수작업으로 개발된 규칙 테이블에 의존해 왔습니다. 패턴 상호작용이 더욱 복잡해짐에 따라 이러한 규칙 테이블을 유지보수하는 것이 점점 더 어려워지고 있습니다."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "2026 In Review: Faster Design, Harder To Trust",
+      "url": "https://semiengineering.com/2026-in-review-faster-design-harder-to-trust/",
+      "source": "Semiconductor Engineering",
+      "summary": "다중물리 및 AI 기반 도구를 통해 칩을 설계하고 제작하는 것이 더 쉬워졌지만, 더 엄격한 형식 검증과 보안에 대한 심도 있는 집중이 필요했습니다. AI는 코드 및 RTL 작성에서 증명 작성으로 전환되었으며, 2년 전 14%였던 퍼스트 실리콘 성공률은 5%로 하락했습니다."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "A Link Is Not Architecture",
+      "url": "https://semiengineering.com/a-link-is-not-architecture/",
+      "source": "Semiconductor Engineering",
+      "summary": "각 경계를 독립적으로 처리하면 통합 및 검증 작업이 증가하고, 성능 관리가 복잡해지며, 칩릿 재사용의 실질적인 가치가 감소합니다. 이를 통해 재사용 가능한 구성 요소 세트가 점점 늘어남에 따라 발생하는 조립 작업의 엔지니어링 작업량과 복잡성을 줄일 수 있습니다."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Can AI Capture Chip Design Expertise?",
+      "url": "https://semiengineering.com/can-ai-capture-chip-design-expertise/",
+      "source": "Semiconductor Engineering",
+      "summary": "AI는 완성품과 출시 시점 모두에서 엄청난 최적화 잠재력을 제공하지만, 전문가를 대체할 수 있을까요? AI 전문가가 칩 설계 팀과 긴밀히 협력하면 해당 지식을 안전하게 포착하고 해당 엔지니어들이 실제로 일하는 방식에 맞춰 AI를 설계하는 데 도움을 줄 수 있습니다."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "AI Interconnect: Scale-Up Vs. Scale-Out Explained",
+      "url": "https://semiengineering.com/ai-interconnect-scale-up-vs-scale-out-explained/",
+      "source": "Semiconductor Engineering",
+      "summary": "에이전트 간의 통신이 반드시 가장 까다로운 가속기 상호 연결 요구 사항을 유발하는 것은 아닙니다. 이러한 요구 사항은 스케일 업 및 스케일 아웃 네트워킹이라는 두 가지 상호 보완적인 접근 방식을 필요로 합니다."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Physics Matters More In AI-Driven EDA",
+      "url": "https://semiengineering.com/physics-matters-more-in-ai-driven-eda/",
+      "source": "Semiconductor Engineering",
+      "summary": "예를 들어, 에이전트는 새로운 평면도를 생성하고, 적절한 분석을 실행하고, 해당 평면도가 전력 소비를 줄이거나 열적 거동을 개선하는지 여부를 확인할 수 있습니다. 머신 러닝은 수치 계산을 가속화하고 물리적 거동을 근사화하며 설계 탐색 과정에서 계산 비용이 많이 드는 시뮬레이션의 필요성을 줄일 수 있습니다."
+    },
     {
       "date": "2026-12-21",
       "title": "Just One DRAM Chip Is Enough! Longsys Launches Its First LPDIMM™, Bringing Low-Power, High-Bandwidth Memory to Edge AI Devices",
@@ -1410,6 +1459,278 @@
   "ai": [
     {
       "date": "2026-12-22",
+      "published": "2026-12-22T19:00:00+09:00",
+      "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+      "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+      "source": "MIT News",
+      "summary": "새로운 시스템은 변동하는 조건을 탐색하여 수소 전해조의 가동률을 높이거나 낮춰야 하는지 결정함으로써 재료의 열화를 최소화합니다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T18:08:06+09:00",
+      "title": "앤트로픽에 쏟아진 개발자 반발...코드 삭제 제안 역대 최다 반응",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218746",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 공개한 새로운 프로그래밍 언어의 코드 1327만줄을 모두 삭제하자는 제안이 깃허브에서 역대 최다 반응을 기록했다. 앤트로픽의 소프트웨어 사용 권한을 제한하는 라이선스까지 등장하는 등 최근 AI 연구 제한 정책을 둘러싼 개발자들의 반발이 이어지고 있다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T18:00:00+09:00",
+      "title": "앤트로픽, 내년 여름 RSI 본격화 예상...AI 자기개선 '속도 제한' 첫 시험",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218769",
+      "source": "AI타임스",
+      "summary": "앤트로픽 내부에서는 이르면 내년 여름 인간의 개입 없이 AI가 스스로 성능을 개선하는 '재귀적 자기개선(RSI)'이 상당한 수준에 도달할 것으로 예상하는 것으로 알려졌다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:47:31+09:00",
+      "title": "아마존, 외부 AI 에이전트에 상품 검색 첫 허용...결제는 자사 플랫폼에서",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218748",
+      "source": "AI타임스",
+      "summary": "외부 AI 에이전트의 접근을 차단해 온 아마존이 개인용 AI 비서 '인스팅트(Instinct)'와 첫 제휴를 맺었다. 외부 AI를 통한 상품 검색과 추천은 허용하되, 실제 구매와 결제는 자사 플랫폼에서 진행하도록 하는 방식이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:43:33+09:00",
+      "title": "클로드, 대화로 3D 물체 설계...시뮬레이션부터 실제 제작까지 지원",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218766",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 대화만으로 3D 물체를 설계하고 실제 제작에 필요한 파일까지 생성하는 기능을 선보였다. 전문적인 CAD(컴퓨터 지원 설계) 지식 없이도 원하는 물체의 설계와 수정, 물리 시뮬레이션, 3D 프린팅까지 진행할 수 있도록 지원한다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:37:26+09:00",
+      "title": "미스트랄, 음성 모델 '복스트랄 3.1' 출시...성능 높이고 가격 유지",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218768",
+      "source": "AI타임스",
+      "summary": "미스트랄 AI가 다국어 음성 인식 정확도와 음성 생성 품질을 높인 '복스트랄 3.1(Voxtral 3.1)'을 출시했다. 음성 생성 모델은 일레븐랩스의 최신 모델과 비슷한 성능을 약 6분의 1 가격에 제공한다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:22:36+09:00",
+      "title": "리플렉션, 기업에 사전 학습 모델 제공...맞춤형 AI 개발 지원",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218763",
+      "source": "AI타임스",
+      "summary": "미국 AI 스타트업 리플렉션 AI가 8390억 매개변수 규모의 대형 AI 모델을 일부 기업에 제공한다. 기업이 막대한 비용이 드는 사전 학습 과정 없이 자체 AI 모델을 개발하고, 가중치 소유권까지 확보할 수 있도록 지원하는 것이 특징이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:15:25+09:00",
+      "title": "AI 에이전트용 가짜 스킬 9000여개 발견...인기 순위 조작해 악성코드 유포",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218761",
+      "source": "AI타임스",
+      "summary": "AI 에이전트에 기능을 추가하는 스킬 공유 플랫폼에서 악성코드가 포함된 가짜 스킬 9000여개가 발견됐다. 공격자는 설치 횟수를 부풀려 인기 순위 상위에 노출하는 방식으로 이용자의 설치를 유도했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:07:12+09:00",
+      "title": "업스테이지도 해킹 피해...고객 정보 유출 \"재발 방지 최선\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218762",
+      "source": "AI타임스",
+      "summary": "업스테이지는 외부 해킹 공격으로 일부 고객의 개인정보 유출 사고가 발생해 차단 조치를 완료했다고 22일 밝혔다. 이번 해킹으로 유출된 것은 '콘솔' 가입 고객의 정보다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T17:04:02+09:00",
+      "title": "딥시크, 챗봇 유료화 추진...월 구독 대신 사용량만큼 과금",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218752",
+      "source": "AI타임스",
+      "summary": "딥시크가 무료로 제공해 온 웹과 모바일 챗봇에 처음으로 유료 서비스를 도입할 계획인 것으로 알려졌다. 경쟁사들이 월정액 구독제를 채택한 것과 달리 무료 이용을 유지하면서, 한도를 초과한 사용량에 따라 비용을 청구하는 방식이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T16:59:06+09:00",
+      "title": "쇼핑 결제도 AI 에이전트가, 광고는 AI 답변 속으로…KT나스미디어, 2027년 전망",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218771",
+      "source": "AI타임스",
+      "summary": "2027년에는 AI 에이전트가 상품 탐색을 넘어 결제까지 대행하고, 광고는 AI의 답변과 대화 속으로 들어갈 것이라는 전망이 나왔다. 보고서는 내년도 디지털 마케팅 시장의 핵심 키워드로 ‘크로스오버(Crossover)’를 제시했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T16:50:00+09:00",
+      "title": "딥시크, 하루 100조개 토큰 처리...저비용 AI 서비스 비결 공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218757",
+      "source": "AI타임스",
+      "summary": "딥시크가 하루 100조개 이상의 토큰을 처리하는 AI 인프라의 운영 현황을 공개했다. 이미 처리한 데이터의 연산 결과를 저장하고 재활용하는 방식으로 GPU 사용량과 추론 비용을 줄이고 있다는 설명이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T16:33:46+09:00",
+      "title": "피클, 알토스벤처스 등서 투자 유치…누적 1000억원",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218765",
+      "source": "AI타임스",
+      "summary": "AI 에이전트 '피클' 운영사인 피클이 알토스벤처스를 비롯한 국내외 투자사로부터 투자 유치에 성공했다고 22일 밝혔다. 초기 시드 투자 이후 누적 투자유치액은 총 약 7300만달러(약 1000억원) 규모에 달한다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T16:33:12+09:00",
+      "title": "피클, KT·LGU+와 잇달아 제휴...통신사 협력 확대",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218764",
+      "source": "AI타임스",
+      "summary": "플랫폼의 잇단 접속 제한으로 주목받았던 개인 AI 에이전트 업체 피클이 LG유플러스에 이어 KT와도 손잡았다. 국내 통신사 두 곳과 같은 날 업무협약을 체결하며 AI 인프라 확보와 서비스 확대에 나섰다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:42:05+09:00",
+      "title": "AI로 소 수정란 등급 판별…전남대, 농가 실증서 수태율 11.8% 개선",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218729",
+      "source": "AI타임스",
+      "summary": "전남대학교 연구진이 AI로 소 수정란의 발달단계와 품질등급을 자동 판별하는 기술을 개발해 농가 실증을 진행했다. 전남대에 따르면 전국 4개 권역에서 수정란 1049개를 생산하고 농가 이식을 진행한 결과 수태율이 약 11.8% 개선됐다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:40:27+09:00",
+      "title": "AI가 사이버 위협 대응 절차까지 짠다…KISA, 130억원 규모 사업화 성과",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218730",
+      "source": "AI타임스",
+      "summary": "한국인터넷진흥원(KISA)이 사이버 위협을 탐지·분석하고 보안관제 요원의 대응 이력을 학습해 대응 절차를 자동으로 생성·실행하는 AI 기술을 개발했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:37:49+09:00",
+      "title": "2027년 기업교육 예산 올해와 비슷...AI 교육 투자는 확대",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218759",
+      "source": "AI타임스",
+      "summary": "국내 기업들이 2027년 교육 예산은 대체로 유지하면서도 AI 교육 투자는 확대할 것으로 보인다. 기업교육 전문 휴넷은 최근 '2027 L&D 트렌드' 리포트를 통해 기업·기관 교육 담당자 633명을 대상으로 실시한 내년도 교육계획 설문조사 결과를 발표했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:26:02+09:00",
+      "title": "메타, 개인 AI끼리 연결하는 '뮤즈 네트워크' 출시...AI 간 상거래도 구상",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218760",
+      "source": "AI타임스",
+      "summary": "메타가 서로 다른 사용자의 AI 에이전트가 직접 대화하며 일정을 조율하고 공동 작업을 수행하는 기능을 선보였다. 가족과 친구의 AI 에이전트를 연결하는 것을 시작으로, 앞으로는 개인과 기업의 AI 에이전트 간 상거래까지 지원한다는 구상이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:05:00+09:00",
+      "title": "구글, AI 검색으로 방문자 감소 인정한 글 삭제...\"편집상 실수\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218755",
+      "source": "AI타임스",
+      "summary": "구글이 AI 검색으로 원본 웹사이트를 방문하는 이용자가 줄었다는 내용의 공식 블로그 게시물을 삭제했다. 그동안 AI 검색에 따른 트래픽 감소 주장을 반박해 온 구글은 해당 글이 편집상의 실수였다고 해명했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:02:45+09:00",
+      "title": "\"피클, 제일 싼 거 골라줘\" 안 통했다...가격보다 '신뢰' 먼저 봤다",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218744",
+      "source": "AI타임스",
+      "summary": "AI 쇼핑 비서는 최저가보다 배송 예정일과 반품비 등 구매 조건이 명확한 쇼핑몰을 우선 선택하는 것으로 나타났다. 플래티어는 AI 비서의 구매 패턴을 분석한 '국내 쇼핑몰 에이전틱 커머스 준비도 조사' 리포트를 발간했다고 22일 밝혔다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:01:57+09:00",
+      "title": "과기정통부, SKB 분할 조건부 인가…AI 인프라 기업 'SK호라이즌' 내년 2월 출범",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218753",
+      "source": "AI타임스",
+      "summary": "SK브로드밴드의 데이터센터·해저케이블 사업을 떼어내 AI 인프라 전문기업 'SK호라이즌'(가칭)을 세우는 분할안이 정부 인가를 받았다. 대신 SK브로드밴드는 향후 5년간 약 4조1700억원 이상을 통신망에 투자해야 한다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:01:21+09:00",
+      "title": "S2W, 한국MS와 AI 보안 협력...금융권 보안 허점 막는다",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218754",
+      "source": "AI타임스",
+      "summary": "S2W는 한국마이크로소프트(MS)와 국내 금융권의 AI 기반 사이버 공격 대응역량 강화를 위한 사업 협력을 추진한다고 22일 밝혔다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T15:01:04+09:00",
+      "title": "메타, 글자 없이 언어 학습한 AI 공개...음성 600만시간으로 훈련",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218756",
+      "source": "AI타임스",
+      "summary": "메타가 텍스트를 사용하지 않고 사람의 말만 듣고 단어와 문법, 문맥을 학습한 AI 모델을 공개했다. 애플도 최근 음성 전용 언어모델을 효율적으로 대형화하는 방법을 제시하는 등 텍스트를 거치지 않는 AI 개발이 활발해지고 있다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T14:17:16+09:00",
+      "title": "AI 공격에 사이버 보험금 청구 급증...에이전트 사고 보상도 난제",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218751",
+      "source": "AI타임스",
+      "summary": "AI를 활용한 사이버 공격이 늘면서 보험금 청구가 급증하고 있다. 여기에 AI 에이전트가 인간의 지시 없이 일으킨 사고는 책임 소재와 보상 범위조차 판단하기 어려워 보험업계가 기존 약관과 위험 평가 방식을 재검토하고 있다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T14:02:00+09:00",
+      "title": "한전기술지주, AI 데이터센터 800V 직류 배전 추진…실제 GPU 가동 검증한다",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218699",
+      "source": "AI타임스",
+      "summary": "한전기술지주가 AI 데이터센터의 전력 공급 과정에서 발생하는 에너지 손실을 줄이기 위해 800볼트(V) 직류 배전 기술의 사업화를 추진한다. 800V 직류 전력 공급 환경에서 실제 그래픽처리장치(GPU)를 가동해 상업 운전 가능성을 검증할 계획이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T13:59:08+09:00",
+      "title": "앤트로픽, '클로드 헌법' 개정...\"AI 일탈 발견하면 인간에 신고\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218738",
+      "source": "AI타임스",
+      "summary": "앤트로픽이 AI 모델의 행동 원칙을 담은 '클로드 헌법(Claude's Constitution)'을 개정했다. 앤트로픽은 21일(현지시간) 공식 블로그를 통해 지난 1월 발표한 클로드 헌법을 개정한 2.0 버전을 공개했다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T13:48:10+09:00",
+      "title": "미 의회, 반도체 수출통제 강화법 만장일치 통과...트럼프 서명만 남아",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218741",
+      "source": "AI타임스",
+      "summary": "미국 의회가 중국의 첨단 AI 반도체 확보를 막기 위한 수출통제 강화 법안을 만장일치로 통과시켰다. 첨단 반도체 수출에 대한 의회의 감독 권한을 강화하고 제조사의 제품 추적을 의무화하는 것은 물론, 동맹국의 반도체 제조 장비 수출 규제도 강화한다는 내용이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T13:45:00+09:00",
+      "title": "엔비디아의 17조 허깅페이스 인수, 미국·EU 반독점 심사대에",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218747",
+      "source": "AI타임스",
+      "summary": "엔비디아의 130억달러(약 17조원) 규모 허깅페이스 인수가 미국과 유럽연합(EU)의 반독점 심사 대상에 올랐다. AI 반도체 시장을 장악한 엔비디아가 세계 최대 오픈 모델 공유 플랫폼까지 확보하면 AI 생태계 전반에서 경쟁을 제한할 수 있다는 지적이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T12:37:13+09:00",
+      "title": "구글, '안티그래비티' 모바일 앱 출시...스마트폰으로 AI 코딩 제어",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218742",
+      "source": "AI타임스",
+      "summary": "구글이 AI 코딩 에이전트 '안티그래비티(Antigravity)'의 모바일 전용 앱을 출시했다. 한국에서도 무료로 이용할 수 있으며, PC를 켜두지 않고도 스마트폰에서 코딩 작업을 지시하고 진행 상황을 확인할 수 있다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T12:15:01+09:00",
+      "title": "오픈AI, '가치 공유' 사업 확대 추진...AI 사용료 넘어 성과 배분",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218731",
+      "source": "AI타임스",
+      "summary": "오픈AI가 AI를 활용해 고객 기업이 거둔 경제적 성과에 따라 수익을 나누는 사업 모델의 확대를 추진한다. 올해 초 차세대 수익원으로 제시한 '가치 공유(value sharing)' 전략을 반도체 설계에 이어 다양한 산업 분야에 적용하겠다는 것이다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T11:42:08+09:00",
+      "title": "오픈AI, 보안 특화 'GPT-6.2 사이버' 출시...구글·앤트로픽 앞서",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218734",
+      "source": "AI타임스",
+      "summary": "오픈AI가 소프트웨어의 보안 취약점 발견부터 수정, 검증까지 자율적으로 수행하는 사이버 보안 특화 AI 모델을 출시했다. 소스 코드가 없는 소프트웨어와 펌웨어까지 분석하고 직접 수정할 수 있으며, 주요 사이버 보안 평가에서 구글과 앤트로픽의 모델을 앞섰다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T11:21:30+09:00",
+      "title": "노태문 삼성전자 사장, 에이전틱 AI 시대 '신뢰와 선택권' 강조",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218733",
+      "source": "AI타임스",
+      "summary": "\"에이전틱 AI의 시대에는 중요한 것은 얼마나 많은 일을 대신하느냐가 아니라, 사용자에게 선택권을 남겨 신뢰를 얻는 일입니다. 노 사장이 그린 의미 있는 AI는 평소 드러나지 않다가 '필요한 순간에 도움을 주는 존재'다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T11:18:55+09:00",
+      "title": "LGU+, AI 비서 '피클' 연동 및 인프라 지원 추진",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218735",
+      "source": "AI타임스",
+      "summary": "LG유플러스가 자사 고객 서비스에 '피클' 연계를 추진하고, GPU 등 AI 인프라 지원까지 나선다. LGU+는 개인 AI 에이전트 기업 피클과 AI 사업 협력을 위한 업무협약(MOU)을 체결했다고 22일 밝혔다."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T11:15:00+09:00",
+      "title": "구름 움직임 AI로 분석해 태양광 발전량 예측…영국 스타트업, 41억 투자 유치",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218739",
+      "source": "AI타임스",
+      "summary": "영국 에너지 기술 스타트업 스카이(SKAIY)가 인공지능(AI) 기반 태양광 발전량 예측 기술의 사업화를 위해 240만파운드(약 41억원) 규모의 투자를 유치했다."
+    },
+    {
+      "date": "2026-12-22",
       "published": "2026-12-22T06:52:30+09:00",
       "title": "오픈AI, 미공개 내부 모델 'GPT-에이다' 기업에 제한 개방",
       "url": "https://www.aitimes.com/news/articleView.html?idxno=218727",
@@ -1703,6 +2024,14 @@
       "url": "https://blogs.nvidia.co.kr/blog/neurips-open-models-research/",
       "source": "NVIDIA",
       "summary": "NVIDIA가 NeurIPS 2026에서 Nemotron-Labs-Sigma, GR00T 2, STRATA 등 오픈 모델과 150편 이상의 연구를 선보였습니다."
+    },
+    {
+      "date": "2026-12-21",
+      "published": "2026-12-21T09:00:00+09:00",
+      "title": "Daybreak에서 제공하는 GPT‑6.2 Cyber와 사이버 보안에 중대한 영향을 미칠 수 있는 모델 소개",
+      "url": "https://openai.com/ko-KR/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI",
+      "summary": "취약점 연구와 바이너리 리버스 엔지니어링을 위한 OpenAI의 최신 사이버 보안 모델 GPT-6.2 Cyber를 만나보세요. Daybreak Red를 통해 먼저 이용할 수 있습니다."
     },
     {
       "date": "2026-12-20",
@@ -2959,6 +3288,14 @@
       "url": "https://blogs.nvidia.co.kr/blog/modu-ai-korea-sovereign-ai-inference/",
       "source": "NVIDIA",
       "summary": "NVIDIA가 SK텔레콤·카카오·KT 컨소시엄의 전 국민 AI 서비스 ‘모두의 AI’를 지원합니다. NVIDIA Dynamo와 NVFP4로 국내 오픈 모델의 GPU당 처리량을 약 1.4~3.7배 높인 협력 내용을 소개합니다."
+    },
+    {
+      "date": "2026-12-15",
+      "published": "2026-12-15T09:00:00+09:00",
+      "title": "제미나이가 과학 연구의 속도를 높이는 방법",
+      "url": "https://blog.google/intl/ko-kr/company-news/technology/gemini-accelerating-science-kr/",
+      "source": "구글코리아",
+      "summary": "제미나이와 구글 안티그래비티(Google Antigravity)가 과학자들의 발견을 어떻게 앞당기고 있는지 소개합니다."
     },
     {
       "date": "2026-12-15",

@@ -1,5 +1,5 @@
 {
-  "attempted_at": "2026-12-22T09:31:57+09:00",
+  "attempted_at": "2026-12-22T22:57:26+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
@@ -15,89 +15,160 @@
           "summary": "미국 하원이 대중(對中) 첨단 인공지능(AI) 칩과 반도체 장비 수출통제를 대폭 강화하는 법안 패키지를 만장일치로 최종 통과시켰다.",
           "related": [
             {
+              "title": "美하원, 상원에 이어 대중국 반도체 수출통제법 가결",
+              "url": "https://www.donga.com/news/Inter/article/all/20261222/135243727/1",
+              "source": "동아일보",
+              "time": "08:18",
+              "group": "산업·과학",
+              "summary": ""
+            },
+            {
               "title": "美 하원에서도 반도체 수출통제 법안 만장일치 통과⋯거세지는 젠슨 황 ‘나비효과’",
               "url": "https://www.kmib.co.kr/article/20261222500101",
               "source": "국민일보",
               "time": "09:27",
               "group": "산업·과학",
               "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "서강대도 10년 만에 학생총회⋯‘대법원장 탄핵’ 규탄 논의",
+          "url": "https://www.kmib.co.kr/article/20261222502138",
+          "source": "국민일보",
+          "time": "22:09",
+          "group": "정치",
+          "summary": "조희대 대법원장 탄핵소추에 대한 대학가의 공동행동이 이어지는 가운데 서강대에서도 10년 만에 전체학생총회가 성사됐다.",
+          "related": [
+            {
+              "title": "제주대도 ‘조희대 대법원장 탄핵소추’ 관련 학생총회 의결",
+              "url": "https://www.khan.co.kr/article/202612222255001/",
+              "source": "경향신문",
+              "time": "22:55",
+              "group": "정치",
+              "summary": ""
             },
             {
-              "title": "美하원도 반도체 수출통제법 만장일치 가결…트럼프 서명만 남아",
-              "url": "https://zdnet.co.kr/view/?no=20261222083728",
-              "source": "지디넷코리아",
-              "time": "09:03",
+              "title": "서강대도 10년 만에 학생총회 열려…성균관대, 시립대, 외대도 추진",
+              "url": "https://www.donga.com/news/Society/article/all/20261222/135251144/2",
+              "source": "동아일보",
+              "time": "22:07",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "내년부터 산업용 전기료 지역 차등…남부권 최대 16.4원 인하",
+          "url": "https://www.khan.co.kr/article/202612222102035/",
+          "source": "경향신문",
+          "time": "21:02",
+          "group": "경제",
+          "summary": "비수도권으로 기업 투자를 유도하고, 철강·석유화학 등 업황이 좋지 않은 산업이 밀집한 남부권 요금은 낮춰 비용 부담을 줄여준다는 취지가 담겼다.",
+          "related": [
+            {
+              "title": "산업용 전기료 지역차등제 내년 4월 시행…kWh당 최대 17.4원↓",
+              "url": "https://www.donga.com/news/Economy/article/all/20261222/135247556/1",
+              "source": "동아일보",
+              "time": "16:39",
+              "group": "경제",
+              "summary": ""
+            },
+            {
+              "title": "내년 4월 산업용 전기요금 지역별 차등…남부권 kWh당 최대 16.4원↓",
+              "url": "https://www.mk.co.kr/news/economy/12240196",
+              "source": "매일경제",
+              "time": "12:33",
+              "group": "생활·문화",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "트럼프와 첫 정상회담 앞두고…아이젠코트-네타냐후 ‘이란 공습’ 진실 공방",
+          "url": "https://www.donga.com/news/Inter/article/all/20261222/135246842/1",
+          "source": "동아일보",
+          "time": "20:08",
+          "group": "국제",
+          "summary": "네타냐후 정권은 당초 트럼프 행정부와의 합동 작전을 통해 이란의 정권 교체를 시도했다.",
+          "related": []
+        },
+        {
+          "title": "KB국민은행, 한 달 만에 또 금융사고⋯이번엔 직원 배임 36억원 규모",
+          "url": "https://www.kmib.co.kr/article/20261222501983",
+          "source": "국민일보",
+          "time": "19:15",
+          "group": "사회",
+          "summary": "KB국민은행에서 직원의 업무상 배임 혐의 등으로 36억원 규모의 금융사고가 발생했다.",
+          "related": []
+        },
+        {
+          "title": "영진위 내년 사업비 ‘역대 최대’ 1089억원 편성···독립예술·중예산영화 지원 확대",
+          "url": "https://www.khan.co.kr/article/202612221121001/",
+          "source": "경향신문",
+          "time": "11:21",
+          "group": "생활·문화",
+          "summary": "Gettyimage내년 영화진흥위원회(영진위) 사업비가 역대 최대 규모인 1089억원으로 확정됐다.",
+          "related": []
+        },
+        {
+          "title": "靑 “韓美협의, 큰 흐름서 진전”…정상회담 ‘트럼프 청구서’ 비판에 적극 반박나서",
+          "url": "https://www.segye.com/newsView/20261222519598",
+          "source": "세계일보",
+          "time": "22:02",
+          "group": "정치",
+          "summary": "미국으로부터 대(對)한국 무역적자를 이유로 ‘청구서’만 받아온 회담 아니냐는 일각의 비판에 적극 반박하며 양국 안보 협상 재개의 의미와 중요성을 부각하는 데 공을 들였다.",
+          "related": [
+            {
+              "title": "靑 \"주한미군 철수 언급은 에피소드…韓美협의, 큰 흐름서 진전\"",
+              "url": "https://www.yna.co.kr/view/AKR20261222146651001",
+              "source": "연합뉴스",
+              "time": "17:38",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "반도체는 기본급 100%, 스마트폰·TV는 25%…삼성전자 성과급 ‘희비’",
+          "url": "https://www.mk.co.kr/news/business/12240460",
+          "source": "매일경제",
+          "time": "16:40",
+          "group": "산업·과학",
+          "summary": "반도체 초호황에 성과급 두둑 스마트폰·TV는 ‘반토막’삼성전자 분문별 희비가 하반기 성과급을 놓고 엇갈렸다.",
+          "related": [
+            {
+              "title": "삼성전자 하반기 성과급 희비…메모리 100%, 가전 12.5%",
+              "url": "https://www.etnews.com/20261222000425",
+              "source": "전자신문",
+              "time": "17:20",
               "group": "산업·과학",
               "summary": ""
             }
           ]
         },
         {
-          "title": "전북대도 28일 학생총회⋯조희대 대법원장 탄핵안 가결 규탄 여부 결정",
-          "url": "https://www.kmib.co.kr/article/20261222500051",
-          "source": "국민일보",
-          "time": "07:41",
-          "group": "정치",
-          "summary": "전북대 학생들이 오는 28일 전체 학생총회를 열어 국회의 조희대 대법원장 탄핵소추안 가결을 규탄할지 결정한다.",
-          "related": [
-            {
-              "title": "연세대도 자정넘어 학생총회 개의…“조희대 탄핵소추 규탄” 가결",
-              "url": "https://www.khan.co.kr/article/202612220122001/",
-              "source": "경향신문",
-              "time": "01:22",
-              "group": "정치",
-              "summary": ""
-            },
-            {
-              "title": "연세대 학생총회, ‘조희대 탄핵 규탄’ 결의안 가결…찬성률 97.6%",
-              "url": "https://www.donga.com/news/Society/article/all/20261222/135243449/1",
-              "source": "동아일보",
-              "time": "06:31",
-              "group": "정치",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "11월 생산자물가 0.4%↓…4개월 만에 하락 전환",
-          "url": "https://www.donga.com/news/Economy/article/all/20261222/135243431/1",
-          "source": "동아일보",
-          "time": "06:10",
+          "title": "국세청, 가수 이범학 등 고액·상습 체납자 1만1640명 공개···도박업자 705억 개인 ‘최고’",
+          "url": "https://www.khan.co.kr/article/202612221458001/",
+          "source": "경향신문",
+          "time": "14:58",
           "group": "경제",
-          "summary": "농림수산품과 공산품 등이 떨어지며 11월 생산자물가가 4개월 만에 하락 전환했다.",
+          "summary": "국세청사 전경. 국세청 제공올해 새롭게 명단이 공개된 고액·상습체납자가 1만1600여명에 달하는 것으로 나타났다.",
           "related": [
             {
-              "title": "농축산물·공산품 가격 하락에 생산자물가 4개월 만에 내려",
-              "url": "https://www.mk.co.kr/news/economy/12239913",
-              "source": "매일경제",
-              "time": "07:21",
+              "title": "가수 이범학·前 롯데투수 스트레일리도 ‘고액체납’…1위는 705억 도박업자",
+              "url": "https://www.donga.com/news/Economy/article/all/20261222/135247086/1",
+              "source": "동아일보",
+              "time": "15:23",
               "group": "경제",
               "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "에일리·최시훈, 2년 만에 파경…\"이혼 절차 마무리\"",
-          "url": "https://www.yna.co.kr/view/AKR20261222036100005",
-          "source": "연합뉴스",
-          "time": "08:59",
-          "group": "사회",
-          "summary": "가수 에일리와 배우 출신 사업가 최시훈이 부부가 된 지 2년여 만에 파경을 맞았다.",
-          "related": [
-            {
-              "title": "에일리·최시훈, 결혼 1년 8개월 만에 파경…“서로의 앞날 응원”",
-              "url": "https://www.segye.com/newsView/20261222503266",
-              "source": "세계일보",
-              "time": "08:54",
-              "group": "사회",
-              "summary": ""
             },
             {
-              "title": "에일리·최시훈, 결혼 1년8개월 만에 파경…“서로의 앞날 응원”",
-              "url": "https://www.donga.com/news/Culture/article/all/20261222/135243862/1",
-              "source": "동아일보",
-              "time": "08:37",
-              "group": "생활·문화",
+              "title": "세금까지 밑장 빼네…도박업자 705억 체납",
+              "url": "https://www.mk.co.kr/news/economy/12240581",
+              "source": "매일경제",
+              "time": "17:39",
+              "group": "경제",
               "summary": ""
             }
           ]
@@ -111,6 +182,14 @@
           "summary": "도널드 트럼프 미국 대통령이 21일(현지 시간) 미국 철강 생산에 사용되는 무연탄 수입품에 100% 관세를 부과하는 포고문을 발표했다.",
           "related": [
             {
+              "title": "“한국·일본은 15%, 중국은 100%”…트럼프, 무연탄 관세 차등 적용",
+              "url": "https://www.mk.co.kr/news/world/12240715",
+              "source": "매일경제",
+              "time": "20:44",
+              "group": "국제",
+              "summary": ""
+            },
+            {
               "title": "트럼프, 수입 무연탄에 100% 관세…한국엔 '15% 상한' 유지",
               "url": "https://www.yna.co.kr/view/AKR20261222014451071",
               "source": "연합뉴스",
@@ -121,117 +200,36 @@
           ]
         },
         {
-          "title": "‘에이리언 2’·‘밀레니엄’ 랜스 헨릭슨 별세…향년 86세",
-          "url": "https://www.donga.com/news/Culture/article/all/20261222/135243978/1",
-          "source": "동아일보",
-          "time": "08:55",
-          "group": "생활·문화",
-          "summary": "향년 86세.21일(현지시간) 뉴욕타임스(NYT)에 따르면 헨릭슨은 지난 17일 세상을 떠났다.",
+          "title": "\"올 개인정보 유출 신고 1508건\"...개보위, 기업·공공기관 CPO 40명과 간담회",
+          "url": "https://zdnet.co.kr/view/?no=20261222153226",
+          "source": "지디넷코리아",
+          "time": "16:30",
+          "group": "사회",
+          "summary": "개인정보보호위원회(개인정보위)는 22일 오후 4시 더그랜드롯데 서울에서 40여개 기업‧공공기관 개인정보 보호책임자(CPO)와 정책 소통 간담회를 개최했다.",
+          "related": []
+        },
+        {
+          "title": "李대통령, 조작기소 특검보 1명 추가 임명…홍용호 변호사",
+          "url": "https://www.yna.co.kr/view/AKR20261222177000001",
+          "source": "연합뉴스",
+          "time": "19:17",
+          "group": "정치",
+          "summary": "이임성 조작기소 특별검사의 수사 및 공소유지 등을 보좌할 9번째 특검보가 22일 임명됐다.",
           "related": [
             {
-              "title": "‘에이리언2’·‘터미네이터’ 랜스 헨릭슨 별세…향년 86세",
-              "url": "https://www.mk.co.kr/news/world/12239929",
-              "source": "매일경제",
-              "time": "07:49",
-              "group": "국제",
+              "title": "李대통령, ‘조작기소 특검보’ 홍용호 추가 임명…정원 8명 모두 채워",
+              "url": "https://www.donga.com/news/Politics/article/all/20261222/135250507/1",
+              "source": "동아일보",
+              "time": "19:10",
+              "group": "정치",
               "summary": ""
             },
             {
-              "title": "‘에이리언2’의 비숍役 배우 랜스 헨릭슨 별세⋯ 향년 86세",
-              "url": "https://www.kmib.co.kr/article/20261222500035",
+              "title": "李대통령, ‘조작기소 특검보’ 홍용호 변호사 임명안 재가",
+              "url": "https://www.kmib.co.kr/article/20261222501928",
               "source": "국민일보",
-              "time": "05:51",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "LS사우타, 네이버 데이터센터에 AI 냉각 최적화 기술 적용",
-          "url": "https://zdnet.co.kr/view/?no=20261222084256",
-          "source": "지디넷코리아",
-          "time": "08:44",
-          "group": "산업·과학",
-          "summary": "LS일렉트릭은 데이터센터 운영 솔루션 자회사 LS사우타가 네이버클라우드와 AI 기반 냉각설비 운전 최적화 기술에 대한 개념검증(PoC)을 마쳤다고 23일 밝혔다.",
-          "related": [
-            {
-              "title": "LS사우타, 네이버클라우드와 데이터센터 운영 고도화 기술검증",
-              "url": "https://www.yna.co.kr/view/AKR20261222027400003",
-              "source": "연합뉴스",
-              "time": "08:25",
-              "group": "산업·과학",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "‘캄보디아 마약왕’도 국내로…초국가범죄 146명 역대 최대 송환",
-          "url": "https://www.khan.co.kr/article/202612220905001/",
-          "source": "경향신문",
-          "time": "09:05",
-          "group": "사회",
-          "summary": "경찰청 제공캄보디아 교도소에서 복역하면서도 국내에 마약을 공급해 이른바 ‘캄보디아 마약왕’으로 불린 마약사범 등 초국가범죄 피의자 146명이 국내로 송환됐다.",
-          "related": [
-            {
-              "title": "‘캄보디아 마약왕’ 등 46명 국내 송환…한 달간 146명 역대 최대",
-              "url": "https://www.donga.com/news/Society/article/all/20261222/135243721/1",
-              "source": "동아일보",
-              "time": "08:13",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "중앙대·부산대·연세대도 ‘대법원장 탄핵 규탄’···대학가 확산",
-          "url": "https://www.khan.co.kr/article/202612220737001/",
-          "source": "경향신문",
-          "time": "07:37",
-          "group": "정치",
-          "summary": "연세대 학생총회는 이날 오전 6시17분쯤 대법원장 탄핵소추안 통과를 규탄하는 결의안을 가결했다.",
-          "related": [
-            {
-              "title": "들불처럼 번지는 탄핵 규탄⋯ 중앙대 이어 부산대·연세대까지",
-              "url": "https://www.kmib.co.kr/article/20261222500028",
-              "source": "국민일보",
-              "time": "05:22",
+              "time": "18:46",
               "group": "정치",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "11월 서울 아파트 매매 26.7%↓…전·월세도 감소",
-          "url": "https://www.donga.com/news/Economy/article/all/20261222/135243425/1",
-          "source": "동아일보",
-          "time": "06:10",
-          "group": "경제",
-          "summary": "지난달 서울 아파트 매매와 전세·월세 거래량이 모두 10월보다 줄어든 것으로 잠정 집계됐다.",
-          "related": []
-        },
-        {
-          "title": "23세 ‘3억2천 슈퍼카’ 샀다고 자랑했는데…24세에 교통사고로 숨진 인플루언서",
-          "url": "https://www.mk.co.kr/news/world/12239943",
-          "source": "매일경제",
-          "time": "08:15",
-          "group": "국제",
-          "summary": "23세에 수억원짜리 람보르기니를 구입했다고 밝혀 유명해진 말레이시아 인플루언서가 24세의 나이에 교통사고로 숨진 사실이 뒤늦게 알려졌다.",
-          "related": []
-        },
-        {
-          "title": "美 아동 920만명 ‘스페이스X 주주’ 됐다…머스크의 3.7조 성탄 선물",
-          "url": "https://www.kmib.co.kr/article/20261222500069",
-          "source": "국민일보",
-          "time": "08:39",
-          "group": "사회",
-          "summary": "일론 머스크 테슬라 최고경영자(CEO)와 그가 이끄는 우주기업 스페이스X가 성탄절을 앞두고 미국 아동 920만명에게 스페이스X 주식을 2주씩 기부했다.",
-          "related": [
-            {
-              "title": "머스크, 美 아동에 스페이스X 주식 2주씩 지급",
-              "url": "https://www.etnews.com/20261222000006",
-              "source": "전자신문",
-              "time": "07:50",
-              "group": "산업·과학",
               "summary": ""
             }
           ]
@@ -254,17 +252,17 @@
           "city": "대전",
           "low": -4,
           "high": 7,
-          "code": 2
+          "code": 1
         },
         {
           "city": "부산",
           "low": 0,
-          "high": 8,
-          "code": 3
+          "high": 7,
+          "code": 2
         }
       ],
-      "weather_at": "2026-12-22T09:31:57+09:00",
-      "checked_at": "2026-12-22T09:31:57+09:00"
+      "weather_at": "2026-12-22T22:57:26+09:00",
+      "checked_at": "2026-12-22T22:57:26+09:00"
     },
     "2026-12-21": {
       "stories": [
