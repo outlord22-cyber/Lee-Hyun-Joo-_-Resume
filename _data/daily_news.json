@@ -1,11 +1,142 @@
 {
-  "attempted_at": "2026-12-23T08:03:43+09:00",
+  "attempted_at": "2026-12-23T14:58:14+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
   "days": {
     "2026-12-23": {
       "stories": [
+        {
+          "title": "한은 “기준금리 0.75% 포인트 오르면 1년 뒤 서울 아파트값 10.2% 하락 효과”",
+          "url": "https://www.kmib.co.kr/article/20261223500138",
+          "source": "국민일보",
+          "time": "09:11",
+          "group": "경제",
+          "summary": "수도권 전체로도 2년 뒤 집값을 10% 가까이 끌어내리는 효과가 있는 것으로 추산됐다.",
+          "related": [
+            {
+              "title": "한은 “금리 0.75%p 인상하면 2년 뒤 서울 아파트값 11.3% 하락 효과”",
+              "url": "https://www.mk.co.kr/news/economy/12241099",
+              "source": "매일경제",
+              "time": "11:11",
+              "group": "경제",
+              "summary": ""
+            },
+            {
+              "title": "한은 “금리 0.75%p 인상시 1년 후 서울 아파트값 10% 하락 효과”",
+              "url": "https://www.khan.co.kr/article/202612231427001/",
+              "source": "경향신문",
+              "time": "14:27",
+              "group": "경제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "출생아 1∼10월 24만3천명, 7년 만에 최다…증가율 역대 최고",
+          "url": "https://www.segye.com/newsView/20261223508741",
+          "source": "세계일보",
+          "time": "14:10",
+          "group": "사회",
+          "summary": "올해 1∼10월 태어난 아기가 24만3천명을 넘어서며 7년 만에 가장 많았다.",
+          "related": [
+            {
+              "title": "10월 출생아 2.4만명, 7년 만에 최다…혼인은 석달째 줄었다",
+              "url": "https://www.donga.com/news/Economy/article/all/20261223/135254201/1",
+              "source": "동아일보",
+              "time": "13:21",
+              "group": "경제",
+              "summary": ""
+            },
+            {
+              "title": "1~10월 출생아 24만3000명 ‘7년 만에 최다’",
+              "url": "https://www.khan.co.kr/article/202612231450001/",
+              "source": "경향신문",
+              "time": "14:50",
+              "group": "경제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "엔비디아, '대만향 통제 품목 선적' 자체 조사…국내 HBM·AI 서버 공급망 불똥 튀나",
+          "url": "https://www.etnews.com/20261223000274",
+          "source": "전자신문",
+          "time": "13:25",
+          "group": "산업·과학",
+          "summary": "국제신용평가사 스탠더드앤드푸어스(S&P)가 엔비디아의 대만향 수출통제 품목 선적 자체 조사에 주목하며 컴플라이언스 리스크를 경고했다.",
+          "related": []
+        },
+        {
+          "title": "서울대 학생총회, ‘조희대 탄핵 규탄’ 가결···찬성률 95.8%",
+          "url": "https://www.khan.co.kr/article/202612230005001/",
+          "source": "경향신문",
+          "time": "00:05",
+          "group": "정치",
+          "summary": "서울대 학생들이 조희대 대법원장 탄핵소추 규탄 결의안을 논의하기 위해 22일 서울 관악구 서울대 관악캠퍼스에 위치한 아크로폴리스 광장에서 학생총회를 열었다.",
+          "related": [
+            {
+              "title": "경찰, ‘조희대 탄핵 규탄’ 대학생 집회에 기동대 9개 부대 배치",
+              "url": "https://www.kmib.co.kr/article/20261223500182",
+              "source": "국민일보",
+              "time": "09:58",
+              "group": "정치",
+              "summary": ""
+            },
+            {
+              "title": "베리굿 출신 신지원(조현), 조희대 탄핵 규탄 대학생 격려",
+              "url": "https://www.donga.com/news/Culture/article/all/20261223/135251916/1",
+              "source": "동아일보",
+              "time": "08:09",
+              "group": "정치",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "‘할리우드의 전설’ 클린트 이스트우드 별세…향년 96세",
+          "url": "https://www.donga.com/news/Culture/article/all/20261223/135253334/1",
+          "source": "동아일보",
+          "time": "10:56",
+          "group": "국제",
+          "summary": "TV 서부극 스타이자 ‘외로운 늑대’ 남성성의 상징에서, 어둡고 치밀하게 미국적 폭력성을 파고든 오스카 수상 감독으로 거듭나며 반세기 넘게 할리우드를 호령한 클린트 이스트우드가 별세했다.",
+          "related": [
+            {
+              "title": "‘석양의 무법자’ ‘용서받지 못한 자’ 클린트 이스트우드 별세…향년 96세",
+              "url": "https://www.khan.co.kr/article/202612231050011/",
+              "source": "경향신문",
+              "time": "10:50",
+              "group": "생활·문화",
+              "summary": ""
+            },
+            {
+              "title": "‘할리우드의 전설’ 클린트 이스트우드 별세…향년 96세",
+              "url": "https://www.kmib.co.kr/article/20261223500372",
+              "source": "국민일보",
+              "time": "10:48",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "실내 운동축제⋯킨텍스 ‘비템포 코리아’ 25일 개막",
+          "url": "https://www.kmib.co.kr/article/20261223500676",
+          "source": "국민일보",
+          "time": "13:21",
+          "group": "생활·문화",
+          "summary": "킨텍스는 오는 25일부터 27일까지 사흘간 제2전시장 7·8홀에서 약 2만2000㎡(6655평) 규모로 국내 최초 실내 복합 스포츠 페스티벌 ‘비템포 코리아 2026’을 개최한다고 23일 밝혔다.",
+          "related": []
+        },
+        {
+          "title": "한·에콰도르 FTA 28일 발효…한국산 라면 관세 닷새 만에 30%→24%",
+          "url": "https://www.khan.co.kr/article/202612231213001/",
+          "source": "경향신문",
+          "time": "12:13",
+          "group": "경제",
+          "summary": "내년 1월1일이면 한국산 라면에 부과되는 관세는 현재 30%에서 24%로, 립스틱은 20%에서 16%로 낮아진다.",
+          "related": []
+        },
         {
           "title": "뉴욕증시, 美반도체 수출규제-엔비디아 신용등급 강등에 하락",
           "url": "https://www.donga.com/news/Inter/article/all/20261223/135251724/1",
@@ -23,201 +154,75 @@
               "summary": ""
             },
             {
-              "title": "뉴욕증시, 나흘 랠리 마감…美반도체 수출규제에 나스닥 1.1%↓",
-              "url": "https://www.yna.co.kr/view/AKR20261223009800072",
-              "source": "연합뉴스",
-              "time": "06:35",
-              "group": "경제",
+              "title": "S&P, 엔비디아 신용등급 'AA-'로 강등",
+              "url": "https://www.etnews.com/20261223000019",
+              "source": "전자신문",
+              "time": "07:59",
+              "group": "산업·과학",
               "summary": ""
             }
           ]
         },
         {
-          "title": "미운오리새끼였던 ‘DDP’···개관 12년 만에 ‘대통령상’ 수상",
-          "url": "https://www.khan.co.kr/article/202612230600211/",
-          "source": "경향신문",
-          "time": "06:00",
-          "group": "정치",
-          "summary": "서울시 제공동대문디자인플라자(DDP)가 개관 12년 만에 대한민국을 대표하는 브랜드로 인정받았다.",
-          "related": [
-            {
-              "title": "서울 대표 랜드마크 DDP, 대한민국브랜드대상 대통령상 수상",
-              "url": "https://www.yna.co.kr/view/AKR20261222166300004",
-              "source": "연합뉴스",
-              "time": "06:00",
-              "group": "정치",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "반도체 온기 내수로… 2027년 민간소비 2.3% 성장 전망",
-          "url": "https://www.segye.com/newsView/20261222516409",
-          "source": "세계일보",
-          "time": "06:00",
+          "title": "공공 AI 전환 가속…올해만 AI 서비스 580건 신규 도입",
+          "url": "https://zdnet.co.kr/view/?no=20261223125411",
+          "source": "지디넷코리아",
+          "time": "12:54",
           "group": "산업·과학",
-          "summary": "민간소비도 내년 증가율을 2.3%로 예측, 올해보다 0.6%포인트 수치를 상향했다.",
+          "summary": "전체 서비스의 약 80%가 최근 2년 사이 도입된 가운데 내부 행정 효율화를 중심으로 AI 전환(AX)이 빠르게 진행되고 있는 것으로 분석된다.",
           "related": []
         },
         {
-          "title": "헌재 재판소원 시행 9개월 만에 오늘 첫 선고…사법부 촉각",
-          "url": "https://www.yna.co.kr/view/AKR20261222173900004",
+          "title": "H&Q 이어 IMM도 내달 국민연금 곁으로…사모펀드도 전주행 확대",
+          "url": "https://www.yna.co.kr/view/AKR20261223113600008",
           "source": "연합뉴스",
-          "time": "05:00",
+          "time": "14:31",
           "group": "사회",
-          "summary": "헌법재판소에서 확정판결의 위헌 여부를 따지는 재판소원 사건 선고가 23일 이뤄진다.",
-          "related": [
-            {
-              "title": "헌재, 대법 판결 ‘재판소원’ 오늘 첫 선고",
-              "url": "https://www.donga.com/news/Society/article/all/20261223/135250932/2",
-              "source": "동아일보",
-              "time": "04:30",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "스페이스X 로켓 1·2단 전부회수 첫 성공…완전 재사용 길 열려",
-          "url": "https://www.donga.com/news/Inter/article/all/20261223/135251848/1",
-          "source": "동아일보",
-          "time": "07:49",
-          "group": "국제",
-          "summary": "발사체 전체의 완전 재사용이 가능해지면서 로켓 발사 비용을 획기적으로 줄일 수 있게 됐다는 평가가 나온다.",
-          "related": [
-            {
-              "title": "스페이스X, 사상 첫 '더블캐치'…우주선 완전 재사용 길열어",
-              "url": "https://www.yna.co.kr/view/AKR20261223006051075",
-              "source": "연합뉴스",
-              "time": "06:54",
-              "group": "산업·과학",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "억대 신약의 시대, 건강보험은 어디까지 책임져야 하나",
-          "url": "https://www.donga.com/news/It/article/all/20261222/135241467/2",
-          "source": "동아일보",
-          "time": "04:30",
-          "group": "생활·문화",
-          "summary": "2022년 미국의학협회지에 게재된 벤저민 롬 박사 연구팀의 논문에 따르면 2008년부터 2021년까지 미국에서 출시된 신약 548개의 출시 가격은 연평균 20%씩 올랐다.",
+          "summary": "국민연금 기금운용본부가 있는 전북 전주에 국내 사모펀드(PEF) 운용사들이 잇따라 거점을 마련하고 있다.",
           "related": []
         },
         {
-          "title": "미 기술주 휘청, 반도체지수 4.5%↓⋯ 뉴욕증시 일제 하락",
-          "url": "https://www.kmib.co.kr/article/20261223500049",
-          "source": "국민일보",
-          "time": "06:07",
-          "group": "경제",
-          "summary": "필라델피아 반도체지수는 장중 6% 이상 하락하다 전장보다 463.02포인트(4.57%) 떨어진 9,662.59로 마감했다.",
-          "related": [
-            {
-              "title": "대중 수출통제 강화에 美기술주 휘청…반도체지수 장중 6%대↓",
-              "url": "https://www.yna.co.kr/view/AKR20261223006800072",
-              "source": "연합뉴스",
-              "time": "05:19",
-              "group": "산업·과학",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "서울대 학생총회, ‘조희대 탄핵 규탄’ 가결···찬성률 95.8%",
-          "url": "https://www.khan.co.kr/article/202612230005001/",
-          "source": "경향신문",
-          "time": "00:05",
+          "title": "헌재 ‘대통령 재제청 요구 무효’ 국민의힘 권한쟁의 각하",
+          "url": "https://www.segye.com/newsView/20261223511132",
+          "source": "세계일보",
+          "time": "14:24",
           "group": "정치",
-          "summary": "서울대 학생들이 조희대 대법원장 탄핵소추 규탄 결의안을 논의하기 위해 22일 서울 관악구 서울대 관악캠퍼스에 위치한 아크로폴리스 광장에서 학생총회를 열었다.",
+          "summary": "헌법재판소가 조희대 대법원장의 대법관 재제청 거부 논란과 관련해 국민의힘 의원들이 대통령을 상대로 낸 권한쟁의심판 청구를 각하했다.",
           "related": [
             {
-              "title": "단국대 학생총회, '조희대 탄핵소추 규탄' 결의안 가결",
-              "url": "https://www.yna.co.kr/view/AKR20261223000851061",
-              "source": "연합뉴스",
-              "time": "02:06",
+              "title": "헌재, 국민의힘이 낸 ‘대법관 재제청’ 권한쟁의 각하",
+              "url": "https://www.khan.co.kr/article/202612231410001/",
+              "source": "경향신문",
+              "time": "14:10",
               "group": "정치",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "국내 주식 부호 100인, 주식 가치 1년새 18조원 늘었다···이재용 ‘39조원’으로 1위 지켜",
-          "url": "https://www.khan.co.kr/article/202612230745001/",
-          "source": "경향신문",
-          "time": "07:45",
-          "group": "경제",
-          "summary": "CEO스코어 제공국내 100대 주식 부호의 보유 주식 가치가 올해 들어 18조원 넘게 늘어난 것으로 조사됐다.",
-          "related": [
-            {
-              "title": "한국 주식부호 1위 이재용 회장⋯ 1년새 14조원 늘어 39조",
-              "url": "https://www.kmib.co.kr/article/20261223500085",
-              "source": "국민일보",
-              "time": "06:43",
-              "group": "사회",
               "summary": ""
             },
             {
-              "title": "올해 주식부호 100명 가치 18조 늘어…이재용 39조 1위",
-              "url": "https://www.yna.co.kr/view/AKR20261222168800003",
-              "source": "연합뉴스",
-              "time": "06:01",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "AI 코딩 도구 도입했더니… 글로벌기업 초급 개발자 채용 40% 줄었다",
-          "url": "https://www.donga.com/news/Economy/article/all/20261222/135250005/2",
-          "source": "동아일보",
-          "time": "00:30",
-          "group": "산업·과학",
-          "summary": "인공지능(AI) 코딩 도구를 도입한 글로벌 기업의 기술직 채용이 29% 줄어든 것으로 추산됐다.",
-          "related": []
-        },
-        {
-          "title": "부산 ‘현금 없는 버스’ 2027년부터 전면 시행",
-          "url": "https://www.segye.com/newsView/20261222515410",
-          "source": "세계일보",
-          "time": "06:00",
-          "group": "사회",
-          "summary": "부산시는 2027년 1월1일부터 준공영제가 적용되는 시내버스 146개 노선, 2511대를 대상으로 ‘현금 없는 버스’를 전면 시행한다고 22일 밝혔다.",
-          "related": [
-            {
-              "title": "부산 시내버스 2511대, 내년부터 ‘현금 없는 버스’로",
-              "url": "https://www.donga.com/news/Society/article/all/20261223/135250238/2",
+              "title": "헌재, 국힘 제기 ‘대법관 재제청’ 권한쟁의 각하",
+              "url": "https://www.donga.com/news/Society/article/all/20261223/135254453/1",
               "source": "동아일보",
-              "time": "04:30",
-              "group": "사회",
+              "time": "14:33",
+              "group": "정치",
               "summary": ""
             }
           ]
         },
         {
-          "title": "미국도 ‘AI 컨닝’ 발칵⋯ 수학경시대회 부정행위 의혹 재시험",
-          "url": "https://www.kmib.co.kr/article/20261223500045",
-          "source": "국민일보",
-          "time": "05:45",
+          "title": "지역 온실가스 배출량 2.3% 감소…충남 '최다 배출'·강원 '최대 감축'",
+          "url": "https://www.etnews.com/20261223000212",
+          "source": "전자신문",
+          "time": "12:00",
           "group": "산업·과학",
-          "summary": "미국에서 가장 권위 있는 수학 시험 중 하나로 꼽히는 고등학교 수학 경시대회에서 인공지능(AI)를 활용한 부정행위 의혹이 불거져 파문이 일고 있다.",
-          "related": [
-            {
-              "title": "美명문대 관문 수학경시대회 AI 부정행위 의혹…내달 재시험",
-              "url": "https://www.yna.co.kr/view/AKR20261223002500072",
-              "source": "연합뉴스",
-              "time": "02:14",
-              "group": "산업·과학",
-              "summary": ""
-            }
-          ]
+          "summary": "강원은 발전 부문 배출량 감소에 힘입어 최대 감축 성과를 거뒀다.",
+          "related": []
         }
       ],
       "weather": [
         {
           "city": "서울",
           "low": 1,
-          "high": 8,
-          "code": 2
+          "high": 9,
+          "code": 3
         },
         {
           "city": "수원",
@@ -238,8 +243,8 @@
           "code": 3
         }
       ],
-      "weather_at": "2026-12-23T08:03:43+09:00",
-      "checked_at": "2026-12-23T08:03:43+09:00"
+      "weather_at": "2026-12-23T14:58:14+09:00",
+      "checked_at": "2026-12-23T14:58:14+09:00"
     },
     "2026-12-22": {
       "stories": [

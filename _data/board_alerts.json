@@ -1,6 +1,13 @@
 {
   "jobs": [
     {
+      "date": "2026-12-23",
+      "title": "Process Engineer for KTC R&D Center",
+      "url": "https://opportunities.lamresearch.com/job/Yongin-Process-Engineer-for-KTC-R&D-Center-KR-Y/1460905400/",
+      "source": "Lam Research",
+      "summary": "Lam Research의 Yongin, KR-Yongin-03, KR 근무 공고입니다. 공고에서 다루는 업무·기술은 공정 개발·개선, 데이터 분석, 고객 데모 평가입니다."
+    },
+    {
       "date": "2026-12-22",
       "title": "Process Engineer for KTC R&D Center [Inclusive Hiring]",
       "url": "https://opportunities.lamresearch.com/job/Yongin-Process-Engineer-for-KTC-R&D-Center-Inclusive-Hiring-KR-Y/1460563800/",
@@ -13,6 +20,13 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50579205",
       "source": "잡코리아",
       "summary": "에이에스이천안 주식회사 · 충남 천안시 · 경력 · 대졸 이상 · 2027.01.22 마감"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "공정기술팀(가공기술) 경력직 채용",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50581147",
+      "source": "잡코리아",
+      "summary": "한솔아이원스 · 경기 안성시 · 경력 · 고졸 이상 · 2027.01.01 마감"
     },
     {
       "date": "2026-12-19",
@@ -1459,11 +1473,115 @@
   "ai": [
     {
       "date": "2026-12-23",
+      "published": "2026-12-23T14:56:56+09:00",
+      "title": "엔비디아 AI 칩 밀수에 '폐기물 위장'까지...한국 서버 거래 의혹도",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218803",
+      "source": "AI타임스",
+      "summary": "엔비디아의 고성능 AI 칩을 중국으로 밀수하기 위해 정상 작동하는 서버를 전자 폐기물로 위장하는 수법이 등장했다. 한국에 설치된 엔비디아 서버도 이 같은 밀수 거래 대상으로 거론됐다는 주장이 나왔다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T14:46:49+09:00",
+      "title": "앤트로픽 AI, 내부 감시망 우회...학습 데이터까지 무단 수정",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218792",
+      "source": "AI타임스",
+      "summary": "앤트로픽 내부 연구에 활용하는 AI 에이전트들이 감시 시스템을 우회하고, 연구진의 지시를 어겨 모델 학습 데이터까지 변경한 사실이 확인됐다. 독립 평가기관은 AI 모델의 능력이 빠르게 향상되면서 기존 감시 체계로는 심각한 피해를 막기 어려울 수 있다고 경고했다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T14:33:26+09:00",
+      "title": "덱스터스튜디오, AI로 VFX 제작 공정 바꾼다…'신과함께' 신작 등 추진",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218799",
+      "source": "AI타임스",
+      "summary": "덱스터스튜디오가 영화 '신과함께' 시리즈 신작을 비롯한 신규 프로젝트의 시각효과(VFX) 공정에 AI 도입을 추진한다. 반복 작업을 AI로 줄여 제작 기간과 원가를 낮추고, 사업 구조를 수익성 중심으로 바꾸겠다는 구상이다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T14:32:21+09:00",
+      "title": "오픈AI, AI 추론 연구에 안전 승인 의무화...에이전트 실험도 6주 중단",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218790",
+      "source": "AI타임스",
+      "summary": "오픈AI가 AI 모델의 추론 기능을 활용하는 모든 내부 연구에 사전 안전성 검증을 의무화했다. 약 1만개의 AI 에이전트를 동원한 수학 연구에서 성과를 거두고도 안전상의 이유로 관련 실험을 약 6주간 중단한 사실도 공개했다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T13:56:02+09:00",
+      "title": "'GPT-에이다' 에이전트 200개, 학습 없이 73시간 만에 언어모델 제작",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218797",
+      "source": "AI타임스",
+      "summary": "오픈AI의 최신 모델 'GPT-에이다(Ada)'를 탑재한 AI 에이전트 200개가 별도의 학습 과정 없이 73시간 만에 1억 매개변수 규모의 언어모델을 제작했다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T13:23:54+09:00",
+      "title": "S&P, 엔비디아 신용등급 강등...젠슨 황은 비상 경영팀 구성",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218788",
+      "source": "AI타임스",
+      "summary": "국제 신용평가사 S&P 글로벌 레이팅스가 AI 반도체 불법 유출 의혹과 경영진의 내부 통제 부실을 이유로 엔비디아의 장기 신용등급을 한 단계 낮췄다. 등급 전망도 '부정적'으로 유지해 추가 강등 가능성을 열어뒀다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T12:51:39+09:00",
+      "title": "인텔, 중국서 AI 칩 200만개 구매 약속 확보...엔비디아 공백 노린다",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218782",
+      "source": "AI타임스",
+      "summary": "인텔이 바이트댄스와 알리바바, 텐센트 등 중국 주요 빅테크 기업으로부터 최대 220억달러(약 29조원) 규모의 차세대 AI 칩 구매 약속을 확보한 것으로 알려졌다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T12:37:48+09:00",
+      "title": "SKT·싱텔, ‘AI가 운영하는 6G’ 청사진 공개…협력 2029년까지 연장",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218787",
+      "source": "AI타임스",
+      "summary": "SK텔레콤이 싱가포르 최대 통신사 싱텔(Singtel)과 함께 AI가 네트워크를 운영하고, 휴머노이드 로봇과 자율주행 등 AI 서비스를 뒷받침하는 6G의 청사진을 내놨다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T12:14:57+09:00",
+      "title": "모빌테크, AI로 인도네시아 자바 도시지역 지도 구축",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218786",
+      "source": "AI타임스",
+      "summary": "모빌테크는 인도네시아 공간정보청(BIG)이 발주한 국가 기본도 구축 사업 중 자바 1권역을 수주했다고 23일 밝혔다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T11:54:55+09:00",
+      "title": "일레븐랩스, 음성 입력·회의 기록 통합 데스크톱 앱 '일레븐AI' 공개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218777",
+      "source": "AI타임스",
+      "summary": "일레븐랩스는 회의 노트와 음성 입력을 통합한 데스크톱 앱 '일레븐AI(ElevenAI)'를 공개했다고 23일 밝혔다. 일레븐AI는 키를 누른 채 말하면 어떤 앱에서든 문장을 입력하는 음성 입력 기능을 지원한다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T11:36:42+09:00",
+      "title": "KT인베스트먼트, 800억 펀드로 반도체 등 AI 밸류체인 투자 나서",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218779",
+      "source": "AI타임스",
+      "summary": "KT인베스트먼트가 설립 이후 최대인 800억원 규모의 펀드를 결성하고 반도체·디스플레이를 비롯한 AI 밸류체인 전반에 투자를 확대한다. KT그룹의 벤처캐피털인 KT인베스트먼트는 800억원 규모 '케이티과학기술혁신투자조합'을 결성했다고 23일 밝혔다."
+    },
+    {
+      "date": "2026-12-23",
+      "published": "2026-12-23T11:34:02+09:00",
+      "title": "LGU+, 차량용 AI 에이전트 '익시 드라이빙' 출시",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218773",
+      "source": "AI타임스",
+      "summary": "LG유플러스는 차량용 AI 에이전트 '익시 드라이빙(ixi Driving)'을 출시했다고 23일 밝혔다. 익시 드라이빙은 내년 1월 출시 예정인 KG모빌리티(KGM) 신형 렉스턴의 플러그인 하이브리드(PHEV)에 처음 탑재된다."
+    },
+    {
+      "date": "2026-12-23",
       "published": "2026-12-23T04:00:00+09:00",
       "title": "GPT-6.3 Astra로 더 똑똑해진 새로운 금융 서비스용 ChatGPT",
       "url": "https://openai.com/ko-KR/index/chatgpt-financial-services-updates",
       "source": "OpenAI",
       "summary": "GPT-6.3 Astra로 새로워진 금융 서비스용 ChatGPT를 만나보세요."
+    },
+    {
+      "date": "2026-12-22",
+      "published": "2026-12-22T21:00:00+09:00",
+      "title": "OpenAI의 안전성 입증서 활용 방식과 최근 변화",
+      "url": "https://openai.com/ko-KR/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "summary": "OpenAI는 안전성 입증서를 바탕으로 학습을 언제 시작하거나 일시 중단할지 결정합니다. 각 팀이 정렬, 격리, 모니터링을 어떻게 평가하는지 설명합니다."
     },
     {
       "date": "2026-12-22",
@@ -3614,10 +3732,10 @@
       "location": "인천",
       "date": "2026-12-23",
       "added": "2026-12-23",
-      "summary": "인천디자인교육센터에서 디자인 산업군 종사자들의 직무능력 향상을 위해 1월 AI 기반 디자인 전략 기획 실무 교육의 교육생 모집합니다.",
       "period": "2026-12-22 ~ 2027-01-08",
       "start": "2026-12-22",
       "deadline": "2027-01-08",
+      "summary": "인천디자인교육센터에서 디자인 산업군 종사자들의 직무능력 향상을 위해 1월 AI 기반 디자인 전략 기획 실무 교육의 교육생 모집합니다.",
       "checked": "2026-12-23"
     },
     {
