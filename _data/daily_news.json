@@ -1,9 +1,220 @@
 {
-  "attempted_at": "2026-12-23T22:45:05+09:00",
+  "attempted_at": "2026-12-24T07:54:25+09:00",
   "missing": [],
   "available": true,
   "forecast_missing": false,
   "days": {
+    "2026-12-24": {
+      "stories": [
+        {
+          "title": "美 \"중국과 무역휴전 내년 7월 10일까지 6개월 연장 합의\"",
+          "url": "https://www.segye.com/newsView/20261224502029",
+          "source": "세계일보",
+          "time": "07:45",
+          "group": "사회",
+          "summary": "미국과 중국이 내년 1월 10일 만료인 무역 휴전을 7월 10일까지 6개월 연장하기로 합의했다고 도널드 트럼프 미 행정부가 23일(현지시간) 발표했다.",
+          "related": [
+            {
+              "title": "미·중 무역휴전 6개월 연장 합의…내년 7월까지 관세 갈등 유예",
+              "url": "https://www.mk.co.kr/news/world/12241841",
+              "source": "매일경제",
+              "time": "06:32",
+              "group": "국제",
+              "summary": ""
+            },
+            {
+              "title": "美재무 “中과 무역휴전 6개월 연장…내년 7월 10일까지”",
+              "url": "https://www.donga.com/news/Inter/article/all/20261224/135259776/1",
+              "source": "동아일보",
+              "time": "06:31",
+              "group": "국제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "포스텍 학생총회서도 조희대 탄핵소추 규탄 결의안 가결",
+          "url": "https://www.donga.com/news/Society/article/all/20261224/135259758/1",
+          "source": "동아일보",
+          "time": "06:05",
+          "group": "정치",
+          "summary": "포스텍(POSTECH) 학생들이 개교 이후 첫 전체 학생총회를 열고 조희대 대법원장 탄핵소추 추진을 규탄하는 결의안을 가결했다.",
+          "related": [
+            {
+              "title": "포스텍 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
+              "url": "https://www.yna.co.kr/view/AKR20261224003700053",
+              "source": "연합뉴스",
+              "time": "04:26",
+              "group": "정치",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "앤트로픽 10.9% 급등⋯ 미 뉴욕증시 일제히 상승 마감",
+          "url": "https://www.kmib.co.kr/article/20261224500033",
+          "source": "국민일보",
+          "time": "05:45",
+          "group": "경제",
+          "summary": "앤트로픽 등 기술주가 강세를 보이자 23일(현지시간) 미국 뉴욕증시는 하루 만에 반등에 성공했다.",
+          "related": [
+            {
+              "title": "뉴욕증시, 기술주 강세에 반등…엔비디아 4%↑·앤트로픽 11%↑",
+              "url": "https://www.yna.co.kr/view/AKR20261224007751072",
+              "source": "연합뉴스",
+              "time": "07:25",
+              "group": "경제",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "증시 조정·반도체 불확실성에 소비심리 3개월째 하락…8개월 만에 최저",
+          "url": "https://www.mk.co.kr/news/economy/12241839",
+          "source": "매일경제",
+          "time": "06:28",
+          "group": "산업·과학",
+          "summary": "국내외 증시 조정과 반도체 업황 불확실성 등의 영향으로 소비자심리가 석 달 연속 하락했다.",
+          "related": []
+        },
+        {
+          "title": "日, 중의원 31석 감축법 가결… 전후 최대규모",
+          "url": "https://www.donga.com/news/Inter/article/all/20261224/135259309/2",
+          "source": "동아일보",
+          "time": "04:30",
+          "group": "국제",
+          "summary": "중의원(하원) 비례대표 전체 의석 중 31석을 줄이는 것이 골자로 제2차 세계대전 종전 이후 일본에서 추진된 최대 규모의 의석수 감축이다.",
+          "related": []
+        },
+        {
+          "title": "K팝-불꽃쇼… 31일 명동서 새해 카운트다운",
+          "url": "https://www.donga.com/news/Society/article/all/20261224/135258241/2",
+          "source": "동아일보",
+          "time": "04:30",
+          "group": "생활·문화",
+          "summary": "서울 중구는 롯데백화점 주관으로 31일 명동 롯데영플라자 초대형 전광판(롯데타운라이트)을 배경으로 ‘2027 카운트다운 명동스퀘어 페스티벌’을 개최한다고 23일 밝혔다.",
+          "related": [
+            {
+              "title": "송파 석촌호수서 새해 카운트다운…공연·불꽃쇼·레이저쇼",
+              "url": "https://www.yna.co.kr/view/AKR20261224015500004",
+              "source": "연합뉴스",
+              "time": "07:29",
+              "group": "생활·문화",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "크리스마스 이브 출근길 짙은 안개…전국 곳곳 비·눈",
+          "url": "https://www.yna.co.kr/view/AKR20261224005200034",
+          "source": "연합뉴스",
+          "time": "05:33",
+          "group": "사회",
+          "summary": "크리스마스 이브이자 목요일인 24일은 전국 곳곳에 오전까지 짙은 안개가 끼는 곳이 많겠다.",
+          "related": [
+            {
+              "title": "크리스마스이브, 제주·남부엔 비…내륙엔 짙은 안개",
+              "url": "https://www.khan.co.kr/article/202612240736001/",
+              "source": "경향신문",
+              "time": "07:36",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "지난해 ‘매출 0원’ 사업자 36만명 육박···4명 중 3명은 월평균 사업소득 100만원 미만",
+          "url": "https://www.khan.co.kr/article/202612240710001/",
+          "source": "경향신문",
+          "time": "07:10",
+          "group": "경제",
+          "summary": "정효진 기자지난해 ‘매출 0원’ 사업자가 36만명에 육박한 것으로 나타났다.",
+          "related": [
+            {
+              "title": "작년 '매출 0원' 사업자 35만7천명…1년 새 4만6천명 늘어",
+              "url": "https://www.yna.co.kr/view/AKR20261223161000002",
+              "source": "연합뉴스",
+              "time": "06:13",
+              "group": "사회",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "포스코DX, AI 사업 전담조직 신설",
+          "url": "https://www.segye.com/newsView/20261223515977",
+          "source": "세계일보",
+          "time": "06:00",
+          "group": "산업·과학",
+          "summary": "포스코DX가 피지컬 인공지능(AI)과 에이전틱 AI 사업을 전담하는 조직을 신설해 외부 기업을 대상으로 한 AI 사업을 본격화한다.",
+          "related": [
+            {
+              "title": "포스코DX, 사장 직속 AI 사업 전담조직 신설",
+              "url": "https://www.donga.com/news/Physical AI/article/all/20261223/135257104/2",
+              "source": "동아일보",
+              "time": "00:30",
+              "group": "산업·과학",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "국회 앞 집결한 '탄핵규탄' 대학생들…사고 없이 마무리",
+          "url": "https://www.yna.co.kr/view/AKR20261223181051004",
+          "source": "연합뉴스",
+          "time": "00:12",
+          "group": "정치",
+          "summary": "조희대 대법원장 탄핵소추를 규탄하는 대학생들이 23일 국회 앞에서 대규모 집회를 마무리했다.",
+          "related": []
+        },
+        {
+          "title": "한국나노기술원, 국산 '8인치 에피소재' GaN 전력반도체로 제작·검증",
+          "url": "https://www.etnews.com/20261220000088",
+          "source": "전자신문",
+          "time": "04:00",
+          "group": "산업·과학",
+          "summary": "데이터센터 전력 손실을 줄이고 로봇 구동장치를 작게 만드는 데 활용되는 반도체가 국산 소재로 구현됐다.",
+          "related": []
+        },
+        {
+          "title": "서울시 2027년 통합돌봄 예산 162% 늘린다",
+          "url": "https://www.segye.com/newsView/20261223520359",
+          "source": "세계일보",
+          "time": "06:00",
+          "group": "사회",
+          "summary": "시에 따르면 내년 통합돌봄 예산은 262억원으로 확정됐다.",
+          "related": []
+        }
+      ],
+      "weather": [
+        {
+          "city": "서울",
+          "low": -3,
+          "high": 4,
+          "code": 3
+        },
+        {
+          "city": "수원",
+          "low": -4,
+          "high": 5,
+          "code": 3
+        },
+        {
+          "city": "대전",
+          "low": 0,
+          "high": 7,
+          "code": 3
+        },
+        {
+          "city": "부산",
+          "low": 3,
+          "high": 12,
+          "code": 3
+        }
+      ],
+      "weather_at": "2026-12-24T07:54:25+09:00",
+      "checked_at": "2026-12-24T07:54:25+09:00"
+    },
     "2026-12-23": {
       "stories": [
         {
