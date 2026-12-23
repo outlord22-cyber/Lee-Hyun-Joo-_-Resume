@@ -1,19 +1,17 @@
 {
   "jobs": {
-    "state": "partial",
-    "attempted_at": "2026-12-23T14:59:39+09:00",
-    "checked_at": "2026-12-23T14:59:39+09:00",
-    "changed_at": "2026-12-23T14:59:39+09:00",
+    "state": "ok",
+    "attempted_at": "2026-12-23T22:46:33+09:00",
+    "checked_at": "2026-12-23T22:46:33+09:00",
+    "changed_at": "2026-12-23T22:46:33+09:00",
     "added": 2,
-    "missed": [
-      "Applied Materials"
-    ],
+    "missed": [],
     "pending": 0
   },
   "training": {
     "state": "ok",
-    "attempted_at": "2026-12-23T14:59:39+09:00",
-    "checked_at": "2026-12-23T14:59:39+09:00",
+    "attempted_at": "2026-12-23T22:46:33+09:00",
+    "checked_at": "2026-12-23T22:46:33+09:00",
     "changed_at": "2026-12-22T00:15:32+09:00",
     "added": 0,
     "missed": [],
@@ -21,26 +19,26 @@
   },
   "tech": {
     "state": "ok",
-    "attempted_at": "2026-12-23T14:59:39+09:00",
-    "checked_at": "2026-12-23T14:59:39+09:00",
-    "changed_at": "2026-12-22T23:02:30+09:00",
-    "added": 0,
+    "attempted_at": "2026-12-23T22:46:33+09:00",
+    "checked_at": "2026-12-23T22:46:33+09:00",
+    "changed_at": "2026-12-23T22:46:33+09:00",
+    "added": 3,
     "missed": [],
     "pending": 0
   },
   "ai": {
     "state": "ok",
-    "attempted_at": "2026-12-23T14:59:39+09:00",
-    "checked_at": "2026-12-23T14:59:39+09:00",
-    "changed_at": "2026-12-23T14:59:39+09:00",
-    "added": 13,
+    "attempted_at": "2026-12-23T22:46:33+09:00",
+    "checked_at": "2026-12-23T22:46:33+09:00",
+    "changed_at": "2026-12-23T22:46:33+09:00",
+    "added": 18,
     "missed": [],
     "pending": 0
   },
   "ai_kr": {
     "state": "ok",
-    "attempted_at": "2026-12-23T14:59:39+09:00",
-    "checked_at": "2026-12-23T14:59:39+09:00",
+    "attempted_at": "2026-12-23T22:46:33+09:00",
+    "checked_at": "2026-12-23T22:46:33+09:00",
     "changed_at": "2026-12-23T08:06:42+09:00",
     "added": 0,
     "missed": [],
