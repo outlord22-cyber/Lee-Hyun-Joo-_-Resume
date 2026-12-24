@@ -1,4 +1,4 @@
-import {DEFAULTS,simulateScenario,sampleAt,simulationCsv} from './particle-model.mjs';
+import {DEFAULTS,simulateScenario,sampleAt,simulationCsv} from './particle-model.mjs?v=langmuir-1';
 
 const SVG_NS='http://www.w3.org/2000/svg';
 const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
@@ -27,7 +27,7 @@ function pointOnRoute(points,progress){
 
 export function mountParticleSimulator(app){
   const find=id=>app.querySelector('#'+id);
-  const controls={dose:find('pp-dose'),pulse:find('pp-pulse'),tau:find('pp-tau'),delay:find('pp-delay'),response:find('pp-response'),blank:find('pp-blank')};
+  const controls={dose:find('pp-dose'),pulse:find('pp-pulse'),tau:find('pp-tau'),delay:find('pp-delay'),response:find('pp-response'),langmuir:find('pp-langmuir'),blank:find('pp-blank')};
   const play= find('pp-play'),pauseButton=find('pp-pause'),reset=find('pp-reset'),timeSlider=find('pp-time'),status=find('pp-status');
   const csvButton=find('pp-download-csv'),downloadLink=find('pp-download-link');
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,29 +66,34 @@ export function mountParticleSimulator(app){
   function createChart(svg,kind){
     const width=Math.max(250,Math.round(svg.getBoundingClientRect().width)),height=Math.max(220,Math.round(svg.getBoundingClientRect().height));
     const left=48,right=width-15,top=18,bottom=height-39,small=width<410;
-    const min=kind==='oes'?.70:0,max=kind==='oes'?1.30:niceCeiling(Math.max(scenario.summary.finalProbeAccum*1.1,.1));
+    const relative=kind!=='probe';
+    const min=relative?.70:0,max=relative?1.30:niceCeiling(Math.max(scenario.summary.finalProbeAccum*1.1,.1));
     const x=value=>left+value/scenario.params.totalTime*(right-left),y=value=>bottom-(value-min)/(max-min)*(bottom-top);
     svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.replaceChildren();
-    svg.append(svgNode('title',{},kind==='oes'?'가정한 두 Ar I 발광선의 상대강도 시간응답':'가정한 누적 표면 부착 지표의 시간응답'));
+    svg.append(svgNode('title',{},svg.getAttribute('aria-label')));
     const start=scenario.params.injectionStart+scenario.params.delay,end=Math.min(scenario.params.totalTime,start+scenario.params.pulse);
     svg.append(svgNode('rect',{x:x(start),y:top,width:Math.max(0,x(end)-x(start)),height:bottom-top,fill:'#eaf1e6'}));
-    const ticks=kind==='oes'?[.70,.85,1,1.15,1.30]:Array.from({length:5},(_,i)=>max*i/4);
+    const ticks=relative?[.70,.85,1,1.15,1.30]:Array.from({length:5},(_,i)=>max*i/4);
     for(const tick of ticks){
-      svg.append(svgNode('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:'#e0e7df','stroke-width':1}),svgNode('text',{x:left-8,y:y(tick)+4,'text-anchor':'end'},kind==='oes'?decimal(tick,2):decimal(tick,max<1?2:1)));
+      svg.append(svgNode('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:'#e0e7df','stroke-width':1}),svgNode('text',{x:left-8,y:y(tick)+4,'text-anchor':'end'},relative?decimal(tick,2):decimal(tick,max<1?2:1)));
     }
     const interval=small?20:10;
     for(let t=0;t<=scenario.params.totalTime;t+=interval){
       svg.append(svgNode('line',{x1:x(t),x2:x(t),y1:bottom,y2:bottom+5,stroke:'#aebdb0'}),svgNode('text',{x:x(t),y:bottom+21,'text-anchor':'middle'},String(t)));
     }
     svg.append(svgNode('line',{x1:left,x2:right,y1:bottom,y2:bottom,stroke:'#aebdb0'}),svgNode('text',{x:right,y:height-2,'text-anchor':'end',class:'pp-axis-label'},'시간 (s)'));
-    if(kind==='oes')svg.append(svgNode('line',{x1:left,x2:right,y1:y(1),y2:y(1),stroke:'#a3b3a2','stroke-width':1.2,'stroke-dasharray':'5 4'}));
-    const channels=kind==='oes'?[{field:'oes750',color:'#356e97'},{field:'oes811',color:'#886093'}]:[{field:'probeAccum',color:'#9b7048'}];
+    if(relative)svg.append(svgNode('line',{x1:left,x2:right,y1:y(1),y2:y(1),stroke:'#a3b3a2','stroke-width':1.2,'stroke-dasharray':'5 4'}));
+    const channels={
+      oes:[{field:'oes750',color:'#356e97'},{field:'oes811',color:'#886093'}],
+      probe:[{field:'probeAccum',color:'#9b7048'}],
+      langmuir:[{field:'neRatio',color:'#007566'},{field:'teRatio',color:'#ae4a48',dash:'7 5'}],
+    }[kind];
     const markers=[];
     for(const channel of channels){
       const points=scenario.samples.map(sample=>[x(sample.t),y(sample[channel.field])]);
       const path=points.map((point,i)=>(i?'L':'M')+point.map(n=>decimal(n,2)).join(' ')).join(' ');
       if(kind==='probe')svg.append(svgNode('path',{d:path+` L${right} ${bottom} L${left} ${bottom} Z`,fill:'#f2e9de',opacity:.7}));
-      svg.append(svgNode('path',{d:path,fill:'none',stroke:channel.color,'stroke-width':2.3,'stroke-linejoin':'round','stroke-linecap':'round'}));
+      svg.append(svgNode('path',{d:path,fill:'none',stroke:channel.color,'stroke-dasharray':channel.dash||'none','stroke-width':2.3,'stroke-linejoin':'round','stroke-linecap':'round'}));
       const dot=svgNode('circle',{cx:x(currentTime),cy:y(0),r:4.2,fill:channel.color,stroke:'white','stroke-width':1.4});markers.push({...channel,node:dot});
     }
     const cursor=svgNode('line',{x1:x(currentTime),x2:x(currentTime),y1:top,y2:bottom,stroke:'#405f4b','stroke-width':1.3,'stroke-dasharray':'4 3'});
@@ -96,7 +101,7 @@ export function mountParticleSimulator(app){
     return {svg,kind,width,height,left,right,top,bottom,x,y,cursor,markers};
   }
   function renderCharts(){
-    charts.length=0;charts.push(createChart(find('pp-oes-chart'),'oes'),createChart(find('pp-probe-chart'),'probe'));updateFrame();
+    charts.length=0;charts.push(createChart(find('pp-oes-chart'),'oes'),createChart(find('pp-probe-chart'),'probe'),createChart(find('pp-langmuir-chart'),'langmuir'));updateFrame();
   }
   function queueCharts(){if(renderFrame)return;renderFrame=requestAnimationFrame(()=>{renderFrame=0;renderCharts();});}
 
@@ -142,6 +147,9 @@ export function mountParticleSimulator(app){
     timeSlider.value=String(currentTime);timeSlider.setAttribute('aria-valuetext',decimal(currentTime)+'초');
     find('pp-time-value').textContent=decimal(currentTime);
     find('pp-read-750').textContent=decimal(sample.oes750,3);find('pp-read-811').textContent=decimal(sample.oes811,3);
+    find('pp-read-ne').textContent=decimal(sample.neRatio,3);
+    find('pp-read-te').textContent=decimal(sample.teRatio,3);
+    find('pp-lp-time').textContent=decimal(currentTime)+' s';
     find('pp-read-probe').textContent=decimal(sample.probeAccum,3);
     find('pp-read-inventory').replaceChildren(document.createTextNode(decimal(sample.inventory,2)+' '));
     const unit=document.createElement('small');unit.textContent='a.u.';find('pp-read-inventory').append(unit);
@@ -153,8 +161,8 @@ export function mountParticleSimulator(app){
   function updateScenario(){
     stop();clearDownload();
     try{
-      scenario=simulateScenario({...DEFAULTS,dose:controls.blank.checked?0:Number(controls.dose.value),pulse:Number(controls.pulse.value),tau:Number(controls.tau.value),delay:Number(controls.delay.value),response:controls.response.value});
-      currentTime=Math.min(currentTime,scenario.params.totalTime);labelControls();renderCharts();report('조건을 반영했습니다. 현재 시점은 유지하며 두 그래프를 함께 비교할 수 있습니다.');
+      scenario=simulateScenario({...DEFAULTS,dose:controls.blank.checked?0:Number(controls.dose.value),pulse:Number(controls.pulse.value),tau:Number(controls.tau.value),delay:Number(controls.delay.value),response:controls.response.value,langmuir:controls.langmuir.value});
+      currentTime=Math.min(currentTime,scenario.params.totalTime);labelControls();renderCharts();report('조건을 반영했습니다. 현재 시점은 유지하며 세 그래프를 함께 비교할 수 있습니다.');
     }catch(error){report('시나리오를 계산하지 못했습니다. 페이지를 새로고침해 주세요.',true);}
   }
   function tick(now){
@@ -166,7 +174,7 @@ export function mountParticleSimulator(app){
   }
   play.addEventListener('click',()=>{
     if(playing)return;if(currentTime>=scenario.params.totalTime)setTime(0);
-    playing=true;lastFrame=null;setButtons();report('재생 중입니다. 두 그래프와 장비 화면이 같은 시각을 표시합니다.');frameId=requestAnimationFrame(tick);
+    playing=true;lastFrame=null;setButtons();report('재생 중입니다. 세 그래프와 장비 화면이 같은 시각을 표시합니다.');frameId=requestAnimationFrame(tick);
   });
   pauseButton.addEventListener('click',()=>stop(true));
   reset.addEventListener('click',()=>{stop();setTime(0);report('시간을 0초로 돌렸습니다. 공급 조건은 유지했습니다.');});
@@ -174,13 +182,14 @@ export function mountParticleSimulator(app){
   timeSlider.addEventListener('change',()=>report(`${decimal(currentTime)}초를 선택했습니다.`));
   for(const name of ['dose','pulse','tau','delay'])controls[name].addEventListener('input',updateScenario);
   controls.response.addEventListener('change',updateScenario);
+  controls.langmuir.addEventListener('change',updateScenario);
   controls.blank.addEventListener('change',()=>{
     if(controls.blank.checked){savedDose=Number(controls.dose.value);controls.dose.value='0';}
     else controls.dose.value=String(savedDose);
     updateScenario();
   });
   for(const button of app.querySelectorAll('[data-pp-dose]'))button.addEventListener('click',()=>{controls.blank.checked=false;controls.dose.value=button.dataset.ppDose;updateScenario();});
-  for(const svg of [find('pp-oes-chart'),find('pp-probe-chart')])svg.addEventListener('pointerdown',event=>{
+  for(const svg of [find('pp-oes-chart'),find('pp-probe-chart'),find('pp-langmuir-chart')])svg.addEventListener('pointerdown',event=>{
     if(event.button!==0&&event.pointerType==='mouse')return;
     const chart=charts.find(c=>c.svg===svg);if(!chart)return;
     const rect=svg.getBoundingClientRect(),local=(event.clientX-rect.left)*chart.width/rect.width;
@@ -193,7 +202,7 @@ export function mountParticleSimulator(app){
       report('SIMULATED 표시가 포함된 가상 파형을 준비했습니다. 자동 다운로드가 시작되지 않으면 5분 안에 직접 받기 링크를 누르세요.');
     }catch(error){report('CSV를 준비하지 못했습니다. 다시 시도해 주세요.',true);}
   });
-  const observer=new ResizeObserver(queueCharts);observer.observe(find('pp-oes-chart'));observer.observe(find('pp-probe-chart'));
+  const observer=new ResizeObserver(queueCharts);observer.observe(find('pp-oes-chart'));observer.observe(find('pp-probe-chart'));observer.observe(find('pp-langmuir-chart'));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('pagehide',()=>{stop();clearDownload();if(renderFrame)cancelAnimationFrame(renderFrame);renderFrame=0;});
   reducedMotion.addEventListener('change',()=>{find('pp-motion-note').hidden=!reducedMotion.matches;if(reducedMotion.matches)stop();updateFrame();});

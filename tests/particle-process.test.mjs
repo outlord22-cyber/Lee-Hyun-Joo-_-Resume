@@ -218,3 +218,26 @@ test('CSV repeats uncalibrated concept labels, units and model assumptions on ev
     assert.equal(Number(row.oes811_coefficient), -0.12);
   }
 });
+
+test('Langmuir examples vary independently from OES and share the same timeline and blank', () => {
+  const profiles = {density:[-1,0], temperature:[0,-1], combined:[-1,1], unchanged:[0,0]};
+  for (const [langmuir, signs] of Object.entries(profiles)) {
+    const blank = simulateScenario({langmuir,dose:0});
+    assert.ok(blank.samples.every(s => s.neRatio === 1 && s.teRatio === 1));
+    const run = simulateScenario({langmuir});
+    const alt = simulateScenario({langmuir,response:'increase'});
+    const point = sampleAt(run, 17.15);
+    const ratios = s => [s.neRatio,s.teRatio];
+    assert.deepEqual(ratios(sampleAt(run,9.5)),[1,1]);
+    assert.deepEqual(ratios(point).map(x => Math.sign(x-1)),signs);
+    assert.deepEqual(ratios(point),ratios(sampleAt(alt,17.15)));
+    assert.notEqual(point.oes750, sampleAt(alt,17.15).oes750);
+    const rows = simulationCsv(run).trim().split('\r\n');
+    const fields = rows[0].split(',');
+    const entry = rows[181].split(',');
+    assert.equal(entry[fields.indexOf('langmuir_scenario')],langmuir);
+    assert.equal(Number(entry[fields.indexOf('assumed_ne_over_ne0')]),run.samples[180].neRatio);
+    assert.equal(Number(entry[fields.indexOf('assumed_Te_over_Te0')]),run.samples[180].teRatio);
+  }
+  assert.equal(simulateScenario({langmuir:'__proto__'}).params.langmuir,DEFAULTS.langmuir);
+});

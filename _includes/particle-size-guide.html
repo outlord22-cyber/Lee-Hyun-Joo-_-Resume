@@ -5,10 +5,10 @@
   <summary>01　두 논문의 연구 질문과 실험 순서</summary>
   <h3>논문 1 · 공급량에 따른 플라즈마 응답과 표면 부착</h3>
   <p lang="en">Time-Resolved Optical Emission and Surface Deposition Responses to Controlled Carbon Particle Injection in Ar/O₂ Plasmas</p>
-  <p>보유한 동일 로트의 시료로 시작합니다. 무분말 조건에서도 같은 캐리어 가스와 밸브 동작을 적용해 압력 변화만으로 생기는 발광 신호를 확인합니다. 분말을 넣은 뒤 두 계측 신호가 대조군과 구분되고 반복 측정에서도 경향이 유지되는지 봅니다.</p>
+  <p>보유한 동일 로트의 시료로 시작합니다. 무분말 조건에서도 같은 캐리어 가스와 밸브 동작을 적용해 압력 변화만으로 생기는 발광 신호를 확인합니다. 분말을 넣은 뒤 OES와 증착막 프로브 신호를 대조군과 비교합니다. 같은 실험에서 RF 보상형 랑뮤어 프로브(Langmuir probe)로 전자 상태를 함께 진단하고 그 경향이 반복되는지 봅니다.</p>
   <h3>논문 2 · 공급량이 달라질 때의 입자 크기 분류</h3>
   <p lang="en">Machine Learning-Assisted Classification of Carbon Particle Size Using Time-Resolved Optical Emission and Deposition Probe Signals in Ar/O₂ Plasmas</p>
-  <p>같은 재질과 유사한 형상의 시료를 입도별로 준비합니다. 같은 질량에서 크기만 바꿔 본 뒤, 각 크기에 대해 공급량도 바꿉니다. 별도로 측정한 입도와 예측을 대조해 OES 단독 판정이 가능한지, 프로브를 더하면 개선되는지 평가합니다.</p>
+  <p>같은 재질과 유사한 형상의 시료를 입도별로 준비합니다. 같은 질량에서 크기만 바꿔 본 뒤, 각 크기에 대해 공급량도 바꿉니다. 별도로 측정한 입도와 예측을 대조해 OES 단독 판정이 가능한지, 증착막 프로브를 더하면 개선되는지 평가합니다.</p>
   <div class="vm-scroll">
     <table>
       <thead><tr><th scope="col">예비 실험</th><th scope="col">비교 조건</th><th scope="col">독립 실험 횟수</th></tr></thead>
@@ -49,15 +49,19 @@
 </details>
 
 <details>
-  <summary>04　OES와 증착막 프로브에서 읽을 물리적 변화</summary>
+  <summary>04　OES·증착막·랑뮤어 프로브 동시 측정</summary>
   <p>입자가 전자와 이온을 포집하면 전하 균형과 전자 에너지 분포가 달라질 수 있습니다. 직접 여기가 지배적인 조건에서 Ar 발광은 간단히 <strong>I<sub>λ</sub> ∝ ∫ n<sub>e</sub> n<sub>Ar</sub> k<sub>exc,λ</sub>(f<sub>e</sub>) dl</strong>로 표현할 수 있습니다. 관측 경로를 따라 전자밀도, Ar 중성종 밀도, 전자 에너지 분포에 따른 여기 반응률이 함께 반영됩니다.</p>
   <p>준안정종을 통한 단계적 여기와 소광도 영향을 줍니다. 쉬스와 플라즈마 중심에서 발광 변화 방향이 다를 수 있으므로 광섬유의 높이·각도와 노출 조건을 고정합니다. 발광 감소만으로 전자밀도 감소나 특정 입경을 확정하기 어렵습니다.</p>
   <ul>
     <li><strong>Ar I 750.4·811.5 nm</strong>의 주입 전 대비 변화율, 강도비 변화, 초기 기울기, 변화 면적, 응답 지연과 회복시간을 비교합니다. Ar I 751.5·763.5 nm도 측정하면 다른 발광선과 일관되는지 확인할 수 있습니다.</li>
     <li><strong>O I 777·844.6 nm 부근</strong>의 발광은 산소계 반응을 살펴볼 보조 신호입니다. 가까운 발광선이 장비에서 겹치는지 확인하고, 구분되지 않으면 적분 파장 범위를 기록합니다.</li>
     <li><strong>증착막 프로브</strong>는 원신호 변화량과 기울기, OES와의 응답 시차, 공급 중단 후 잔류 변화를 비교합니다. 센서의 응답 지연, 탄소 부착과 산화·제거가 겹칠 수 있어 측정 원리와 교정을 확인한 뒤 물리량으로 환산합니다.</li>
+    <li><strong>RF 보상형 랑뮤어 프로브</strong>의 전류–전압(I–V) 곡선에서 전자 밀도 nₑ (m⁻³), 유효 전자 온도 Tₑ (eV), 플라즈마 전위 Vₚ와 부유 전위 V<sub>f</sub> (V)를 구합니다. 위치와 전위 기준을 고정하고 무분말 조건에서 탐침 삽입 영향과 표면 오염에 따른 기준선 변화를 확인합니다.</li>
     <li><strong>공정 로그</strong>로 RF 순방향·반사 전력, 압력과 유량 변화가 주입과 동시에 발생했는지 확인합니다. 회복이 관측창 안에 끝나지 않으면 해당 시간을 미확인으로 남깁니다.</li>
   </ul>
+  <h3>같은 주입에서 발광과 전자 상태가 함께 바뀔까?</h3>
+  <p>주입 전·주입 중·공급 중단 후로 나누고, 각 스윕의 시작과 끝에 맞춰 OES와 증착막 신호를 요약합니다. 발광은 광경로를 따라 모이고 탐침은 국소 상태를 읽습니다. 두 신호의 시간차가 스윕 시간보다 짧으면 선후 관계를 보류합니다.</p>
+  <p>랑뮤어 I–V 원본과 분석값은 같은 <code>run_id</code>로 별도 보관합니다. 이 페이지의 CSV 양식과 분류기는 기존 OES·증착막·공정 데이터만 사용합니다. 입도 등급은 독립적으로 측정한 입도로 검증합니다.</p>
   <p>입경에 따른 회복시간의 순서는 실험으로 검증합니다. 중력, 전기력, 기체와 이온의 항력, 챔버 벽면 손실이 함께 작용할 수 있습니다.</p>
 </details>
 
@@ -69,8 +73,8 @@
       <thead><tr><th scope="col">입력 조합</th><th scope="col">검증할 질문</th></tr></thead>
       <tbody>
         <tr><th scope="row">OES 단독</th><td>발광 신호만으로도 새 실험의 크기 등급이 구분되는가?</td></tr>
-        <tr><th scope="row">프로브 단독</th><td>표면 부착 관련 신호에 어떤 크기 정보가 남는가?</td></tr>
-        <tr><th scope="row">OES + 프로브</th><td>두 신호가 서로의 오분류를 줄여 주는가?</td></tr>
+        <tr><th scope="row">증착막 프로브 단독</th><td>표면 부착 관련 신호에 어떤 크기 정보가 남는가?</td></tr>
+        <tr><th scope="row">OES + 증착막 프로브</th><td>두 신호가 서로의 오분류를 줄여 주는가?</td></tr>
         <tr><th scope="row">공급량·공정 로그</th><td>실험 조건 자체가 특정 등급과 맞물려 정답을 알려 주는가?</td></tr>
       </tbody>
     </table>
@@ -86,6 +90,7 @@
   <ul>
     <li><a href="https://doi.org/10.1103/PhysRevLett.102.215001" target="_blank" rel="noopener noreferrer">Hübner &amp; Melzer · Physical Review Letters (2009)</a> — Ar 방전의 쉬스 팽창 구간에서 2~3 µm 입자와 10~12 µm 입자의 발광 변화 방향이 달랐습니다. RF 위상과 위치를 분해한 결과입니다.</li>
     <li><a href="https://doi.org/10.1103/PhysRevE.83.036411" target="_blank" rel="noopener noreferrer">Melzer 외 · Physical Review E (2011)</a> — 플라즈마 중심과 쉬스의 응답 차이를 보여 주어 광학 관측 위치를 고정할 근거가 됩니다.</li>
+    <li><a href="https://doi.org/10.1088/1361-6595/ab7cbe" target="_blank" rel="noopener noreferrer">Fiebrandt 외 · Ar/O₂ ICP 발광과 탐침 진단 (2020)</a> — 전자 밀도와 에너지 분포를 함께 사용한 분광 해석 사례입니다.</li>
     <li><a href="https://infoscience.epfl.ch/entities/publication/f6daad8c-a3e7-49b4-948f-855aa91b4237" target="_blank" rel="noopener noreferrer">Strahm 외 · SiH₄/H₂ 분말 생성 진단 (2009)</a> — 시간 분해 OES로 분말의 생성·성장·배출 단계를 구분했습니다.</li>
     <li><a href="https://doi.org/10.1038/s41598-023-49818-3" target="_blank" rel="noopener noreferrer">Scientific Reports (2024)</a> 및 <a href="https://doi.org/10.1088/1361-6595/ad7c79" target="_blank" rel="noopener noreferrer">Peláez 외 · Plasma Sources Science and Technology (2024)</a> — Ar/C₂H₂에서 발광·광산란·소광과 현미경 관찰을 병행해 입자 거동을 분석했습니다.</li>
     <li><a href="https://doi.org/10.3390/coatings11101221" target="_blank" rel="noopener noreferrer">Park 외 · Coatings (2021)</a> — 질소 플라즈마에서 OES와 독립 진단 데이터를 연결해 전자밀도와 전자온도를 추정한 가상 계측 사례입니다.</li>

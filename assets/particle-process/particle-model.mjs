@@ -14,6 +14,7 @@ export const DEFAULTS = Object.freeze({
   tau: 6,
   delay: 1.5,
   response: 'decrease',
+  langmuir: 'density',
   probeLag: 2,
   probeFraction: 0.12,
   wallFraction: 0.28,
@@ -27,10 +28,18 @@ const RESPONSE_COEFFICIENTS = Object.freeze({
   increase: Object.freeze([0.22, 0.13]),
   mixed: Object.freeze([0.18, -0.12]),
 });
+// Independently chosen hypotheses for fractional changes from the pre-feed
+// baseline. No I-V inversion and no mapping from emission to plasma quantities.
+const LANGMUIR_CASES = Object.freeze({
+  density: Object.freeze([-0.20, 0]),
+  temperature: Object.freeze([0, -0.10]),
+  combined: Object.freeze([-0.20, 0.10]),
+  unchanged: Object.freeze([0, 0]),
+});
 const HALF_RESPONSE_INVENTORY = 4;
 const CONTINUOUS_FIELDS = [
   'inventory', 'probeRate', 'probeActual', 'probeAccum', 'oes750', 'oes811',
-  'injected', 'exhausted', 'wall',
+  'injected', 'exhausted', 'wall', 'neRatio', 'teRatio',
 ];
 
 function numeric(value, fallback) {
@@ -63,6 +72,8 @@ function normalize(input) {
     delay: bounded(value.delay, DEFAULTS.delay, 0, 5),
     response: Object.hasOwn(RESPONSE_COEFFICIENTS, value.response)
       ? value.response : DEFAULTS.response,
+    langmuir: Object.hasOwn(LANGMUIR_CASES, value.langmuir)
+      ? value.langmuir : DEFAULTS.langmuir,
     probeLag: bounded(value.probeLag, DEFAULTS.probeLag, 0, 60),
     probeFraction,
     wallFraction,
@@ -161,6 +172,7 @@ function advance(state, dt, feed, params) {
 function sample(t, state, params) {
   const saturation = state.inventory / (state.inventory + HALF_RESPONSE_INVENTORY);
   const [coefficient750, coefficient811] = RESPONSE_COEFFICIENTS[params.response];
+  const [neChange, teChange] = LANGMUIR_CASES[params.langmuir];
   const exhaustFraction = Math.max(0, 1 - params.probeFraction - params.wallFraction);
   return {
     t,
@@ -172,6 +184,8 @@ function sample(t, state, params) {
     probeAccum: state.probeAccum,
     oes750: 1 + coefficient750 * saturation,
     oes811: 1 + coefficient811 * saturation,
+    neRatio: 1 + neChange * saturation,
+    teRatio: 1 + teChange * saturation,
     injected: injectedAt(t, params),
     exhausted: state.lost * exhaustFraction,
     wall: state.lost * params.wallFraction,
@@ -280,10 +294,12 @@ export function simulationCsv(result) {
     't_s', 'command_relative_rate', 'feed_relative_rate', 'inventory_au',
     'probe_rate_au_per_s', 'probe_actual_au', 'probe_accum_au',
     'oes750_I_over_I0', 'oes811_I_over_I0', 'injected_au', 'exhausted_au', 'wall_au', 'phase',
+    'langmuir_scenario', 'assumed_ne_coefficient', 'assumed_Te_coefficient',
+    'assumed_ne_over_ne0', 'assumed_Te_over_Te0',
   ];
   const metadata = [
-    'concept_simulation', 'uncalibrated', 'well_mixed_0D_v1', 'a.u.', 's', 'I/I0',
-    'prescribed transport delay; residence loss split into probe/wall/exhaust; arbitrary OES coefficients; lagged cumulative deposition; no oxidation/re-entrainment; blank carrier transient omitted; no ne/Te/size inference',
+    'concept_simulation', 'uncalibrated', 'well_mixed_0D_v2', 'a.u.', 's', 'I/I0',
+    'prescribed transport delay; residence loss split into probe/wall/exhaust; arbitrary OES coefficients; lagged cumulative deposition; no oxidation/re-entrainment; blank carrier transient omitted; no ne/Te/size inference; assumed Langmuir ratios use C/(C+4) independently of OES; no measured I-V',
     params.dose, params.pulse, params.tau, params.delay, params.response,
     params.probeLag, params.probeFraction, params.wallFraction,
     Math.max(0, 1 - params.probeFraction - params.wallFraction),
@@ -296,6 +312,7 @@ export function simulationCsv(result) {
       point.t, point.command, point.feed, point.inventory, point.probeRate,
       point.probeActual, point.probeAccum, point.oes750, point.oes811,
       point.injected, point.exhausted, point.wall, point.phase,
+      params.langmuir, ...LANGMUIR_CASES[params.langmuir], point.neRatio, point.teRatio,
     ].map(csvCell).join(','));
   }
   // UTF-8 BOM helps spreadsheet applications preserve labels; CRLF is CSV-safe.
