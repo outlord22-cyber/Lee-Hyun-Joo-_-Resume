@@ -1,10 +1,14 @@
-import {templates, demoData, loadData} from './data.mjs';
+import {templates, demoData, loadData} from './data.mjs?v=dose1';
 import {CLASSES, evaluateModels, predictRun} from './model.mjs';
-import {renderPlots} from './charts.mjs';
+import {renderPlots,drawDoseTime} from './charts.mjs?v=dose1';
+import {summarizeDose,doseCsv,filterDoseRows} from './dose.mjs';
+import {drawDosePlot} from './dose-plot.mjs';
 
 const $=id=>document.getElementById(id);
-const views=['input','signal','model','guide'];
-const names={delta750:'Ar 750.4 최대 변화 (%)',delta811:'Ar 811.5 최대 변화 (%)',ratioChange:'Ar 750.4/811.5 선비 변화 (%)',
+const views=['input','dose','signal','model','guide'];
+const names={mean750:'Ar 750.4 주입 중 평균 변화 (%)',mean811:'Ar 811.5 주입 중 평균 변화 (%)',
+  deltaNe:'랑뮤어 전자 밀도 변화 (%)',deltaTe:'랑뮤어 전자 온도 변화 (%)',deltaVp:'플라즈마 전위차 (V)',deltaVf:'부유 전위차 (V)',
+  delta750:'Ar 750.4 최대 변화 (%)',delta811:'Ar 811.5 최대 변화 (%)',ratioChange:'Ar 750.4/811.5 선비 변화 (%)',
   slope750:'Ar 750.4 초기 기울기 (%/s)',area750:'Ar 750.4 변화 면적 (%·s)',delay750:'Ar 750.4 응답 지연 (s)',
   peakTime750:'Ar 750.4 최대 변화 시각 (주입 후 s)',recovery750:'Ar 750.4 회복시간 (s)',fluct750:'Ar 750.4 주입 중 표준편차 (%p)',
   probeDelta:'프로브 변화량',probeSlope:'프로브 기울기 (원단위/s)',probeDelay:'프로브 응답 지연 (s)',lag:'프로브 − OES 지연 (s)',
@@ -70,7 +74,7 @@ function change(view,jump=true){
   document.querySelectorAll('#vm-nav button').forEach(b=>{
     if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  if(view==='signal'&&data)draw();
+  if(data&&(view==='signal'||view==='dose'))draw();
   if(jump)$('vm-bar').scrollIntoView({block:'start'});
 }
 function navigate(view){
@@ -82,7 +86,7 @@ function refreshMode(){
   $('vm-mode').textContent=!data?'실측 데이터 대기 중':(demo?'가상 예시 · 실측 성능 아님':'사용자 입력 · 로컬 분석')+'　'+n+'회차';
   $('vm-mode').classList.toggle('is-demo',demo);
   $('clear').hidden=!data;
-  $('demo').textContent=demo?'예시 분석 다시 보기':'예시 데이터로 체험하기';
+  $('demo').textContent=demo?'공급량 예시 다시 보기':'공급량 예시 보기';
   document.querySelectorAll('#vm .vm-filled').forEach(n=>n.hidden=!data);
   document.querySelectorAll('#vm .vm-empty').forEach(n=>n.hidden=!!data);
 }
@@ -108,7 +112,7 @@ function selectRun(){
     keys.map(k=>[names[k],num(row[k],5),...(other?[num(other[k],5),num(Number.isFinite(row[k])&&Number.isFinite(other[k])?row[k]-other[k]:null,5)]:[])]));
   if(active==='signal')draw();
 }
-function draw(){if(active==='signal' && data && selected)renderPlots($('plots'),data,selected,compared,demo);}
+function draw(){if(active==='dose'&&data)renderDose();if(active==='signal' && data && selected)renderPlots($('plots'),data,selected,compared,demo);}
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,100);});
 function renderCoverage(){
@@ -131,9 +135,10 @@ function install(source,isDemo){
   compared=rows.find(r=>r.kind==='blank'&&r.id!==selected)?.id||'';
   select($('run'),rows.map(r=>[r.id,runName(r)]),selected);
   selectRun();
+  setupDose();
   notice(parsed.warnings.slice(0,5).join(' · ')+(parsed.warnings.length>5?' 외 '+(parsed.warnings.length-5)+'건':''));
   $('input-state').textContent=demo?'예시 분석 중':'실측 파일 '+rows.length+'회차를 읽었습니다.';
-  navigate('signal');
+  navigate(rows.some(r=>r.kind==='sample')?'dose':'signal');
 }
 function resetFiles(){
   for(const id of ['runs-file','signals-file','runs-text','signals-text'])$(id).value='';
@@ -141,6 +146,8 @@ function resetFiles(){
 function clearAll(){
   data=null;demo=false;selected=compared='';
   resetFiles();resetFit();refreshMode();notice('');
+  $('dose-out').onclick=null;
+  for(const k of ['size','material','lot','duration','metric','label','status','badge','plot','time','key','points','table','table-label','meaning','help','warnings'])$('dose-'+k).replaceChildren();
   for(const id of ['run','compare','run-info','plots','vm-metrics','coverage','features','runs','input-state'])$(id).replaceChildren();
   navigate('input');
 }
@@ -170,11 +177,12 @@ $('import').onclick=async()=>{
   finally{button.disabled=false;$('demo').disabled=false;$('clear').disabled=false;}
 };
 $('demo').onclick=()=>{
-  if(demo){navigate('signal');return;}
+  if(demo){navigate('dose');return;}
   if(data&&!window.confirm('예시로 전환하면 현재 분석이 지워집니다. 원본은 다시 불러올 수 있습니다. 전환할까요?'))return;
   try{install(synthetic(),true);}catch(e){notice(e.message,true);}
 };
 $('clear').onclick=clearAll;
+$('dose-demo').onclick=()=>$('demo').click();
 $('run').onchange=selectRun;
 $('compare').onchange=()=>{compared=$('compare').value;selectRun();};
 $('features-out').onclick=()=>{
@@ -296,4 +304,101 @@ function restorePage(){
   change(hash||'input',!!hash);
 }
 window.addEventListener('popstate',restorePage);
+
+// Dose comparisons are descriptive. They do not depend on a fitted size model.
+const doseColors={blank:'#64748b',low:'#23775f',medium:'#336caa',high:'#ad5928'};
+const doseNames={blank:'무분말',low:'저공급',medium:'중공급',high:'고공급'};
+const doseFields=['mean750','mean811','delta750','delta811','ratioChange','area750','slope750','delay750',
+  'recovery750','probeDelta','probeSlope','probeDelay','deltaNe','deltaTe','deltaVp','deltaVf','delta751','delta763','delta777','delta844'];
+const doseNum=v=>Number.isFinite(v)?String(+v.toPrecision(4)):'—';
+const doseValue=k=>$('dose-'+k).value;
+const criterion=k=>doseValue(k)==='*'?null:doseValue(k).slice(1);
+function doseOptions(){
+  return {size:doseValue('size'),axis:doseValue('axis'),metric:doseValue('metric'),
+    material:criterion('material'),lot:criterion('lot'),duration:criterion('duration')===null?null:Number(criterion('duration'))};
+}
+function setDoseFilters(start=0){
+  let samples=data.rows.filter(r=>r.kind==='sample'&&r.label===doseValue('size'));
+  for(const [i,k] of ['material','lot','duration'].entries()){
+    if (i>=start){
+      const vals=[...new Set(samples.map(r=>r[k]))];
+      if(k==='duration')vals.sort((a,b)=>a-b);
+      const options=vals.map(v=>[':'+v,k==='duration'?doseNum(v)+' s':v||'미기재']);
+      if(vals.length!==1) options.push(['*','전체']);
+      select($('dose-'+k),options,k==='duration'&&vals.length>1?'*':options[0][0]);
+    }
+    const value=criterion(k);
+    if(value!=null)samples=samples.filter(r=>String(r[k])===value);
+  }
+}
+function setupDose(){
+  const sizes=new Set(data.rows.filter(r=>r.kind==='sample').map(r=>r.label));
+  const options=['S','M','L',''].filter(s=>sizes.has(s)).map(s=>[s,s?s+' 등급':'등급 미확인']);
+  select($('dose-size'),options.length?options:[['','시료 없음']],'M');
+  select($('dose-metric'),doseFields.map(k=>[k,names[k]]),'mean750');
+  $('dose-axis').value='mass';$('dose-channel').value='ar750';
+  setDoseFilters();
+}
+for (const [i,k] of ['size','material','lot','duration','axis','metric','channel'].entries()){
+  $('dose-'+k).onchange=()=>{
+    if(!data)return;
+    if(i<3)setDoseFilters(i);
+    if(k==='metric'){
+      const m=doseValue(k);
+      if(m.endsWith('750'))$('dose-channel').value='ar750';
+      if(m.endsWith('811'))$('dose-channel').value='ar811';
+      if(m.startsWith('probe'))$('dose-channel').value='probe';
+    }
+    renderDose();
+  };
+}
+function renderDose(){
+  const opts=doseOptions(),{axis,metric,size}=opts;
+  const rows=filterDoseRows(data.rows,opts), summary=summarizeDose(data.rows,opts);
+  const {groups,points,warnings}=summary;
+  const probeRows=rows.filter(r=>r.probeDelta!=null);
+  const pu=probeRows.length&&probeRows.every(r=>r.probe_unit)?probeRows[0].probe_unit:'원단위';
+  const label=names[metric].replace(/ \([^)]*\)$/,'');
+  const unit=(metric==='probeDelta'?pu:metric==='probeSlope'?pu+'/s':names[metric].match(/\(([^)]*)\)$/)?.[1]||'');
+  const diffUnit=unit==='%'?'%p':unit, xUnit=axis==='mass'?'mg':'mg/min';
+  const blank=groups.find(g=>g.group==='blank'&&g.n);
+  const samples=groups.filter(g=>g.group!=='blank'&&g.n);
+  const first=samples[0],last=samples.at(-1);
+  const signed=n=>(n>0?'+':'')+doseNum(n);
+  $('dose-label').textContent=label;
+  $('dose-badge').textContent=demo?'가상 예시':'';
+  $('dose-table-label').textContent=label+' ('+unit+')';
+  const unitText=unit==='%'?'%':' '+unit;
+  const trend=first&&last.x>first.x?
+    samples.map(g=>doseNames[g.group]+' '+doseNum(g.mean)+unitText).join(' → ')+
+    '　마지막 − 첫 단계 평균 차이 '+signed(last.mean-first.mean)+' '+diffUnit:
+    '서로 다른 두 단계 이상의 유효한 공급량을 입력하면 양 끝 단계의 평균 차이를 비교할 수 있습니다.';
+  $('dose-status').textContent=(demo?'가상 예시 · ':'')+label+'　'+trend;
+  const makeKey=g=>{
+    const item=el('span'),mark=el('i');
+    mark.style.backgroundColor=doseColors[g.group];
+    item.append(mark,document.createTextNode(doseNames[g.group]+' '+g.total+'회'));return item;
+  };
+  $('dose-key').replaceChildren(...groups.map(makeKey));
+  drawDosePlot($('dose-plot'),summary,{axis,metricLabel:label,unit:unit.slice(0,16),demo});
+  $('dose-help').textContent=points.length?'빈 원은 회차별 값, 채운 원은 평균, 세로 막대는 ±1 SD입니다. 선은 시료의 단계별 평균을 공급량 순서로 잇습니다.':'선택한 지표에 필요한 측정 열과 주입 전·중 데이터를 확인하세요.';
+  drawDoseTime($('dose-time'),rows,data.signals,doseValue('channel'),doseColors,pu);
+  table($('dose-table'),['단계','평균 '+(axis==='mass'?'질량':'공급률')+' ('+xUnit+')','유효 / 전체','평균 ('+unit+')','표준편차','대조 대비 ('+diffUnit+')','최소','최대'],
+    groups.map(g=>[doseNames[g.group],doseNum(g.x),g.n+' / '+g.total,doseNum(g.mean),doseNum(g.sd),
+      blank&&g!==blank&&g.n?signed(g.mean-blank.mean):'—',doseNum(g.min),doseNum(g.max)]));
+  $('dose-meaning').textContent='한 회차가 한 표본입니다. 대시는 결측 또는 계산 불가를 뜻합니다. '+
+    (metric==='probeDelta'?'증착막 변화량은 관찰 마지막 값에서 주입 전 평균을 뺀 값입니다. 관찰 종료 시점을 맞추세요.':
+    metric==='probeSlope'?'주입 중 증착막 신호의 시간당 기울기입니다.':
+    ['deltaNe','deltaTe','deltaVp','deltaVf'].includes(metric)?'랑뮤어 I–V 분석에서 얻은 주입 전·중 대표값을 사용합니다.':
+    metric.startsWith('mean')?'각 회차의 주입 전 평균 대비 주입 중 평균 변화율입니다.':'세부 지표 정의는 신호 분석에서 확인하세요.');
+  if(probeRows.some(r=>!r.probe_unit)&&metric.startsWith('probe'))warnings.push('단위가 없는 증착막 신호가 있습니다. 센서의 단위와 교정 조건을 확인하세요.');
+  $('dose-warnings').replaceChildren(...warnings.map(w=>el('li',w)));
+  const pairs=new Map(points.map(p=>[p.id,p]));
+  table($('dose-points'),['실험 ID','단계','질량 (mg)','공급률 (mg/min)','시간 (s)',label+' ('+unit+')','날짜','로트','D50 (µm)','RF (W)','압력 (mTorr)','Ar / O₂ (sccm)'],
+    rows.map(r=>[r.id,doseNames[r.dose_group],doseNum(r.mass_mg),doseNum(60*r.mass_mg/r.duration),doseNum(r.duration),
+      doseNum(pairs.get(r.id)?.y),r.date,r.lot||'—',doseNum(r.d50_um),doseNum(r.rf_w),doseNum(r.pressure_mtorr),doseNum(r.ar_sccm)+' / '+doseNum(r.o2_sccm)]));
+  $('dose-out').disabled=!points.length;
+  $('dose-out').onclick=()=>download((demo?'DEMO-':'')+'particle-dose-'+(size||'ungraded')+'-'+axis+'-'+metric+'.csv',
+    doseCsv(summary,{metric,axis,demo,context:{...opts,unit}}));
+}
 refreshMode();restorePage();

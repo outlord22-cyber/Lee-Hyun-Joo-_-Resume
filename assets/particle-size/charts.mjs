@@ -71,7 +71,7 @@ function axes(card,xd,yd,xlabel,ylabel,band,baseline) {
   const cs=getComputedStyle(card);
   const w=Math.max(245,Math.round(card.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)) || 390);
   const h=w<340?224:244;
-  const plot=svg(card,'svg',{role:'img','aria-label':card.querySelector('h3').textContent+' · 가로축 '+xlabel+' · 세로축 '+ylabel,
+  const plot=svg(card,'svg',{role:'img','aria-label':card.closest('.vm-card').querySelector('h3').textContent+' · 가로축 '+xlabel+' · 세로축 '+ylabel,
     viewBox:'0 0 '+w+' '+h,width:'100%',height:h});
   plot.style.cssText='display:block;width:100%;height:auto;margin:9px 0 3px;overflow:visible';
   const yt=ticks(yd,5), xt=ticks(xd,w<400?4:Math.min(9,Math.floor(w/75)));
@@ -196,4 +196,37 @@ export function renderPlots(container,data,selectedId,compareId='',demo=false) {
   const units=rows.filter(r=>isNumber(r.probeDelta));
   const unit=units.length&&units.every(r=>r.probe_unit)?units[0].probe_unit:'단위 미확인';
   scatter(makeCard(container,'프로브 변화량과 Ar 발광 변화',demo,true),rows,chosen,'probeDelta','delta750',unit);
+}
+
+// Align each run on the valve command. Never impute missing sensor samples
+// or average waveforms with different time grids.
+export function drawDoseTime(container,rows,signals,channel,colors,unit) {
+  container.replaceChildren();
+  const probe=channel==='probe', lines=[], times=[], values=[0];
+  for (const r of rows) {
+    if(probe&&!isNumber(r.baselineProbe))continue;
+    const base=channel==='ar750'?r.baseline750:r.baseline811;
+    const pts=signals.get(r.id).map(p=>({t:p.t-r.start_s,
+      v:probe?p.probe-r.baselineProbe:100*(p[channel]/base-1)}));
+    times.push(pts[0].t,pts.at(-1).t);
+    for(const p of pts) values.push(p.v);
+    lines.push({pts,r});
+  }
+  if (!lines.length) {
+    note(container,probe?'선택한 조건의 증착막 프로브 시계열이 없습니다.':'표시할 시료나 대조 회차가 없습니다.');
+    return;
+  }
+  const durations=new Set(lines.map(l=>l.r.duration));
+  const band=durations.size===1?{start_s:0,stop_s:lines[0].r.duration}:null;
+  const chart=axes(container,domain(times,0),domain(values,.08),'주입 시작 기준 시간 (s)',
+    probe?'증착막 변화 ('+unit.slice(0,14)+')':'주입 전 대비 발광 변화 (%)',band,0);
+  if(!band) svg(chart.plot,'line',{x1:chart.x(0),x2:chart.x(0),y1:31,y2:'78%',stroke:ink,'stroke-dasharray':'3 3'});
+  for(const {pts,r} of lines){
+    trace(pts,{value:p=>p.v,color:colors[r.dose_group],title:r.id+' · '+r.mass_mg+' mg'},chart,r.kind==='blank');
+    const path=chart.plot.lastElementChild;
+    path.setAttribute('stroke-width',1.65);
+    path.setAttribute('opacity',lines.length>20?.44:.78);
+  }
+  note(container,lines.length+'회차의 개별 파형 · '+(band?'연녹색은 주입 구간입니다.':'주입 시간이 달라 시작점만 맞췄습니다.')+
+      (probe?' 주입 전 평균을 뺀 값입니다.':'')+(rows.length!==lines.length?' 누락된 파형은 제외했습니다.':''));
 }

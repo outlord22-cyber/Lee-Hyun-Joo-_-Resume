@@ -1,4 +1,5 @@
 <h2>연구 설계와 결과 해석</h2>
+<p><strong>동일한 시료를 더 많이 공급하면 어느 신호가 먼저 달라질까요?</strong> 공급량별 트렌드에서 발광의 변화 방향과 회복시간, 증착막 프로브 변화량을 살펴봅니다. 랑뮤어 진단이 있으면 전자 밀도와 온도도 같은 조건에서 대조합니다.</p>
 <p><strong>공급량이 달라도 발광 파형으로 입자 크기를 구분할 수 있을까?</strong> 이 연구는 Ar/O₂ 플라즈마에 Carbon Particle을 측면 주입하고, 한 번의 주입에서 관측한 신호로 입자 집단의 대표 크기 등급을 추정하는 가상 계측(Virtual Metrology)을 검토합니다. 입자 한 개씩의 지름이나 혼합물의 전체 입도 분포는 이 분류기의 추정 범위에 포함되지 않습니다.</p>
 
 <details open>
@@ -6,6 +7,9 @@
   <h3>논문 1 · 공급량에 따른 플라즈마 응답과 표면 부착</h3>
   <p lang="en">Time-Resolved Optical Emission and Surface Deposition Responses to Controlled Carbon Particle Injection in Ar/O₂ Plasmas</p>
   <p>보유한 동일 로트의 시료로 시작합니다. 무분말 조건에서도 같은 캐리어 가스와 밸브 동작을 적용해 압력 변화만으로 생기는 발광 신호를 확인합니다. 분말을 넣은 뒤 OES와 증착막 프로브 신호를 대조군과 비교합니다. 같은 실험에서 RF 보상형 랑뮤어 프로브(Langmuir probe)로 전자 상태를 함께 진단하고 그 경향이 반복되는지 봅니다.</p>
+  <p><b>첫 실험의 입력 방법</b>　분말 없이 같은 밸브 동작을 한 회차는 <code>kind=blank</code>, <code>dose_group=blank</code>로 둡니다. 시료는 <code>kind=sample</code>로 두고 <code>dose_group</code>에 low, medium, high를 적습니다. 단계별 목표량과 별개로 각 회차에서 실제로 공급한 질량을 <code>mass_mg</code>에 넣으세요. 입도를 측정하기 전에는 <code>size_class</code>를 비우고 로트를 고정합니다.</p>
+  <p><b>해석 순서</b>　먼저 대조군의 산포와 각 단계의 차이를 비교하고, 공급량을 올릴 때 응답이 계속 커지는지, 포화되거나 방향이 바뀌는지 확인합니다. OES가 변해도 전자 밀도 변화가 작다면 전자 온도와 공정 로그, 광학창 상태도 확인합니다. 주입 시간과 질량이 동시에 바뀌면 같은 시간의 회차끼리 다시 비교합니다.</p>
+  <div class="vm-actions"><button data-view="dose">공급량별 트렌드 열기 →</button><a href="{{ '/boards/papers.html' | relative_url }}#van-de-wetering-2016">TEM 그리드 포집 참고논문 ↗</a></div>
   <h3>논문 2 · 공급량이 달라질 때의 입자 크기 분류</h3>
   <p lang="en">Machine Learning-Assisted Classification of Carbon Particle Size Using Time-Resolved Optical Emission and Deposition Probe Signals in Ar/O₂ Plasmas</p>
   <p>같은 재질과 유사한 형상의 시료를 입도별로 준비합니다. 같은 질량에서 크기만 바꿔 본 뒤, 각 크기에 대해 공급량도 바꿉니다. 별도로 측정한 입도와 예측을 대조해 OES 단독 판정이 가능한지, 증착막 프로브를 더하면 개선되는지 평가합니다.</p>
@@ -61,7 +65,7 @@
   </ul>
   <h3>같은 주입에서 발광과 전자 상태가 함께 바뀔까?</h3>
   <p>주입 전·주입 중·공급 중단 후로 나누고, 각 스윕의 시작과 끝에 맞춰 OES와 증착막 신호를 요약합니다. 발광은 광경로를 따라 모이고 탐침은 국소 상태를 읽습니다. 두 신호의 시간차가 스윕 시간보다 짧으면 선후 관계를 보류합니다.</p>
-  <p>랑뮤어 I–V 원본과 분석값은 같은 <code>run_id</code>로 별도 보관합니다. 이 페이지의 CSV 양식과 분류기는 기존 OES·증착막·공정 데이터만 사용합니다. 입도 등급은 독립적으로 측정한 입도로 검증합니다.</p>
+  <p>랑뮤어 I–V 원본과 분석값은 같은 <code>run_id</code>로 별도 보관합니다. 주입 전과 주입 중의 랑뮤어 요약값을 조건 CSV에 입력하면 공급량별 트렌드에 전자 밀도·온도 변화율과 전위차가 표시됩니다. AI 입경 분류에는 기존 OES·증착막·공정 데이터만 사용합니다. 입도 등급은 독립적으로 측정한 입도로 검증합니다.</p>
   <p>입경에 따른 회복시간의 순서는 실험으로 검증합니다. 중력, 전기력, 기체와 이온의 항력, 챔버 벽면 손실이 함께 작용할 수 있습니다.</p>
 </details>
 

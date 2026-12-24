@@ -1,8 +1,17 @@
 /* Run-level, offline analysis. No network, persistence or external modules. */
+// Optional Langmuir probe summaries. Density and temperature use relative
+// changes, while potentials are signed and use absolute differences in V.
+const langmuir = [
+  {key:'deltaNe',before:'ne_before_m3',during:'ne_during_m3',relative:true},
+  {key:'deltaTe',before:'te_before_ev',during:'te_during_ev',relative:true},
+  {key:'deltaVp',before:'vp_before_v',during:'vp_during_v',relative:false},
+  {key:'deltaVf',before:'vf_before_v',during:'vf_during_v',relative:false}
+];
 export const RUN_COLUMNS = Object.freeze([
   'run_id','date','kind','dose_group','size_class','d50_um','mass_mg','start_s','stop_s',
   'rf_w','reflected_w','pressure_mtorr','ar_sccm','o2_sccm','carrier_sccm','d10_um',
-  'd90_um','size_method','material','lot','humidity_pct','probe_unit','note','data_kind'
+  'd90_um','size_method','material','lot','humidity_pct','probe_unit','note',
+  ...langmuir.flatMap(({before,during})=>[before,during]),'data_kind'
 ]);
 export const SIGNAL_COLUMNS = Object.freeze([
   'run_id','time_s','ar750','ar811','probe','ar763','ar751','o777','o844','data_kind'
@@ -108,6 +117,12 @@ function parseRun(obj, at) {
     row[key] = number(obj,key,at);
     if (!['start_s','stop_s'].includes(key) && row[key] < 0) fail(key+' 값은 음수일 수 없습니다.');
   }
+  for (const {before,during,relative} of langmuir) {
+    for (const key of [before,during]) {
+      row[key]=number(obj,key,at);
+      if (relative && row[key]!==null && row[key]<=0) fail(key+' 값은 양수여야 합니다.');
+    }
+  }
   row.duration = row.stop_s-row.start_s;
   if (!(row.duration>0)) fail('stop_s가 start_s보다 커야 합니다.');
   if (row.kind === 'blank') {
@@ -182,9 +197,14 @@ function features(row, points, warnings) {
   let area750=0;
   for (let i=1;i<knots.length;i++) area750+=(f(knots[i-1])+f(knots[i]))*.5*(knots[i].t-knots[i-1].t);
   const values = {count:points.length,baseline750,baseline811,baselineProbe:null,
+    mean750:mean(during.map(f)),mean811:mean(during.map(f811)),
     delta750:f(maxP),delta811:f811(peak(during,f811)),slope750:fit(initial.length>=2?initial:during.slice(0,2),f),
     area750,ratioChange:fr(peak(during,fr)),delay750,recovery750,peakTime750:maxP.t-start,
     fluct750:sd(during.map(f)),probeDelta:null,probeSlope:null,probeDelay:null,lag:null,probeTail:null,correlation:null};
+  for (const {key,before,during,relative} of langmuir) {
+    const a=row[before], b=row[during];
+    values[key]=a===null || b===null ? null : relative ? 100*((b-a)/a) : b-a;
+  }
   for (const [key,line] of Object.entries(extraLines)) {
     values['delta'+line] = null;
     if (!present.has(key)) continue;
@@ -220,7 +240,9 @@ export function loadData(runsCSV,signalsCSV,{demo=false}={}) {
   }
   for (const row of rows) features(row,signals.get(row.id),warnings);
   const withProbe=rows.filter(r=>r.probeDelta!==null);
-  if (withProbe.length<rows.length) warnings.push('프로브 신호가 없는 실험 '+(rows.length-withProbe.length)+'건은 OES 중심으로 분석합니다.');
+  if (withProbe.length<rows.length) warnings.push('증착막 프로브 신호가 없는 실험 '+(rows.length-withProbe.length)+'건은 해당 지표에서 제외합니다.');
+  const incomplete=rows.filter(r=>langmuir.some(({before,during})=>(r[before]===null)!==(r[during]===null)));
+  if (incomplete.length) warnings.push('랑뮤어 프로브의 주입 전·중 값이 한쪽만 있는 실험 '+incomplete.length+'건은 해당 지표의 변화를 계산하지 않습니다.');
   if (new Set(withProbe.map(r=>r.probe_unit).filter(Boolean)).size>1)
     throw Error('서로 다른 probe_unit이 섞여 있습니다. 프로브의 단위와 교정을 통일하세요.');
   if (withProbe.some(r=>!r.probe_unit)) warnings.push('일부 프로브 단위가 비어 있습니다. 같은 측정 방식과 단위인지 확인하세요.');
@@ -247,11 +269,18 @@ export function demoData() {
     const tau=5.3-1.44*latent+.92*z(), delay=1.2+.38*latent+.3*z();
     const q=blank?0:(1.55+.38*latent+.14*z())*mass;
     const rf=round(200+z()*2), pressure=round(25+.5*z());
+    // Separate synthetic LP example, independent of OES signals and their PRNG.
+    const jitter=Math.sin((runs.length+1)*1.7);
+    const ne=5+.04*day, te=2.45+.02*day, vp=13+.1*day, vf=-2+.08*day;
     runs.push({run_id,date:'2026-01-0'+day,kind,dose_group:blank?'blank':['low','medium','high'][level],
       size_class:known?'SML'[grade]:'',d50_um:d,mass_mg:mass,start_s:8,stop_s:20,rf_w:rf,reflected_w:round(2+.2*z()),
       pressure_mtorr:pressure,ar_sccm:10,o2_sccm:2,carrier_sccm:1,d10_um:d&&round(d*.83),d90_um:d&&round(d*1.17),
       size_method:known?'DEMO (synthetic)':'',material:'Carbon Particle',lot:'DEMO',humidity_pct:40+day,
-      probe_unit:'a.u.',note:'가상 예제 · 실측 아님',data_kind:'demo'});
+      probe_unit:'a.u.',note:'가상 예제 · 실측 아님',
+      ne_before_m3:round(ne)*1e14,ne_during_m3:round(ne*(1-.04*mass+.008*jitter))*1e14,
+      te_before_ev:round(te),te_during_ev:round(te+.06*mass-.02*jitter),
+      vp_before_v:round(vp),vp_during_v:round(vp+.2*mass+.06*jitter),
+      vf_before_v:round(vf),vf_during_v:round(vf-.12*mass+.05*jitter),data_kind:'demo'});
     for (let i=0;i<=120;i++) {
       const t=i/2, x=Math.max(0,t-8-delay), rise=1-Math.exp(-Math.min(x,12)/2.6);
       const h=rise*Math.exp(-Math.max(0,x-12)/Math.max(tau,1.5)), effect=a*h;

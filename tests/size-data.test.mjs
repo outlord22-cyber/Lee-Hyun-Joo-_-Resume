@@ -74,3 +74,47 @@ test('An empty template and the simulation export cannot accidentally become tra
   assert.equal(rows.filter(r=>r.kind==='unknown').length,1);
   assert.equal(new Set(rows.filter(r=>r.label).map(r=>[r.date,r.dose_group,r.label].join('/'))).size,27);
 });
+
+const lpColumns=['ne_before_m3','ne_during_m3','te_before_ev','te_during_ev',
+  'vp_before_v','vp_during_v','vf_before_v','vf_during_v'];
+const lpRuns=values=>labels+','+lpColumns.join(',')+'\n'+sample+','+values.join(',');
+const lpFeatures=['deltaNe','deltaTe','deltaVp','deltaVf'];
+
+test('Legacy CSV returns signed during-sample means, excluding stop, with no implicit Langmuir values',()=>{
+  const signals=['run_id,time_s,ar750,ar811', ...intensity.map((v,i)=>
+    ['A',i-3,v,200-(v-100)*2].join(','))].join('\n');
+  const [row]=loadData(runs,signals).rows;
+  near(row.mean750,5);
+  near(row.mean811,-5);
+  for (const k of [...lpColumns,...lpFeatures]) assert.equal(row[k],null);
+});
+
+test('Langmuir values are optional pairs, ne and Te in percent, signed Vp and Vf differences in V',()=>{
+  const input=lpRuns(['5e14','4e14',2,2.5,-4,0,0,-1.5]);
+  const {rows:[row],warnings}=loadData(input,data());
+  near(row.deltaNe,-20); near(row.deltaTe,25); near(row.deltaVp,4); near(row.deltaVf,-1.5);
+  assert.ok(!warnings.some(s=>s.includes('랑뮤어')));
+  const partial=loadData(lpRuns(['5e14','',null,2.5,-1,null,0,0]),data());
+  const [p]=partial.rows;
+  assert.equal(p.deltaNe,null); assert.equal(p.deltaTe,null); assert.equal(p.deltaVp,null);
+  assert.equal(p.deltaVf,0);
+  assert.ok(partial.warnings.some(s=>s.includes('랑뮤어')));
+});
+
+test('Each nonempty density or temperature must be positive even when its partner is missing',()=>{
+  for (const k of lpColumns.slice(0,4)) {
+    for (const value of [0,-1]) {
+      const input=labels+','+k+'\n'+sample+','+value;
+      assert.throws(()=>loadData(input,data()),new RegExp(k+'.*양수'));
+    }
+  }
+});
+
+test('Template and deterministic demo expose all paired Langmuir measurements including controls',()=>{
+  assert.ok(templates().runs.trimEnd().endsWith(lpColumns.join(',')+',data_kind'));
+  const demo=demoData();
+  assert.deepEqual(demo,demoData());
+  const {rows}=loadData(demo.runs,demo.signals,{demo:true});
+  for (const k of [...lpColumns,...lpFeatures,'mean750','mean811'])
+    assert.ok(rows.every(r=>Number.isFinite(r[k])),k);
+});

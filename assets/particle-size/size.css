@@ -151,3 +151,33 @@
 #vm .vm-axis{display:flex;justify-content:space-between;margin:6px -8px 0 55px;font-size:12px;color:var(--muted)}
 #vm #vm-input .vm-grid>section{display:flex;flex-direction:column}
 #vm #vm-input .vm-file{margin-top:auto}
+
+/* Dose analysis shares the run viewer's controls and color scale. */
+#vm .dose-filters{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px 16px}
+#vm .dose-filters select{width:100%}
+#vm .dose-key{display:flex;gap:7px 20px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600;margin:14px 0 9px}
+#vm .dose-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#vm #dose-charts header{min-height:42px}
+#vm #dose-charts header small{color:var(--orange)}
+#vm #dose-charts p,#vm #dose-time small{font-size:13px;line-height:1.6;margin-bottom:0}
+#vm #dose-charts select{font-size:14px;padding:5px 12px;min-height:38px}
+#vm #dose-warnings{padding-left:20px;color:#86441b}
+#vm #dose-warnings:empty{display:none}
+#vm #dose-table :is(th,td):not(:first-child){text-align:right}
+#vm #dose-status{font-variant-numeric:tabular-nums}
+#vm #dose-points,#vm #dose-meaning,#vm #dose-label,#vm #dose-table-label{overflow-wrap:anywhere}
+#vm #dose-time svg,#vm #dose-plot svg{max-width:100%;height:auto}
+@media(max-width:710px),(min-width:821px) and (max-width:1000px){
+  #vm .dose-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #vm .dose-filters label:nth-child(3),#vm .dose-filters label:nth-child(6){grid-column:1/-1}
+  #vm .dose-filters select{font-size:14px;padding-inline:8px}
+  #vm .vm-nav{display:flex;gap:0;flex-wrap:wrap;justify-content:space-between}
+  #vm .vm-nav button{font-size:14px;padding:8px 5px}
+}
+@media(max-width:560px){
+  #vm .vm-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+  #vm .vm-nav button{font-size:13px;padding:7px 0;grid-column:span 2;min-height:41px;background:var(--bg);border-radius:6px}
+  #vm .vm-nav button:nth-last-child(-n+2){grid-column:span 3}
+  #vm .vm-nav button[aria-current]{background:#dcefe6}
+  #vm .dose-key{gap:5px 11px;font-size:13px}
+}

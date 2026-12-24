@@ -7,9 +7,9 @@ size_ai: true
   <section class="vm-head">
     <div>
       <p class="vm-tag">Ar/O₂ PLASMA &nbsp; / &nbsp; VIRTUAL METROLOGY</p>
-      <h2>Carbon Particle 입경 등급 추정</h2>
-      <p>한 번의 주입으로 얻은 OES와 증착막 프로브 신호에서 입자 크기에 따른 차이를 찾습니다. RF 보상형 랑뮤어 프로브도 함께 측정해 발광이 달라질 때 전자 밀도와 온도가 어떻게 변하는지 확인할 계획입니다.</p>
-      <div class="vm-actions"><button id="demo" class="vm-primary">예시 데이터로 체험하기</button><button data-view="guide">연구 설계 읽기</button></div>
+      <h2>Carbon Particle 공급량별 트렌드와 입경 등급 추정</h2>
+      <p>같은 시료의 공급량을 늘리면 Ar 발광과 프로브 신호는 어떻게 달라질까요? 먼저 무분말과 저·중·고 공급량을 비교합니다. 입도를 확인한 뒤에는 공급량이 달라져도 AI가 입경 등급을 구분하는지 검증합니다.</p>
+      <div class="vm-actions"><button id="demo" class="vm-primary">공급량 예시 보기</button><button data-view="guide">연구 설계 읽기</button></div>
     </div>
     <figure>
       <svg viewBox="0 0 312 124" role="img" aria-label="비교를 계획한 세 크기 등급의 상대 직경 예시">
@@ -31,8 +31,8 @@ size_ai: true
     <div class="vm-mode" id="vm-mode" role="status">실측 데이터 대기 중</div>
     <div class="vm-actions"><button id="clear" hidden>불러온 데이터 비우기</button><a href="{{ '/boards/particle-process-test.html' | relative_url }}">주입 시뮬레이션 ↗</a></div>
   </div>
-  <nav class="vm-nav" aria-label="입경 분석 메뉴" id="vm-nav">
-    <button data-view="input" aria-current="page">데이터 입력</button><button data-view="signal">신호 분석</button><button data-view="model">AI 추정·검증</button><button data-view="guide">연구 설명</button>
+  <nav class="vm-nav" aria-label="공급량과 입경 분석 메뉴" id="vm-nav">
+    <button data-view="input" aria-current="page">데이터 입력</button><button data-view="dose">공급량별 트렌드</button><button data-view="signal">신호 분석</button><button data-view="model">AI 추정·검증</button><button data-view="guide">연구 설명</button>
   </nav>
   <noscript><p>CSV 읽기와 계산에는 JavaScript가 필요합니다. 아래에서 입력 안내와 연구 설명을 읽을 수 있습니다.</p></noscript>
   <div id="vm-message" role="alert" hidden></div>
@@ -62,7 +62,7 @@ size_ai: true
     <p class="vm-note"><b>이 브라우저에서만 분석합니다.</b> 파일과 결과는 서버로 전송하거나 게시하지 않습니다. 새로고침하거나 창을 닫으면 분석 내용이 사라지므로 원본과 결과 CSV는 따로 보관하세요. 새 파일 한 쌍을 읽으면 현재 분석을 교체합니다.</p>
     <div id="vm-schema" class="vm-guide">
       <h2>무엇을 기록해야 할까요?</h2>
-      <p>첫날에는 <b>무분말 대조와 공급량별 실험</b>부터 기록하세요. 입도 측정 전에는 <code>size_class</code>를 비워도 파형과 특징을 볼 수 있습니다. 이후 독립적으로 확인한 입경과 등급을 같은 실험 ID에 추가하면 학습할 수 있습니다.</p>
+      <p>첫날에는 <b>무분말 대조와 공급량별 실험</b>부터 기록하세요. 입도 측정 전에는 <code>size_class</code>를 비워도 파형과 공급량별 트렌드를 볼 수 있습니다. 이때 <code>kind</code>는 <code>sample</code>로 두고 같은 재질과 로트를 기록하세요. 이후 독립적으로 확인한 입경과 등급을 같은 실험 ID에 추가하면 학습할 수 있습니다.</p>
       <details open><summary>실험 조건 파일 · 한 회차에 한 행</summary>
         <div class="vm-scroll"><table><thead><tr><th>열 이름</th><th>입력 기준</th><th>기록할 내용</th></tr></thead><tbody>
           <tr><td>run_id</td><td>필수</td><td>중복 없는 실험 ID. 두 파일에 똑같이 입력합니다. 예시 R001</td></tr>
@@ -78,6 +78,8 @@ size_ai: true
           <tr><td>pressure_mtorr</td><td>권장</td><td>공정 압력(mTorr). 0.025 Torr는 25로 입력합니다.</td></tr>
           <tr><td>ar_sccm, o2_sccm, carrier_sccm</td><td>권장</td><td>Ar, O₂, 이송 가스 유량(sccm). 이송 가스 종류와 Ar 중복 집계 여부도 메모에 남깁니다.</td></tr>
           <tr><td>material, lot, humidity_pct</td><td>권장</td><td>탄소 시료명·형상, 제조 로트, 보관 환경의 상대습도(%). 수분 함량과 구분하세요.</td></tr>
+          <tr><td>ne_before_m3, ne_during_m3<br>te_before_ev, te_during_ev</td><td>선택</td><td>랑뮤어 I–V로 구한 주입 전·중 전자 밀도(m⁻³)와 전자 온도(eV)의 구간 대표값입니다. 양수 쌍이 있는 지표만 변화율을 냅니다.</td></tr>
+          <tr><td>vp_before_v, vp_during_v<br>vf_before_v, vf_during_v</td><td>선택</td><td>같은 기준점에서 측정한 주입 전·중 플라즈마 전위와 부유 전위(V)입니다. 음수 부호도 유지하세요. 전위별로 주입 중 값에서 주입 전 값을 뺍니다.</td></tr>
           <tr><td>probe_unit, note</td><td>권장</td><td>프로브 원신호 단위와 교정 방법, 센서 위치, 광학창·챔버 세정 이력, 펄스 반복, 시료 건조 상태, 주입 위치나 이상 사항.</td></tr>
           <tr><td>data_kind</td><td>선택</td><td>실측은 빈칸 또는 measured. 예시용 표시와 주입 시뮬레이션 CSV는 실측 학습에서 제외합니다.</td></tr>
         </tbody></table></div>
@@ -99,6 +101,50 @@ size_ai: true
         <li>동일한 시료 계열에서 등급 기준을 실험 전에 정하고 측정한 D50과 분포 폭을 확인합니다. 기준이 다른 시료나 분포가 겹쳐 애매한 시료는 등급을 비우세요. 시스템은 D50으로 등급을 자동 부여하지 않습니다.</li>
         <li>양식의 영문 열 이름을 유지하고 숫자에는 단위를 붙이지 않습니다. 결측값은 빈칸으로 남기고 한글은 CSV UTF-8로 저장하세요. 날짜는 연·월·일이 모두 보이도록 저장합니다.</li></ul>
       </details>
+    </div>
+  </section>
+  <section class="vm-view" id="vm-dose" hidden>
+    <div class="vm-empty">
+      <h2>공급량이 늘면 발광과 프로브 신호는 어떻게 변할까요?</h2>
+      <p>한 종류의 시료로 시작할 수 있습니다. 무분말 대조와 공급량이 다른 두 단계 이상을 준비하세요. 입경 등급을 비워도 비교할 수 있습니다.</p>
+      <div class="vm-actions"><button class="vm-primary" id="dose-demo">무분말·저·중·고 예시 보기</button><button data-view="input">실험 파일 입력</button></div>
+      <p>조건 파일에 <code>mass_mg</code>와 <code>dose_group</code>을 적고, 신호 파일에 같은 실험 ID의 Ar 750.4·811.5 nm 시계열을 넣으세요. 증착막과 랑뮤어 프로브는 선택 항목입니다.</p>
+    </div>
+    <div class="vm-filled" hidden>
+      <div class="vm-title"><div><h2>공급량별 트렌드</h2><p>한 등급 안에서 주입량에 따른 변화와 반복 실험의 편차를 비교합니다.</p></div><button id="dose-out">공급량 요약 CSV ↓</button></div>
+      <div class="vm-controls dose-filters">
+        <label>입경 등급<select id="dose-size"></select></label>
+        <label>가로축<select id="dose-axis"><option value="mass">공급 질량 (mg)</option><option value="rate">평균 공급률 (mg/min)</option></select></label>
+        <label>응답 지표<select id="dose-metric"></select></label>
+        <label>재질<select id="dose-material"></select></label>
+        <label>시료 로트<select id="dose-lot"></select></label>
+        <label>주입 시간<select id="dose-duration"></select></label>
+      </div>
+      <p id="dose-status" class="vm-note" role="status"></p>
+      <div id="dose-key" class="dose-key"></div>
+      <div class="vm-grid" id="dose-charts">
+        <section class="vm-card">
+          <header><h3 id="dose-label"></h3><small id="dose-badge"></small></header>
+          <div id="dose-plot"></div>
+          <p class="vm-sub" id="dose-help"></p>
+        </section>
+        <section class="vm-card">
+          <header><h3>주입 시점 기준 파형</h3><select id="dose-channel" aria-label="비교할 파형"><option value="ar750">Ar 750.4 nm</option><option value="ar811">Ar 811.5 nm</option><option value="probe">증착막 프로브</option></select></header>
+          <div id="dose-time"></div>
+        </section>
+      </div>
+      <div class="vm-title"><h3>단계별 통계</h3><small id="dose-table-label"></small></div>
+      <div id="dose-table" class="vm-scroll"></div>
+      <p id="dose-meaning" class="vm-sub"></p>
+      <ul id="dose-warnings" class="vm-sub"></ul>
+      <details class="vm-fold"><summary>회차별 수치와 공정 조건</summary><div id="dose-points" class="vm-scroll"></div></details>
+      <details class="vm-fold"><summary>계산 방법과 실험 조건 확인</summary>
+        <p>공급 질량은 회차별 실측값입니다. 평균 공급률은 60 × 공급 질량(mg) ÷ 주입 시간(s)으로 계산합니다. 챔버 안에 떠 있는 입자 수나 농도는 별도 진단이 필요합니다.</p>
+        <p>Ar 발광은 주입 전 평균을 I₀로 두고 100 × (I / I₀ − 1)을 구합니다. 주입 중 평균은 시작 이상, 종료 미만에 해당하는 시점별 변화율의 산술평균입니다. 측정 간격을 일정하게 유지하세요. 최대 변화는 절댓값이 가장 큰 시점의 부호를 유지합니다.</p>
+        <p>회차마다 한 값만 쓰고, 같은 단계의 유효한 회차에 같은 가중치를 줍니다. 세로 막대는 표본 표준편차(±1 SD)입니다. 한 회차만 있으면 편차를 표시하지 않습니다. 대조 대비 차이는 각 단계 평균에서 무분말 평균을 뺀 값입니다. 무분말 대조는 주입 전 기준선과 별개입니다.</p>
+        <p>RF 전력, 압력, 가스, 이송 밸브 동작과 계측 설정을 맞추세요. 재질과 로트가 비어 있는 대조군은 공통으로 포함합니다. 날짜별 조건이 다르면 실험 묶음별로 파일을 나누세요. 비교 결과는 통계적 유의성이나 인과관계를 보장하지 않습니다.</p>
+      </details>
+      <div class="vm-actions vm-submit"><button data-view="signal">회차별 신호 분석</button><button data-view="model">AI 입경 검증</button><button data-view="guide">연구 설명</button></div>
     </div>
   </section>
   <section class="vm-view" id="vm-signal" hidden>
@@ -157,6 +203,6 @@ size_ai: true
   <section class="vm-view vm-guide" id="vm-guide">
     {% include particle-size-guide.html %}
   </section>
-  <footer>Carbon Particle · Ar/O₂ &nbsp; / &nbsp; 실험 종료 후 한 회차의 대표 입경 등급을 비교하는 연구 도구입니다.</footer>
+  <footer>Carbon Particle · Ar/O₂ &nbsp; / &nbsp; 공급량별 응답을 비교하고 실험별 대표 입경 등급을 추정하는 연구 도구입니다.</footer>
 </div>
 <script type="module" src="{{ '/assets/particle-size/app.mjs' | relative_url }}?v={{ site.github.build_revision | slice: 0, 8 }}"></script>
