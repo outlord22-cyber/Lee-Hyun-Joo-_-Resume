@@ -1,19 +1,30 @@
 {
-  "attempted_at": "2026-12-24T15:00:26+09:00",
-  "missing": [],
+  "attempted_at": "2026-12-24T22:50:12+09:00",
+  "missing": [
+    "동아일보",
+    "전자신문"
+  ],
   "available": true,
-  "forecast_missing": false,
+  "forecast_missing": true,
   "days": {
     "2026-12-24": {
       "stories": [
         {
-          "title": "은행연합회, 대출모집인 조회 시스템 침해…5만9000여명 개인정보 유출",
-          "url": "https://www.etnews.com/20261224000100",
-          "source": "전자신문",
-          "time": "12:30",
+          "title": "은행연합회서 6만명 가까운 대출모집인 개인정보 유출",
+          "url": "https://www.khan.co.kr/article/202612241532001/",
+          "source": "경향신문",
+          "time": "15:32",
           "group": "사회",
-          "summary": "은행 등 금융권 해킹 사고가 잇따르는 가운데 은행연합회에서도 5만9000여명의 개인정보가 유출됐다.",
+          "summary": "서울 중구 은행회관 전경. 은행연합회 제공은행연합회에서 6만명에 가까운 대출모집인의 주민번호를 포함한 개인정보가 유출되는 사고가 발생했다.",
           "related": [
+            {
+              "title": "은행연합회, 대출모집인 조회 시스템 침해…5만9000여명 개인정보 유출",
+              "url": "https://www.etnews.com/20261224000100",
+              "source": "전자신문",
+              "time": "12:30",
+              "group": "사회",
+              "summary": ""
+            },
             {
               "title": "은행연합회도 뚫렸다…대출모집인 5만9000명 개인정보 유출",
               "url": "https://www.mk.co.kr/news/economy/12242066",
@@ -21,13 +32,23 @@
               "time": "11:20",
               "group": "사회",
               "summary": ""
-            },
+            }
+          ]
+        },
+        {
+          "title": "국민연금, 내년 국내주식 비중 상한 24.8%…주식시장 영향은",
+          "url": "https://www.mk.co.kr/news/economy/12242659",
+          "source": "매일경제",
+          "time": "21:13",
+          "group": "경제",
+          "summary": "국민연금이 내년 1월부터 국내 주식 투자 비중의 허용범위를 축소한다.",
+          "related": [
             {
-              "title": "은행연합회도 뚫렸다⋯대출모집인 5만9000명 주민번호 등 유출",
-              "url": "https://www.kmib.co.kr/article/20261224500511",
-              "source": "국민일보",
-              "time": "13:04",
-              "group": "경제",
+              "title": "국민연금, 내년 국내주식 비중 상한 24.8%…환헤지 1년 연장",
+              "url": "https://www.yna.co.kr/view/AKR20261224170851530",
+              "source": "연합뉴스",
+              "time": "21:10",
+              "group": "사회",
               "summary": ""
             }
           ]
@@ -41,57 +62,48 @@
           "summary": "SK하이닉스가 인공지능(AI) 산업에 대한 중장기 투자를 위해 100억 달러(약 13조4000억원)를 펀드에 출자한다.",
           "related": [
             {
+              "title": "현금 114조 쌓은 SK하이닉스⋯ AI 생태계에 내년 13.4조 푼다",
+              "url": "https://www.kmib.co.kr/article/20261224501239",
+              "source": "국민일보",
+              "time": "16:14",
+              "group": "산업·과학",
+              "summary": ""
+            },
+            {
               "title": "SK하이닉스, AI·반도체 펀드에 13.4조 출자…자금 운용 다각화",
               "url": "https://www.etnews.com/20261224000002",
               "source": "전자신문",
               "time": "08:28",
               "group": "산업·과학",
               "summary": ""
-            },
-            {
-              "title": "SK하이닉스, AI·반도체 펀드에 100억 달러 출자",
-              "url": "https://www.khan.co.kr/article/202612241034001/",
-              "source": "경향신문",
-              "time": "10:34",
-              "group": "산업·과학",
-              "summary": ""
             }
           ]
         },
         {
-          "title": "포스텍 학생총회, 조희대 탄핵소추 규탄안 가결···투표자 97.7% 찬성",
-          "url": "https://www.khan.co.kr/article/202612240821001/",
+          "title": "대구대도 28일 학생총회···대법원장 탄핵소추 규탄 결의 심의",
+          "url": "https://www.khan.co.kr/article/202612241802001/",
           "source": "경향신문",
-          "time": "08:21",
+          "time": "18:02",
           "group": "정치",
-          "summary": "포항공대(포스텍) 학생들이 학생총회에서 조희대 대법원장 탄핵소추안을 규탄하는 결의안을 가결했다.",
+          "summary": "대구대학교 전경. 대구대 누리집 갈무리대구대 총학생회도 오는 28일 오후 6시 경북 경산시 캠퍼스 자유광장에서 조희대 대법원장 탄핵소추 관련 긴급 학생총회를 연다고 24일 밝혔다.",
           "related": [
             {
-              "title": "제주대 학생총회도 대법원장 탄핵소추 규탄 결의안 채택",
-              "url": "https://www.kmib.co.kr/article/20261224500167",
+              "title": "경북대·영남대 이어 대구대도 28일 ‘탄핵 규탄’ 학생총회 개최",
+              "url": "https://www.kmib.co.kr/article/20261224501537",
               "source": "국민일보",
-              "time": "09:48",
+              "time": "17:37",
               "group": "정치",
               "summary": ""
             },
             {
-              "title": "포스텍 학생총회서도 조희대 탄핵소추 규탄 결의안 가결",
-              "url": "https://www.donga.com/news/Society/article/all/20261224/135259758/1",
-              "source": "동아일보",
-              "time": "06:05",
+              "title": "교통대·건국대글로컬캠퍼스도 대법원장 탄핵소추 학생총회",
+              "url": "https://www.yna.co.kr/view/AKR20261224171600064",
+              "source": "연합뉴스",
+              "time": "20:56",
               "group": "정치",
               "summary": ""
             }
           ]
-        },
-        {
-          "title": "서울 아파트 주간 매매가격 0.11%↓…3년8개월만에 최대폭",
-          "url": "https://www.yna.co.kr/view/AKR20261224076100003",
-          "source": "연합뉴스",
-          "time": "14:00",
-          "group": "경제",
-          "summary": "서울 아파트 매매가격이 낙폭을 소폭 키우며 4주 연속 하락했다.",
-          "related": []
         },
         {
           "title": "춘식이 품은 ‘복주머니 이즐카드’ 2종, 30일 CU 출시…대중교통·가맹점 결제 겸용",
@@ -130,6 +142,24 @@
           ]
         },
         {
+          "title": "국민소득 4만불 눈앞인데 소비심리는 8개월來 최저",
+          "url": "https://www.mk.co.kr/news/economy/12242570",
+          "source": "매일경제",
+          "time": "17:49",
+          "group": "경제",
+          "summary": "반도체 호황에 한국이 올해 1인당 국민소득 4만달러를 넘어설 것으로 예상되지만 체감 경기는 좀처럼 나아지지 않고 있다.",
+          "related": [
+            {
+              "title": "연말에도 얼어붙은 지갑…소비심리 8개월 만에 ‘최저’",
+              "url": "https://www.khan.co.kr/article/202612242037005/",
+              "source": "경향신문",
+              "time": "20:37",
+              "group": "경제",
+              "summary": ""
+            }
+          ]
+        },
+        {
           "title": "호남 반도체 산단 토지거래허가구역 94% 해제 공고",
           "url": "https://www.yna.co.kr/view/AKR20261224066951054",
           "source": "연합뉴스",
@@ -143,6 +173,24 @@
               "source": "국민일보",
               "time": "11:43",
               "group": "산업·과학",
+              "summary": ""
+            }
+          ]
+        },
+        {
+          "title": "두산 곽빈 내년 연봉 10억원⋯구단 비FA 역대 최고",
+          "url": "https://www.kmib.co.kr/article/20261224501520",
+          "source": "국민일보",
+          "time": "17:32",
+          "group": "사회",
+          "summary": "프로야구 두산 베어스의 에이스 곽빈(27)이 연봉 10억원을 받는다.",
+          "related": [
+            {
+              "title": "곽빈, 2027년 연봉 10억 잭팟… 두산 비FA 역대 최고 대우",
+              "url": "https://www.segye.com/newsView/20261224512200",
+              "source": "세계일보",
+              "time": "20:01",
+              "group": "사회",
               "summary": ""
             }
           ]
@@ -166,74 +214,13 @@
           ]
         },
         {
-          "title": "배현진, 국민의힘 상대 ‘당원권 정지 1년’ 징계 무효 소송 승소",
-          "url": "https://www.segye.com/newsView/20261224507114",
-          "source": "세계일보",
-          "time": "13:00",
-          "group": "정치",
-          "summary": "자신을 비판한 누리꾼의 손녀 사진을 사회관계망서비스(SNS)에 공개했다가 당원권 정지 1년의 중징계를 받은 국민의힘 배현진 의원이 당을 상대로 낸 징계 무효 확인 소송에서 승소했다.",
-          "related": [
-            {
-              "title": "배현진 ‘국힘 당원권 1년 정지’ 소송 1심 승소",
-              "url": "https://www.kmib.co.kr/article/20261224500224",
-              "source": "국민일보",
-              "time": "10:25",
-              "group": "사회",
-              "summary": ""
-            },
-            {
-              "title": "‘당원권 1년 정지’ 배현진, 징계무효 소송 1심 승소",
-              "url": "https://www.khan.co.kr/article/202612241017001/",
-              "source": "경향신문",
-              "time": "10:17",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "증시 조정·반도체 불확실성에 소비심리 3개월째 하락…8개월 만에 최저",
-          "url": "https://www.mk.co.kr/news/economy/12241839",
-          "source": "매일경제",
-          "time": "06:28",
+          "title": "국민 내비 티맵, 골드만삭스 품으로...6000억원에 경영권 인수",
+          "url": "https://zdnet.co.kr/view/?no=20261224170634",
+          "source": "지디넷코리아",
+          "time": "17:06",
           "group": "산업·과학",
-          "summary": "국내외 증시 조정과 반도체 업황 불확실성 등의 영향으로 소비자심리가 석 달 연속 하락했다.",
-          "related": [
-            {
-              "title": "증시 조정·반도체 불확실성에…소비자심리 석 달째 하락",
-              "url": "https://www.donga.com/news/Economy/article/all/20261224/135260104/1",
-              "source": "동아일보",
-              "time": "09:11",
-              "group": "산업·과학",
-              "summary": ""
-            }
-          ]
-        },
-        {
-          "title": "최태원, 노소영에 9440억 현금지급 확정…‘세기의 이혼’ 9년만에 마무리",
-          "url": "https://www.donga.com/news/Society/article/all/20261224/135260752/1",
-          "source": "동아일보",
-          "time": "10:35",
-          "group": "사회",
-          "summary": "최태원 SK그룹 회장이 노소영 아트센터 나비 관장에게 재산분할금 9440억 원을 지급해야 한다는 판결이 대법원에서 확정됐다.",
-          "related": [
-            {
-              "title": "최태원, 노소영에 재산분할금 9440억 확정…법정 갈등 마무리",
-              "url": "https://zdnet.co.kr/view/?no=20261224105607",
-              "source": "지디넷코리아",
-              "time": "11:34",
-              "group": "산업·과학",
-              "summary": ""
-            },
-            {
-              "title": "대법원 “최태원, 노소영에 9440억 줘야” 재산분할 확정",
-              "url": "https://www.kmib.co.kr/article/20261224500228",
-              "source": "국민일보",
-              "time": "10:28",
-              "group": "사회",
-              "summary": ""
-            }
-          ]
+          "summary": "글로벌 투자회사 골드만삭스가 국내 내비게이션 시장 1위 사업자 티맵모빌리티를 약 6000억원에 인수한다.",
+          "related": []
         }
       ],
       "weather": [
@@ -263,7 +250,7 @@
         }
       ],
       "weather_at": "2026-12-24T15:00:26+09:00",
-      "checked_at": "2026-12-24T15:00:26+09:00"
+      "checked_at": "2026-12-24T22:50:12+09:00"
     },
     "2026-12-23": {
       "stories": [
