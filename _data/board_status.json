@@ -1,52 +1,49 @@
 {
   "jobs": {
-    "state": "ok",
-    "attempted_at": "2026-12-24T22:55:53+09:00",
-    "checked_at": "2026-12-24T22:55:53+09:00",
+    "state": "partial",
+    "attempted_at": "2026-12-25T07:52:57+09:00",
+    "checked_at": "2026-12-25T07:52:57+09:00",
     "changed_at": "2026-12-24T22:55:53+09:00",
-    "added": 3,
-    "missed": [],
+    "added": 0,
+    "missed": [
+      "Applied Materials"
+    ],
     "pending": 0
   },
   "training": {
     "state": "ok",
-    "attempted_at": "2026-12-24T22:55:53+09:00",
-    "checked_at": "2026-12-24T22:55:53+09:00",
+    "attempted_at": "2026-12-25T07:52:57+09:00",
+    "checked_at": "2026-12-25T07:52:57+09:00",
     "changed_at": "2026-12-24T15:01:44+09:00",
     "added": 0,
     "missed": [],
     "pending": 0
   },
   "tech": {
-    "state": "partial",
-    "attempted_at": "2026-12-24T22:55:53+09:00",
-    "checked_at": "2026-12-24T22:55:53+09:00",
+    "state": "ok",
+    "attempted_at": "2026-12-25T07:52:57+09:00",
+    "checked_at": "2026-12-25T07:52:57+09:00",
     "changed_at": "2026-12-23T22:46:33+09:00",
     "added": 0,
-    "missed": [
-      "PR Newswire"
-    ],
+    "missed": [],
     "pending": 0
   },
   "ai": {
     "state": "ok",
-    "attempted_at": "2026-12-24T22:55:53+09:00",
-    "checked_at": "2026-12-24T22:55:53+09:00",
-    "changed_at": "2026-12-24T22:55:53+09:00",
-    "added": 10,
+    "attempted_at": "2026-12-25T07:52:57+09:00",
+    "checked_at": "2026-12-25T07:52:57+09:00",
+    "changed_at": "2026-12-25T07:52:57+09:00",
+    "added": 2,
     "missed": [],
     "pending": 0
   },
   "ai_kr": {
-    "state": "partial",
-    "attempted_at": "2026-12-24T22:55:53+09:00",
-    "checked_at": "2026-12-24T22:55:53+09:00",
-    "changed_at": "2026-12-24T15:01:44+09:00",
+    "state": "ok",
+    "attempted_at": "2026-12-25T07:52:57+09:00",
+    "checked_at": "2026-12-25T07:52:57+09:00",
+    "changed_at": "2026-12-25T07:52:57+09:00",
     "added": 0,
-    "missed": [
-      "기업마당 교육",
-      "기업마당 지원사업"
-    ],
+    "missed": [],
     "pending": 0
   }
 }
