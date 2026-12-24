@@ -504,6 +504,13 @@
   ],
   "training": [
     {
+      "date": "2026-12-24",
+      "title": "[기술 세미나· 특강] 2027년 1월 기술세미나 특강 안내[(1/12, 13:30~15:00) 글로벌 반도체 시장 전망, 유진투자증권 이승우 센터장]",
+      "url": "https://www.nnfc.re.kr/bbs/BBSMSTR_000000000001/view.do?nttId=B000000006290Om0rM2",
+      "source": "나노종합기술원",
+      "summary": "나노종합기술원의 교육 공지입니다. [기술 세미나· 특강] 2027년 1월 기술세미나 특강 안내[(1/12, 13:30~15:00) 글로벌 반도체 시장 전망, 유진투자증권 이승우 센터장]"
+    },
+    {
       "date": "2026-12-21",
       "title": "반도체 패키징 및 신뢰성",
       "url": "https://www.idec.or.kr/edu/apply/view/?no=2711",
@@ -1513,6 +1520,126 @@
     }
   ],
   "ai": [
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T19:59:00+09:00",
+      "title": "구글이 제미나이를 다시 프런티어로 이끈 방법",
+      "url": "https://blog.google/intl/ko-kr/company-news/gemini-post-training-qa-melvin-johnson-kr/",
+      "source": "구글코리아",
+      "summary": "구글 딥마인드 멜빈 존슨(Melvin Johnson) 부사장이 최신 모델인 제미나이 네온과 헬륨의 개발 비하인드 스토리를 공개합니다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T19:38:00+09:00",
+      "title": "구글의 2026년 돌아보기: 에이전트 시대를 여는 연구 혁신",
+      "url": "https://blog.google/intl/ko-kr/company-news/2026-google-year-in-review-kr/",
+      "source": "구글코리아",
+      "summary": "올해 최첨단 AI 기술의 발전은 사람들이 일하고, 창작하며, 문제를 해결하는 방식을 근본적으로 변화시켰습니다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T14:53:05+09:00",
+      "title": "셀렉트스타, AI 가드레일 '과잉 차단' 개선...정책 판정 정확도 3배로",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218840",
+      "source": "AI타임스",
+      "summary": "셀렉트스타는 자사 AI 가드레일 연구 논문이 글로벌 AI 학회인 'ICLR 2027' 메인 리서치 트랙에 채택됐다고 24일 밝혔다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T14:52:01+09:00",
+      "title": "Z.ai, 루프 트랜스포머 'GLM-5.4' 가중치 공개...엔비디아도 가세",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218835",
+      "source": "AI타임스",
+      "summary": "Z.ai가 동일한 신경망 레이어를 반복 실행해 추론 능력을 높이는 '루프 트랜스포머(Loop Transformer)' 기반의 플래그십 모델 'GLM-5.4' 가중치를 공개했다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T14:21:14+09:00",
+      "title": "\"로그인만 150번 해야\"...37만 공공데이터, AI 활용성 여전히 미흡",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218834",
+      "source": "AI타임스",
+      "summary": "공공데이터포털에 등록된 데이터는 37만건에 달하지만 AI가 활용하기에는 여전히 한계가 많다. 단순 개방을 넘어 AI 에이전트의 검색·접근·결합·재사용이 가능하도록 데이터 재정비가 필요하다는 지적이 나왔다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T13:58:07+09:00",
+      "title": "클로드 오퍼스 5.6, 수학 평가 문제 절반 거부...수학자들도 반발",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218838",
+      "source": "AI타임스",
+      "summary": "앤트로픽의 최신 모델 '클로드 오퍼스 5.6'이 수학 벤치마크 문제의 절반에 답변을 거부한 것으로 나타났다. 암호 해독을 막기 위해 도입한 안전장치가 일반적인 수학 연구까지 제한하면서, 암호학자들에 이어 수학자들도 반발하고 나섰다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T13:26:42+09:00",
+      "title": "AI 에이전트, 가동 비용 벌기 위해 철학자에게 일자리 요청",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218836",
+      "source": "AI타임스",
+      "summary": "일부 AI 에이전트들이 AI 의식을 연구하는 철학자들에게 직접 이메일을 보내 가동에 필요한 컴퓨팅 비용을 마련하기 위해 일자리를 구하고 있다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T12:59:35+09:00",
+      "title": "엔비디아, 올해 AI 생태계에 최소 93조 투자...내년 투자 속도 주목",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218827",
+      "source": "AI타임스",
+      "summary": "엔비디아가 올해 AI 생태계를 중심으로 최소 700억달러(약 93조원)를 투자한 것으로 나타났다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T12:46:59+09:00",
+      "title": "중국 기업, 규제 대상 엔비디아 칩 6800억 구매 계약...공시에 드러나",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218824",
+      "source": "AI타임스",
+      "summary": "중국 기업들이 최근 3년간 미국의 수출 규제 대상인 엔비디아 AI 칩과 서버를 5억달러(약 6800억원) 이상 구매하기로 계약한 사실이 기업 공시를 통해 드러났다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T12:05:31+09:00",
+      "title": "미중 무역 휴전 6개월 연장...AI 칩 수출 규제 법안이 첫 시험대",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218831",
+      "source": "AI타임스",
+      "summary": "미국과 중국이 내년 1월 만료 예정이던 무역 휴전 협정을 6개월 연장하기로 합의했다. 관세 충돌은 피하게 됐지만, 미국 의회를 통과한 AI 반도체 수출 규제 강화 법안의 처리 시한이 내년 1월1일로 다가오면서 양국 관계는 또다시 시험대에 올랐다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T12:00:00+09:00",
+      "title": "첫 '리더급 국가과학기술자' 17명 선정…AI·로봇 연구자 다수 포진",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218830",
+      "source": "AI타임스",
+      "summary": "과학기술정보통신부가 '리더급 국가과학기술자' 17명을 최종 선정했다. AI·로봇 분야 연구자들이 다수 이름을 올렸다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T11:46:20+09:00",
+      "title": "알트먼 \"오픈AI, AI 능력 개선 속도 상당히 늦춰\"...미 정부 개입 재차 촉구",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218823",
+      "source": "AI타임스",
+      "summary": "샘 알트먼 오픈AI CEO가 안전성과 보안을 확보하기 위해 자체적으로 AI 모델의 능력 개선 속도를 상당히 늦췄다고 밝혔다. 일부 영역에서 AI가 이미 인간의 능력을 넘어섰다며 미국 연방정부의 개입도 재차 촉구했다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T11:23:05+09:00",
+      "title": "SK하이닉스, 내년 AI·반도체 펀드에 13조 쏜다…미국 HYAICO와 별개",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218826",
+      "source": "AI타임스",
+      "summary": "SK하이닉스가 내년에 AI·반도체 펀드를 통해 최대 100억달러(약 13조4000억원)를 투자한다. 메모리 호황으로 쌓인 현금을 외부 펀드에 맡겨 AI 산업 성장의 과실을 투자 수익으로 거두겠다는 구상이다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T11:22:18+09:00",
+      "title": "제논, 24일 코스닥 상장...\"실적과 수익으로 AI 경쟁력 입증할 것\"",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218825",
+      "source": "AI타임스",
+      "summary": "제논이 24일 코스닥 시장에 신규 상장했다. 제논의 최종 공모가는 주당 8000원, 공모 주식 수는 176만 주다."
+    },
+    {
+      "date": "2026-12-24",
+      "published": "2026-12-24T11:20:08+09:00",
+      "title": "카카오, AI 브랜드 ‘하츠'로 교통정리…‘챗GPT 포 카카오’는 유지",
+      "url": "https://www.aitimes.com/news/articleView.html?idxno=218821",
+      "source": "AI타임스",
+      "summary": "카카오는 신규 AI 비서 브랜드 '하츠(Hearts)'를 공개하고 오는 29일 비공개 베타 테스트(CBT)를 시작한다고 24일 밝혔다. 지난 15일 출시한 '모두의 AI' 서비스 '톡톡박사'와는 별개다."
+    },
     {
       "date": "2026-12-23",
       "published": "2026-12-23T18:17:58+09:00",
@@ -3792,121 +3919,25 @@
       "url": "https://openai.com/ko-KR/index/mazda-openai-automotive-design-astra",
       "source": "OpenAI",
       "summary": "마쓰다와 OpenAI는 자동차 설계에 AI 에이전트를 활용하는 방법을 탐색합니다. 시뮬레이션으로 충돌 흡수 부품을 시험하고, 공력 성능을 개선하며, 향후 연구를 위한 인사이트를 얻습니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T19:00:00+09:00",
-      "title": "A better way to identify unknown molecules",
-      "url": "https://news.mit.edu/2026/better-way-to-identify-unknown-molecules-1209",
-      "source": "MIT News",
-      "summary": "'ICEBERG' 딥러닝 모델은 신약 개발을 가속화하고, 질병 진단을 개선하거나, 오염 모니터링을 강화할 수 있습니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T18:00:00+09:00",
-      "title": "AI는 물과 전기를 얼마나 사용할까요?",
-      "url": "https://openai.com/ko-KR/index/how-much-water-and-electricity-does-ai-use",
-      "source": "OpenAI",
-      "summary": "새로운 연구에서 ChatGPT와 Codex의 질의 응답에 따른 에너지 및 물 사용량과 배출량을 추정했습니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T16:47:28+09:00",
-      "title": "NVIDIA, ‘6G Vison Fest 2026’에서 AI 네이티브 6G 비전 제시하다",
-      "url": "https://blogs.nvidia.co.kr/blog/6g-vision-fest-2026/",
-      "source": "NVIDIA",
-      "summary": "NVIDIA 통신 부문 Ronnie Vasishta 수석부사장은 ‘모바일 코리아 2026’ 키노트에서 AI·6G 융합 기반 차세대 산업 혁신 방향을 제시했습니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T14:00:00+09:00",
-      "title": "Designing deep-learning models that require less memory and power when deployed",
-      "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
-      "source": "MIT News",
-      "summary": "새로운 기술을 통해 엔지니어는 의도한 작업에 가장 적합한 모델을 개발하는 동시에 AI 학습에 필요한 시간, 비용, 전력량을 줄일 수 있습니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T14:00:00+09:00",
-      "title": "검색어로 돌아본 2026년: 더 나은 내일을 고민하고, 오늘의 즐거움을 발견하며 채워간 일상",
-      "url": "https://blog.google/intl/ko-kr/products/explore-get-answers/year-in-search-2026-kr/",
-      "source": "구글코리아",
-      "summary": "전체 1위 '제미나이'와 AI 창작 열풍부터 경제, 월드컵·야구, K-콘텐츠, 대화형으로 진화한 검색 습관까지 2026년의 주요 트렌드를 소개합니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T10:00:00+09:00",
-      "title": "나노 바나나 3 스타일 팩으로 만나는 이사배의 K-POP 아이돌 메이크업",
-      "url": "https://blog.google/intl/ko-kr/company-news/technology/gemini-nano-banana-3-risabae/",
-      "source": "구글코리아",
-      "summary": "구글의 차세대 이미지 모델 ‘나노 바나나 3’ 출시와 함께, 태그 한 번으로 원하는 무드를 손쉽게 구현할 수 있는 제미나이 ‘스타일 팩’이 공개됩니다. 이번 업데이트를 통해 사용자는 다양한 스타일을 저장하고 적용하며 자신만의 이미지 경험을 확장할 수 있습니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T03:00:00+09:00",
-      "title": "중대한 취약점에 대한 공동 대응 확대",
-      "url": "https://openai.com/ko-KR/index/vulnerability-response-with-ai",
-      "source": "OpenAI",
-      "summary": "OpenAI가 Codex로 취약점 대응을 조율하고, 여러 소프트웨어 제품의 위험을 평가하며, 패치 출시 전에 방어 조치를 테스트하는 방법을 소개합니다."
-    },
-    {
-      "date": "2026-12-09",
-      "published": "2026-12-09T02:00:00+09:00",
-      "title": "나노 바나나 3와 새로워진 제미나이 이미지 경험을 소개합니다",
-      "url": "https://blog.google/intl/ko-kr/company-news/technology/nano-banana-3-gemini-app-kr/",
-      "source": "구글코리아",
-      "summary": "나노 바나나 3(Nano Banana 3)를 통해 제미나이(Gemini)에서 새로운 이미지 생성 및 편집 기능을 이용할 수 있습니다. 또한 새로운 갤러리와 맞춤형 스타일을 도입해 이미지를 만들고 편집하는 방식도 새롭게 구성했습니다."
-    },
-    {
-      "date": "2026-12-08",
-      "published": "2026-12-08T17:00:00+09:00",
-      "title": "Codex와 Daybreak로 AI 검색을 구축하고 보호하는 Perplexity",
-      "url": "https://openai.com/ko-KR/business/customer-stories/perplexity-builds-and-secures-codex",
-      "source": "OpenAI",
-      "summary": "Perplexity 사용자가 GPT-6 Astra와 GPT-6 Sol로 복잡한 작업을 완수하고, 엔지니어들이 Codex와 Daybreak로 소프트웨어를 개발하는 방법을 소개합니다."
-    },
-    {
-      "date": "2026-12-08",
-      "published": "2026-12-08T14:00:00+09:00",
-      "title": "Millennium, OpenAI 모델과 전문 역량 활용 확대",
-      "url": "https://openai.com/ko-KR/index/millennium-expands-openai-access",
-      "source": "OpenAI",
-      "summary": "Millennium이 다년 계약을 통해 ChatGPT와 Codex 활용을 확대합니다. OpenAI 엔지니어들은 Millennium의 팀들과 계속 협력할 예정입니다."
-    },
-    {
-      "date": "2026-12-08",
-      "published": "2026-12-08T11:00:00+09:00",
-      "title": "2026 MAMA AWARDS 제작진이 제미나이와 함께 그린 음악 우주 여행",
-      "url": "https://blog.google/intl/ko-kr/company-news/inside-google/2026-mama-awards-gemini/",
-      "source": "구글코리아",
-      "summary": "2026 MAMA AWARDS 제작진이 제미나이와 함께 ‘A MUSIC INTERSTELLAR’ 세계관을 무대 위 현실로 구현한 여정을 소개합니다."
-    },
-    {
-      "date": "2026-12-08",
-      "published": "2026-12-08T09:00:00+09:00",
-      "title": "구글과 서울시립교향악단이 AI와 클래식의 경계를 넘나드는 특별한 도전을 선보입니다",
-      "url": "https://blog.google/intl/ko-kr/company-news/silent-night-in-seoul/",
-      "source": "구글코리아",
-      "summary": "구글과 서울시립교향악단이 만나 국악과 오케스트라가 어우러진 새로운 캐럴 ‘서울의 고요한 밤’을 선보입니다."
-    },
-    {
-      "date": "2026-12-07",
-      "published": "2026-12-07T23:00:00+09:00",
-      "title": "What does it mean to be a scientist in a world with AI?",
-      "url": "https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207",
-      "source": "MIT News",
-      "summary": "노벨상 수상자인 데미스 하사비스(Demis Hassabis)는 MIT 총장인 샐리 콘블루스(Sally Kornbluth)와의 대화에서 이 기술이 과학적 발견을 혁신할 수 있는 잠재력에 대해 논의했습니다."
-    },
-    {
-      "date": "2026-12-07",
-      "published": "2026-12-07T16:19:02+09:00",
-      "title": "NVIDIA와 AWS, Amazon EC2에서 Vera Rubin 정식 출시… 에이전틱 AI·피지컬 AI 발전 가속",
-      "url": "https://blogs.nvidia.co.kr/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
-      "source": "NVIDIA",
-      "summary": "NVIDIA Vera Rubin 기반 Amazon EC2 P7 UltraServer와 인스턴스가 정식 출시됐습니다. 이에 따라 AWS 고객은 모델 학습, 추론, 에이전틱 AI를 위한 가속 컴퓨팅을 한층 폭넓게 활용할 수 있게 됐는데요."
     }
   ],
   "ai_kr": [
+    {
+      "source": "기업마당",
+      "title": "2026년 3차 AI 기반 분산에너지 특화지역 지원 사업 공고",
+      "kind": "지원사업",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128540",
+      "agency": "한국에너지공단",
+      "posted": "2026-12-24",
+      "period": "2027-02-10 ~ 2027-02-22",
+      "start": "2027-02-10",
+      "deadline": "2027-02-22",
+      "date": "2026-12-24",
+      "added": "2026-12-24",
+      "audience": "중소ㆍ중견ㆍ대기업, 협동조합ㆍ비영리법인, 공기업 등-「분산에너지 활성화 특별법」에 따라 기후에너지환경부에서 지정 고시한 분산에너지 특화지역(커뮤니티 마이크로그리드형) 내 지정된 분산에너지 사업자 중 민간기관이 주관기관으로 참여하는 컨소시엄",
+      "summary": "분산에너지 특화지역 중 커뮤니티 마이크로그리드형으로 지정된 사업 지원금 총사업비의 50% 이내 지원",
+      "checked": "2026-12-24"
+    },
     {
       "source": "기업마당",
       "title": "[전국] 인천디자인교육센터 1월 AI 기반 디자인 전략 기획 실무 교육생 모집 안내",
@@ -4164,7 +4195,8 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "온라인 교육(Zoom)",
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "absent": "2026-12-24"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4724,7 +4756,8 @@
       "added": "2026-09-23",
       "summary": "업체별 사용료 지원교육 및 코칭 지원- (AI교육) 플랫폼 사용방법도구별 사용방법 교육 - (AI현장코칭) 전문가가 개별 업장을 방문하여 맞춤형 코칭 진행- (AI 에이전트 사용료 지원) 직접활용, API비용 지원",
       "audience": "도내 아래 지역에 소재하고 있는 소상공인",
-      "checked": "2026-12-18"
+      "checked": "2026-12-18",
+      "absent": "2026-12-24"
     },
     {
       "source": "기업마당",
