@@ -2175,6 +2175,14 @@
     },
     {
       "date": "2026-12-23",
+      "published": "2026-12-23T09:00:00+09:00",
+      "title": "다른 기계를 위한 소네트",
+      "url": "https://openai.com/ko-KR/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI",
+      "summary": "OpenAI가 AI 에이전트 팀에서 나타난 예상 밖의 창작 활동과 사회적 행동을 조사하고, 이러한 행동이 AI 정렬과 제어에 주는 시사점을 살펴봅니다."
+    },
+    {
+      "date": "2026-12-23",
       "published": "2026-12-23T04:00:00+09:00",
       "title": "GPT-6.3 Astra로 더 똑똑해진 새로운 금융 서비스용 ChatGPT",
       "url": "https://openai.com/ko-KR/index/chatgpt-financial-services-updates",
@@ -3932,14 +3940,6 @@
       "url": "https://openai.com/ko-KR/business/customer-stories/deutsche-telekom-iaw",
       "source": "OpenAI",
       "summary": "도이체텔레콤이 OpenAI 모델과 Codex로 전화 통화에 실시간 AI 통역을 통합해 언어 장벽을 허물고 혁신에 속도를 높이는 방법을 소개합니다."
-    },
-    {
-      "date": "2026-12-16",
-      "published": "2026-12-16T09:00:00+09:00",
-      "title": "보안 검토 속도를 높이기 위한 Brex의 Daybreak 테스트",
-      "url": "https://openai.com/ko-KR/business/customer-stories/brex-daybreak-security-reviews",
-      "source": "OpenAI",
-      "summary": "Brex는 애플리케이션 보안 분야에서 Daybreak를 테스트하고 있습니다. Brex의 신뢰 부문 총괄이 초기 검토 과정에서 엔지니어들이 경고의 우선순위 지정에 관해 얻은 인사이트를 공유합니다."
     }
   ],
   "ai_kr": [
@@ -4055,7 +4055,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "온라인 교육(Zoom)",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "기업마당",
@@ -4329,7 +4329,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "송파강의장",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4473,7 +4473,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 17:00",
       "location": "송파강의장",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4489,7 +4489,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "송파강의장",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4505,7 +4505,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "송파강의장",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4521,7 +4521,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "송파강의장",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4537,7 +4537,7 @@
       "cost": "무료",
       "hours": "10:00 ~ 17:00",
       "location": "송파교육장(경찰병원역 도보 1분)",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
@@ -4553,7 +4553,7 @@
       "cost": "무료",
       "hours": "09:00 ~ 18:00",
       "location": "온라인 교육(Zoom)",
-      "checked": "2026-12-17"
+      "checked": "2026-12-26"
     },
     {
       "source": "한국인공지능·소프트웨어산업협회",
